@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O4YiS0vix+mvbX+6mK/fFdAP++WrGFGxhjtye8av404='; script-src-attr 'none'; style-src 'sha256-NEcFk6J88l/Zq7govu1mRhkweDwLkh5fQphglrbchf8='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oW8SaI5nFf/hL+OwiMcCHvYaSFJrf5/Iv5zygPyeRIk='; script-src-attr 'none'; style-src 'sha256-/3AaAtKNlFKULVxJjTbFgR7q7BxVvqz2R6O0ns0CFsE='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -55,7 +55,7 @@
   }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -318,12 +318,25 @@
   .honor-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:14px 0 8px;align-items:start}
   .doc{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
   .doc:hover{border-color:var(--teal)}
-  .doc a{display:block;aspect-ratio:4/3;background:#fff;cursor:zoom-in}
-  .doc img{display:block;width:100%;height:100%;object-fit:contain;padding:8px}
+  .doc a{display:block;aspect-ratio:4/3;background:#fff;cursor:zoom-in;overflow:hidden}
+  .doc img{display:block;width:100%;height:100%;object-fit:cover}
+  /* Per-document crop focus so every preview fills the same 4/3 frame:
+     certificates keep the title/name band, email notices keep the
+     subject/sender at the left. Clicking opens the full document. */
+  .doc:nth-child(1) img{object-position:center 30%}
+  .doc:nth-child(2) img{object-position:left center}
+  .doc:nth-child(3) img{object-position:left center}
+  .doc:nth-child(4) img{object-position:center 25%}
   .doc figcaption{padding:12px 14px 14px}
   .doc figcaption b{display:block;font-family:var(--serif);font-size:.98rem;line-height:1.45;color:var(--ink)}
   .doc figcaption span{display:block;color:var(--muted);font-size:.85rem}
   @media(max-width:900px){.honor-docs{grid-template-columns:repeat(2,1fr);gap:12px}}
+  @media(max-width:640px){
+    .honor-docs{gap:10px}
+    .doc figcaption{padding:10px 11px 12px}
+    .doc figcaption b{font-size:.86rem;line-height:1.4}
+    .doc figcaption span{font-size:.76rem;line-height:1.45;margin-top:2px}
+  }
   .exp-cert{margin:20px 0 0;max-width:440px}
   .exp-cert a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
   .exp-cert a:hover{border-color:var(--teal)}
@@ -338,11 +351,11 @@
   .lightbox[hidden]{display:none}
   html.lb-open,html.lb-open body{overflow:hidden}
   .lightbox figure{margin:0;width:100%;max-width:min(1100px,100%);text-align:center}
-  #lbImgSlot{display:block}
+  #lbImgSlot{display:grid;place-items:center;min-height:min(46dvh,520px)}
   .lightbox img{display:block;margin:0 auto;max-width:100%;
     max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;
     object-fit:contain;border-radius:10px;background:#fff;transition:opacity .15s ease}
-  .lightbox img.lb-loading{opacity:.35}
+  .lightbox img.lb-loading{opacity:0}
   .lightbox figcaption{color:#f2ecdc;margin-top:14px;font-size:.98rem;line-height:1.55;text-wrap:balance}
   .lightbox figcaption .lb-count{display:block;color:#b3c0b2;font-family:var(--mono);font-size:.78rem;margin-top:4px}
   .lb-btn{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
@@ -1414,51 +1427,44 @@
     if(hf){hf.setAttribute('aria-label',zh?'篩選榮譽':'Filter honors');}
     if(pf){pf.setAttribute('aria-label',zh?'篩選照片':'Filter photos');}
   }
-  /* The <img> is created once and never removed: destroying and recreating it
-     on every open made iOS webviews paint a black, zero-height frame when the
-     same certificate was opened a second time. Keeping the element (and its
-     decoded bitmap) means reopening the same image needs no re-decode. */
-  var lbToken=0,lbCurrentSrc='',lbRetried=false;
-  function lbRetry(){
-    if(!lbImg||!lbCurrentSrc||lbRetried){return;}
-    lbRetried=true;
-    lbImg.setAttribute('src',lbCurrentSrc+(lbCurrentSrc.indexOf('?')<0?'?':'&')+'lb-retry=1');
-  }
+  /* A fresh <img> node for every item, shown only after it loads.
+     Reusing one element (and its decoded bitmap) left the previous
+     document painted in iOS webviews when a different card was opened,
+     so the caption changed but the picture did not. A new node cannot
+     carry a stale bitmap, and opacity 0 while loading means the wrong
+     image is never visible, even briefly. */
+  var lbToken=0;
   function lbShow(){
     var it=lbItems[lbIndex];if(!it){return;}
     var token=++lbToken;
-    if(!lbImg){
-      lbImg=document.createElement('img');lbImg.id='lbImg';
-      lbImg.setAttribute('decoding','async');
-      lbImg.addEventListener('error',lbRetry);
-      lbImgSlot.appendChild(lbImg);
-    }
-    lbImg.setAttribute('alt',it.alt||'');
     lbCap.textContent=it.cap||'';
     lbCount.textContent=lbItems.length>1?(lbIndex+1)+' / '+lbItems.length:'';
     var dl=document.getElementById('lbDownload');
     if(dl){dl.hidden=!it.download;if(it.download){dl.setAttribute('href',it.download);}}
     document.getElementById('lbPrev').hidden=lbItems.length<2;
     document.getElementById('lbNext').hidden=lbItems.length<2;
-    var shown=lbImg.getAttribute('src');
-    if((shown===it.src||shown===it.src+'?lb-retry=1')&&lbImg.complete&&lbImg.naturalWidth>0){
-      lbCurrentSrc=it.src;lbImg.classList.remove('lb-loading');return;
-    }
-    lbCurrentSrc=it.src;lbRetried=false;
-    lbImg.classList.add('lb-loading');
-    lbImg.setAttribute('src',it.src);
-    var done=function(){if(token===lbToken){lbImg.classList.remove('lb-loading');}};
-    if(lbImg.decode){
-      lbImg.decode().then(done,function(){
-        if(token!==lbToken){return;}
-        if(lbImg.complete&&lbImg.naturalWidth>0){done();}else{lbRetry();done();}
-      });
-    }else if(lbImg.complete){done();}
-    else{
-      lbImg.addEventListener('load',function onLoad(){
-        lbImg.removeEventListener('load',onLoad);done();
-      });
-    }
+    var img=document.createElement('img');img.id='lbImg';
+    img.setAttribute('decoding','async');
+    img.setAttribute('alt',it.alt||'');
+    img.className='lb-loading';
+    var retried=false;
+    img.addEventListener('load',function(){
+      if(token===lbToken){img.classList.remove('lb-loading');}
+    });
+    img.addEventListener('error',function(){
+      if(token!==lbToken){return;}
+      if(!retried){
+        retried=true;
+        img.setAttribute('src',it.src+(it.src.indexOf('?')<0?'?':'&')+'lb-retry=1');
+      }else{
+        img.classList.remove('lb-loading');
+      }
+    });
+    lbImg=img;
+    lbImgSlot.textContent='';
+    lbImgSlot.appendChild(img);
+    img.setAttribute('src',it.src);
+    if(img.complete&&img.naturalWidth>0){img.classList.remove('lb-loading');}
   }
   function lbOpen(items,index,trigger){
     lbItems=items;lbIndex=index;lbReturnFocus=trigger||null;
@@ -1470,7 +1476,6 @@
     lbToken++;
     lb.hidden=true;
     document.documentElement.classList.remove('lb-open');
-    /* Keep lbImg and its src: the next open reuses the decoded bitmap. */
     if(lbReturnFocus&&lbReturnFocus.focus){
       try{lbReturnFocus.focus({preventScroll:true});}
       catch(e){lbReturnFocus.focus();}

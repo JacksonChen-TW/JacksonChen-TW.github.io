@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oW8SaI5nFf/hL+OwiMcCHvYaSFJrf5/Iv5zygPyeRIk='; script-src-attr 'none'; style-src 'sha256-/3AaAtKNlFKULVxJjTbFgR7q7BxVvqz2R6O0ns0CFsE='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Iuh4XRRaqCc/DEFQtNLq6KSfP58NK4MKYJGo0BM0zqw='; script-src-attr 'none'; style-src 'sha256-CR4AIj8J3I1fzhLlOeqbe0Dm+06neuFqTY/Bj87wvfA='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -354,8 +354,8 @@
   #lbImgSlot{display:grid;place-items:center;min-height:min(46dvh,520px)}
   .lightbox img{display:block;margin:0 auto;max-width:100%;
     max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;
-    object-fit:contain;border-radius:10px;background:#fff;transition:opacity .15s ease}
-  .lightbox img.lb-loading{opacity:0}
+    object-fit:contain;border-radius:10px;background:#fff}
+  .lightbox img.lb-loading{opacity:0;visibility:hidden}
   .lightbox figcaption{color:#f2ecdc;margin-top:14px;font-size:.98rem;line-height:1.55;text-wrap:balance}
   .lightbox figcaption .lb-count{display:block;color:#b3c0b2;font-family:var(--mono);font-size:.78rem;margin-top:4px}
   .lb-btn{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
@@ -1448,9 +1448,16 @@
     img.setAttribute('alt',it.alt||'');
     img.className='lb-loading';
     var retried=false;
-    img.addEventListener('load',function(){
-      if(token===lbToken){img.classList.remove('lb-loading');}
-    });
+    function reveal(){
+      if(token!==lbToken){return;}
+      if(img.decode){img.decode().then(function(){
+        if(token===lbToken){img.classList.remove('lb-loading');}
+      },function(){
+        if(token===lbToken){img.classList.remove('lb-loading');}
+      });}
+      else{img.classList.remove('lb-loading');}
+    }
+    img.addEventListener('load',reveal);
     img.addEventListener('error',function(){
       if(token!==lbToken){return;}
       if(!retried){
@@ -1464,17 +1471,22 @@
     lbImgSlot.textContent='';
     lbImgSlot.appendChild(img);
     img.setAttribute('src',it.src);
-    if(img.complete&&img.naturalWidth>0){img.classList.remove('lb-loading');}
+    if(img.complete&&img.naturalWidth>0){reveal();}
   }
   function lbOpen(items,index,trigger){
     lbItems=items;lbIndex=index;lbReturnFocus=trigger||null;
     document.documentElement.classList.add('lb-open');
-    lb.hidden=false;lbShow();
+    /* Swap in the new image while still hidden, then reveal the overlay,
+       so a webview can never paint the previous photo under a new caption. */
+    lbShow();
+    lb.hidden=false;
     document.getElementById('lbClose').focus();
   }
   function lbClose(){
     lbToken++;
     lb.hidden=true;
+    /* Drop the bitmap entirely: nothing stale left to repaint on reopen. */
+    lbImgSlot.textContent='';lbImg=null;lbCap.textContent='';lbCount.textContent='';
     document.documentElement.classList.remove('lb-open');
     if(lbReturnFocus&&lbReturnFocus.focus){
       try{lbReturnFocus.focus({preventScroll:true});}
@@ -1521,7 +1533,16 @@
       if(!link.querySelector('img')){return;}
       link.addEventListener('click',function(e){
         e.preventDefault();
-        var group=link.closest('.arch,.vol-photos,.honor-docs')||link.parentNode;
+        /* Proof documents open as a single item taken from the clicked
+           link itself — no group list, no index that could shift by one. */
+        if(link.closest('.honor-docs')){
+          var dim=link.querySelector('img'),dfig=link.closest('figure'),
+              dcap=dfig?dfig.querySelector('figcaption'):null;
+          lbOpen([{src:link.getAttribute('href'),alt:dim.getAttribute('alt'),
+                   cap:dcap?(dcap.innerText||dcap.textContent).trim().replace(/\s+/g,' '):dim.getAttribute('alt')}],0,link);
+          return;
+        }
+        var group=link.closest('.arch,.vol-photos')||link.parentNode;
         var links=group.querySelectorAll('a[href^="assets/"]'),items=[],idx=0;
         for(var i=0;i<links.length;i++){
           var im=links[i].querySelector('img');if(!im){continue;}

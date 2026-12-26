@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dw4N8tHJ4Y5BZHNYxHFjmZJ6qSeUy9/P40VnQtFCmDY='; script-src-attr 'none'; style-src 'sha256-hUxKhboNWTaTwLH20i9lR+ocmmuU9JlKym+V6OqZqSo='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O4YiS0vix+mvbX+6mK/fFdAP++WrGFGxhjtye8av404='; script-src-attr 'none'; style-src 'sha256-NEcFk6J88l/Zq7govu1mRhkweDwLkh5fQphglrbchf8='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -315,14 +315,14 @@
   @media(max-width:480px){.tile .cap{padding:12px 14px 14px}.tile h3{font-size:.98rem}.tile p{font-size:.82rem}}
 
   /* Documents & notices inside Honors: small click-to-enlarge previews */
-  .honor-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:14px 0 8px}
+  .honor-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:14px 0 8px;align-items:start}
   .doc{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
   .doc:hover{border-color:var(--teal)}
   .doc a{display:block;aspect-ratio:4/3;background:#fff;cursor:zoom-in}
   .doc img{display:block;width:100%;height:100%;object-fit:contain;padding:8px}
   .doc figcaption{padding:12px 14px 14px}
   .doc figcaption b{display:block;font-family:var(--serif);font-size:.98rem;line-height:1.45;color:var(--ink)}
-  .doc figcaption span{color:var(--muted);font-size:.85rem}
+  .doc figcaption span{display:block;color:var(--muted);font-size:.85rem}
   @media(max-width:900px){.honor-docs{grid-template-columns:repeat(2,1fr);gap:12px}}
   .exp-cert{margin:20px 0 0;max-width:440px}
   .exp-cert a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
@@ -330,18 +330,22 @@
   .exp-cert img{display:block;width:100%;height:auto}
   .exp-cert figcaption{color:var(--muted);font-size:.88rem;line-height:1.6;padding:9px 2px 0}
 
-  /* Lightbox */
-  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(10,18,14,.94);
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  /* Lightbox: no backdrop-filter — it leaves stale-paint ghosting (overlapping
+     card text) in iOS webviews after the overlay closes. Near-opaque instead. */
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgb(10,18,14);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:20px 20px max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   .lightbox[hidden]{display:none}
-  .lightbox figure{margin:0;max-width:min(1100px,100%);text-align:center}
-  .lightbox img{max-width:100%;max-height:calc(100dvh - 170px);width:auto;height:auto;
-    border-radius:10px;background:#fff}
+  html.lb-open,html.lb-open body{overflow:hidden}
+  .lightbox figure{margin:0;width:100%;max-width:min(1100px,100%);text-align:center}
+  #lbImgSlot{display:block}
+  .lightbox img{display:block;margin:0 auto;max-width:100%;
+    max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;
+    object-fit:contain;border-radius:10px;background:#fff;transition:opacity .15s ease}
+  .lightbox img.lb-loading{opacity:.35}
   .lightbox figcaption{color:#f2ecdc;margin-top:14px;font-size:.98rem;line-height:1.55;text-wrap:balance}
   .lightbox figcaption .lb-count{display:block;color:#b3c0b2;font-family:var(--mono);font-size:.78rem;margin-top:4px}
-  .lb-btn{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  .lb-btn{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
     background:rgba(255,255,255,.08);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;
     display:grid;place-items:center}
   .lb-btn:hover{background:rgba(255,255,255,.2)}
@@ -418,6 +422,13 @@
   .tile:hover,.doc:hover,.proj:hover,.contact-links>a:hover,.vol-photos a:hover,
   .arch a:hover,.honor-fig a:hover,.exp-cert a:hover{
     transform:translateY(-2px);border-color:var(--teal);box-shadow:var(--shadow)}
+  /* Touch: a tap leaves :hover stuck, and the transformed layer ghosts over
+     neighbouring card text after the lightbox closes. No lift without hover. */
+  @media(hover:none){
+    .tile:hover,.doc:hover,.proj:hover,.contact-links>a:hover,.vol-photos a:hover,
+    .arch a:hover,.honor-fig a:hover,.exp-cert a:hover{transform:none;box-shadow:none}
+    .tile:hover .tile-img img{transform:none}
+  }
   .proj summary:hover{background:var(--bg-soft)}
   .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 30px}
   .filter-bar button{min-height:44px;padding:8px 18px;border-radius:999px;cursor:pointer;
@@ -1403,10 +1414,25 @@
     if(hf){hf.setAttribute('aria-label',zh?'篩選榮譽':'Filter honors');}
     if(pf){pf.setAttribute('aria-label',zh?'篩選照片':'Filter photos');}
   }
+  /* The <img> is created once and never removed: destroying and recreating it
+     on every open made iOS webviews paint a black, zero-height frame when the
+     same certificate was opened a second time. Keeping the element (and its
+     decoded bitmap) means reopening the same image needs no re-decode. */
+  var lbToken=0,lbCurrentSrc='',lbRetried=false;
+  function lbRetry(){
+    if(!lbImg||!lbCurrentSrc||lbRetried){return;}
+    lbRetried=true;
+    lbImg.setAttribute('src',lbCurrentSrc+(lbCurrentSrc.indexOf('?')<0?'?':'&')+'lb-retry=1');
+  }
   function lbShow(){
     var it=lbItems[lbIndex];if(!it){return;}
-    if(!lbImg){lbImg=document.createElement('img');lbImg.id='lbImg';lbImgSlot.appendChild(lbImg);}
-    lbImg.setAttribute('src',it.src);
+    var token=++lbToken;
+    if(!lbImg){
+      lbImg=document.createElement('img');lbImg.id='lbImg';
+      lbImg.setAttribute('decoding','async');
+      lbImg.addEventListener('error',lbRetry);
+      lbImgSlot.appendChild(lbImg);
+    }
     lbImg.setAttribute('alt',it.alt||'');
     lbCap.textContent=it.cap||'';
     lbCount.textContent=lbItems.length>1?(lbIndex+1)+' / '+lbItems.length:'';
@@ -1414,15 +1440,41 @@
     if(dl){dl.hidden=!it.download;if(it.download){dl.setAttribute('href',it.download);}}
     document.getElementById('lbPrev').hidden=lbItems.length<2;
     document.getElementById('lbNext').hidden=lbItems.length<2;
+    var shown=lbImg.getAttribute('src');
+    if((shown===it.src||shown===it.src+'?lb-retry=1')&&lbImg.complete&&lbImg.naturalWidth>0){
+      lbCurrentSrc=it.src;lbImg.classList.remove('lb-loading');return;
+    }
+    lbCurrentSrc=it.src;lbRetried=false;
+    lbImg.classList.add('lb-loading');
+    lbImg.setAttribute('src',it.src);
+    var done=function(){if(token===lbToken){lbImg.classList.remove('lb-loading');}};
+    if(lbImg.decode){
+      lbImg.decode().then(done,function(){
+        if(token!==lbToken){return;}
+        if(lbImg.complete&&lbImg.naturalWidth>0){done();}else{lbRetry();done();}
+      });
+    }else if(lbImg.complete){done();}
+    else{
+      lbImg.addEventListener('load',function onLoad(){
+        lbImg.removeEventListener('load',onLoad);done();
+      });
+    }
   }
   function lbOpen(items,index,trigger){
     lbItems=items;lbIndex=index;lbReturnFocus=trigger||null;
+    document.documentElement.classList.add('lb-open');
     lb.hidden=false;lbShow();
     document.getElementById('lbClose').focus();
   }
   function lbClose(){
-    lb.hidden=true;if(lbImg){lbImg.remove();lbImg=null;}
-    if(lbReturnFocus&&lbReturnFocus.focus){lbReturnFocus.focus();}
+    lbToken++;
+    lb.hidden=true;
+    document.documentElement.classList.remove('lb-open');
+    /* Keep lbImg and its src: the next open reuses the decoded bitmap. */
+    if(lbReturnFocus&&lbReturnFocus.focus){
+      try{lbReturnFocus.focus({preventScroll:true});}
+      catch(e){lbReturnFocus.focus();}
+    }
   }
   function lbStep(d){lbIndex=(lbIndex+d+lbItems.length)%lbItems.length;lbShow();}
   document.getElementById('lbClose').addEventListener('click',lbClose);
@@ -1471,7 +1523,7 @@
           var fig=links[i].closest('figure'),capEl=fig?fig.querySelector('figcaption'):null;
           if(links[i]===link){idx=items.length;}
           items.push({src:links[i].getAttribute('href'),alt:im.getAttribute('alt'),
-                      cap:capEl?capEl.textContent.trim():im.getAttribute('alt')});
+                      cap:capEl?(capEl.innerText||capEl.textContent).trim().replace(/\s+/g,' '):im.getAttribute('alt')});
         }
         lbOpen(items,idx,link);
       });
@@ -1490,6 +1542,9 @@
           for(var k=0;k<items.length;k++){
             items[k].hidden=!(f==='all'||items[k].getAttribute(attr)===f);
           }
+          /* Force a synchronous reflow so grid/column relayout repaints in
+             one pass instead of leaving overlapping card text behind. */
+          void document.body.offsetHeight;
         });
       })(btns[i]);
     }

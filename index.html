@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Cj0MewlPdxyclmIX/vP9QnJDRZ6ApRvS/s0P/jHE4mY='; script-src-attr 'none'; style-src 'sha256-pORiLfXiWbsO8wvOvuwrVP3plIhLhPQklIGRqFSDDH0='; style-src-attr 'none'; font-src 'none'; img-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ShsT1uNTw3xuNMy4FBnXl8uuc731chYvcEfZSGk0Y1M='; script-src-attr 'none'; style-src 'sha256-pORiLfXiWbsO8wvOvuwrVP3plIhLhPQklIGRqFSDDH0='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -1536,9 +1536,10 @@
       if(!link.querySelector('img')){return;}
       link.addEventListener('click',function(e){
         e.preventDefault();
-        /* Proof documents open as a single item taken from the clicked
-           link itself — no group list, no index that could shift by one. */
-        if(link.closest('.honor-docs')){
+        /* Proof documents and volunteering photos open as a single item
+           taken from the clicked link itself — no group list, no index
+           that could shift by one. */
+        if(link.closest('.honor-docs,.vol-photos')){
           var dim=link.querySelector('img'),dfig=link.closest('figure'),
               dcap=dfig?dfig.querySelector('figcaption'):null;
           lbOpen([{src:link.getAttribute('href'),alt:dim.getAttribute('alt'),

@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PC78PsnISPfslUy2mYQ+y5o71iKLgjR1TcBWLyjS1wU='; script-src-attr 'none'; style-src 'sha256-oiXZngfvp4TFJ+1OJPK9E/022VcJx7CVG7FBKLD2J64='; style-src-attr 'none'; font-src 'none'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Li-Ting Chen 陳立庭 — Robotics, Embedded Systems & Edge AI. Taiwan Tech ECE, ranked 1st in department.">
+<title>Li-Ting Chen 陳立庭 — Robotics, Embedded Systems & Edge AI</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Li-Ting Chen 陳立庭 — Robotics, Embedded Systems & Edge AI">
+<meta property="og:description" content="Robotics, embedded systems and edge AI — Taiwan Tech ECE, ranked 1st in department. Open to Summer 2027 internships.">
+<meta property="og:url" content="https://jacksonchen-tw.github.io/">
+<meta property="og:image" content="https://jacksonchen-tw.github.io/assets/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait of Li-Ting Chen 陳立庭">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Li-Ting Chen 陳立庭 — Robotics, Embedded Systems & Edge AI">
+<meta name="twitter:description" content="Robotics, embedded systems and edge AI — Taiwan Tech ECE, ranked 1st in department. Open to Summer 2027 internships.">
+<meta name="twitter:image" content="https://jacksonchen-tw.github.io/assets/og-card.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23cfe8e2' stroke='%230b4f4a' stroke-width='2'/%3E%3Cg fill='none' stroke='%230b4f4a' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 14v6'/%3E%3Crect x='16' y='20' width='32' height='26' rx='7'/%3E%3Cpath d='M10 30v7M54 30v7M26 40h12'/%3E%3C/g%3E%3Ccircle cx='32' cy='11' r='3' fill='%230b4f4a'/%3E%3Ccircle cx='26' cy='32' r='2.6' fill='%230b4f4a'/%3E%3Ccircle cx='38' cy='32' r='2.6' fill='%230b4f4a'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f7f3e8; --bg-soft:#f1ebdb; --surface:#fbf8ef; --surface-2:#efe8d6;
+    --ink:#1c2b24; --ink-soft:#33473c; --muted:#5d6f63; --faint:#5f7063;
+    --teal:#0f766e; --teal-deep:#0b4f4a; --teal-tint:#cfe8e2; --teal-tint-2:#dcefe9;
+    --line:#ddd3ba; --line-soft:#e6dec9;
+    --green:#166534; --green-bg:#d9f2df; --amber:#855c0f; --on-teal:#ffffff;
+    --serif:Georgia,"Times New Roman","Songti TC","PMingLiU","Noto Serif TC",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --radius:16px; --shadow:0 10px 28px rgba(28,43,36,.10);
+  }
+  html[data-theme="dark"]{
+    --bg:#12211c; --bg-soft:#16281f; --surface:#182b23; --surface-2:#1e352b;
+    --ink:#f2ecdc; --ink-soft:#ddd6c2; --muted:#b3c0b2; --faint:#8ba092;
+    --teal:#7fd1c0; --teal-deep:#a7e3d6; --teal-tint:#1e3d33; --teal-tint-2:#24463a;
+    --line:#2c463a; --line-soft:#243b31;
+    --green:#4ade80; --green-bg:#173a26; --amber:#e3b45c; --on-teal:#0b2e28; --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]){
+    --bg:#12211c; --bg-soft:#16281f; --surface:#182b23; --surface-2:#1e352b;
+    --ink:#f2ecdc; --ink-soft:#ddd6c2; --muted:#b3c0b2; --faint:#8ba092;
+    --teal:#7fd1c0; --teal-deep:#a7e3d6; --teal-tint:#1e3d33; --teal-tint-2:#24463a;
+    --line:#2c463a; --line-soft:#243b31;
+    --green:#4ade80; --green-bg:#173a26; --amber:#e3b45c; --on-teal:#0b2e28; --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+    transition:background-color .25s ease,color .25s ease;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  ::selection{background:var(--teal-tint);color:var(--ink)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif)}
+
+  header{position:sticky;top:0;z-index:50;background:var(--bg);
+    border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;gap:14px;min-height:64px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--serif);
+    font-weight:700;font-size:1.05rem;white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand .mark{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--teal-tint);color:var(--teal-deep);font-size:.72rem;font-weight:900;
+    border:1px solid var(--line)}
+  .brand .zh{color:var(--muted);font-weight:600;font-size:.92rem;margin-left:8px}
+  nav.links{display:flex;gap:6px;margin-left:6px}
+  nav.links a{color:var(--ink-soft);font-family:var(--serif);font-size:.95rem;padding:8px 8px;white-space:nowrap;border-radius:9px;
+    min-height:44px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--teal-deep);background:var(--surface-2);text-decoration:none}
+  .theme-btn{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;
+    border:1px solid transparent;background:transparent;color:var(--ink-soft);
+    display:grid;place-items:center}
+  .theme-btn:hover{background:var(--surface-2);border-color:var(--line)}
+  .theme-btn svg{width:20px;height:20px}
+  .theme-btn .moon{display:none}
+  html[data-theme="dark"] .theme-btn .sun{display:none}
+  html[data-theme="dark"] .theme-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) .theme-btn .sun{display:none}
+    html:not([data-theme="light"]) .theme-btn .moon{display:block}
+  }
+  nav.links a.active{background:var(--teal-tint);color:var(--teal-deep);font-weight:700}
+  nav.links a.nav-resume{background:var(--teal);color:var(--on-teal);font-weight:700;border-radius:999px;padding:8px 16px;margin-left:4px}
+  nav.links a.nav-resume:hover{background:var(--teal-deep);color:var(--on-teal)}
+  .nav{position:relative}
+  .nav-toggle{display:none;margin-left:4px;flex:none;width:44px;height:44px;border-radius:12px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);place-items:center}
+  .nav-toggle svg{width:22px;height:22px}
+  @media(max-width:1020px){
+    .brand .zh{display:none}
+    .nav-toggle{display:grid}
+    nav.links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:60;
+      flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:10px;
+      background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+    nav.links.open{display:flex}
+    nav.links a{min-height:48px;padding:10px 14px;font-size:1.05rem}
+    nav.links a.nav-resume{margin:6px 0 2px;justify-content:center}
+  }
+
+  .hero{padding:84px 0 0}
+  .hero-grid{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:center}
+  .avatar{width:340px;height:340px;max-width:100%;aspect-ratio:1;border-radius:50%;margin:0 auto;
+    background:var(--teal-tint-2);border:1px solid var(--line);overflow:hidden;position:relative}
+  .avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%}
+  .name-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  h1{font-size:clamp(2.5rem,5.4vw,3.6rem);line-height:1.12;margin:0;font-weight:900}
+  h1 .zh{font-size:.44em;font-weight:700;color:var(--muted);letter-spacing:.3em;margin-left:14px;white-space:nowrap}
+  .socials{display:inline-flex;gap:4px;align-items:center}
+  .socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft)}
+  .socials a:hover{background:var(--surface-2);color:var(--teal-deep);text-decoration:none}
+  .socials svg{width:19px;height:19px}
+  .badge{margin:0 0 20px;display:inline-flex;align-items:center;gap:8px;background:var(--green-bg);
+    color:var(--green);font-weight:700;font-size:.88rem;padding:7px 15px;border-radius:999px;white-space:nowrap}
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .role{font-family:var(--serif);font-size:clamp(1.12rem,2.4vw,1.35rem);color:var(--teal-deep);
+    font-weight:600;margin:14px 0 0}
+  .lede{font-family:var(--serif);font-size:1.06rem;line-height:1.85;color:var(--ink-soft);margin:26px 0 0;max-width:40em}
+  .lede strong{color:var(--ink)}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .cta-btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:12px;
+    background:var(--teal-tint);color:var(--ink);font-family:var(--serif);font-weight:600;font-size:1rem;
+    border:1px solid transparent;transition:transform .18s ease,background-color .18s ease}
+  .cta-btn:hover{background:var(--teal-tint-2);text-decoration:none;transform:translateY(-2px)}
+  .cta-btn.primary{background:var(--teal);color:var(--on-teal);border-color:transparent}
+  .cta-btn.primary:hover{background:var(--teal-deep);color:var(--on-teal)}
+  html[data-theme="dark"] .cta-btn.primary:hover{background:var(--teal)}
+  .cta-btn.primary svg{color:var(--on-teal)}
+  .cta-btn.secondary{background:transparent;border-color:var(--line)}
+  .cta-btn.secondary:hover{background:var(--surface-2)}
+  .cta-btn svg{width:18px;height:18px;color:var(--teal-deep);flex:none}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:76px;border-top:1px solid var(--line)}
+  .stat{padding:24px 20px 28px;border-left:1px solid var(--line-soft)}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat b{display:block;font-family:var(--serif);font-size:1.85rem;line-height:1.2;font-weight:900}
+  .stat b .unit{font-size:.95rem;color:var(--faint);font-weight:600}
+  .stat span{color:var(--muted);font-size:.9rem}
+  @media(max-width:920px){
+    .hero{padding-top:52px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .avatar{width:232px;height:232px}
+    .badge{margin-left:0}
+    .stats{grid-template-columns:repeat(2,1fr);margin-top:52px}
+    .stat{padding-left:18px}
+    .stat:nth-child(odd){border-left:none;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  }
+
+  section{padding:76px 0;scroll-margin-top:72px}
+  section + section{border-top:1px solid var(--line-soft)}
+  .sec-head{margin-bottom:40px}
+  h2{font-size:clamp(1.8rem,3.6vw,2.35rem);margin:0;font-weight:900;line-height:1.25;text-wrap:balance}
+  h2 .zh{color:var(--faint);font-size:.55em;font-weight:700;margin-left:14px;letter-spacing:.22em}
+  .sec-head p{color:var(--muted);margin:12px 0 0;max-width:44em;text-wrap:balance;font-family:var(--serif);font-size:1.02rem}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px}
+  .about-grid p{color:var(--ink-soft);margin:0 0 18px;font-family:var(--serif);font-size:1.04rem;line-height:1.85;text-wrap:pretty}
+  #about p{text-wrap:pretty}
+  .about-grid p strong{color:var(--ink)}
+  .focus{border-top:1px solid var(--line);display:flex;flex-direction:column}
+  .focus div{padding:18px 2px;border-bottom:1px solid var(--line-soft);flex:1;display:flex;flex-direction:column;justify-content:center}
+  .focus b{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--teal-deep)}
+  .focus span{color:var(--muted);font-size:.94rem}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:34px}}
+
+  .job{display:grid;grid-template-columns:210px 1fr;gap:40px;padding:34px 0;border-top:1px solid var(--line-soft)}
+  .job:first-of-type{border-top:none;padding-top:6px}
+  .when{font-family:var(--mono);font-size:.86rem;color:var(--teal-deep);padding-top:6px;line-height:1.6}
+  .when .loc{display:block;color:var(--faint);font-size:.8rem;margin-top:4px}
+  .when .when-date{white-space:nowrap}
+  .job h3{margin:0;font-size:1.32rem;line-height:1.4;font-weight:700}
+  .job .org{color:var(--muted);font-size:.96rem;margin-top:3px}
+  .job ul{margin:14px 0 0;padding-left:20px;color:var(--ink-soft)}
+  .job li{margin-bottom:9px}
+  .job li strong{color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-family:var(--mono);font-size:.78rem;color:var(--teal-deep);background:var(--teal-tint-2);
+    border:1px solid var(--line-soft);border-radius:999px;padding:4px 12px}
+  @media(max-width:760px){.job{grid-template-columns:1fr;gap:10px}}
+
+  .vol-photos{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+  .vol-photos figure{margin:0;flex:1 1 190px;max-width:330px}
+  .vol-photos a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)}
+  .vol-photos a:hover{border-color:var(--teal)}
+  .vol-photos img{display:block;width:100%;height:215px;object-fit:cover}
+  .vol-photos img.contain{object-fit:contain;padding:6px;border:1px solid var(--line)}
+  .vol-photos figure.vol-cert{flex:0 1 190px;max-width:190px}
+  .vol-photos figcaption{color:var(--muted);font-size:.85rem;line-height:1.55;padding:8px 2px 0}
+  @media(max-width:560px){.vol-photos figure{flex-basis:100%;max-width:none}.vol-photos img{height:230px}}
+
+  .proj{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    margin-bottom:16px;overflow:hidden;transition:transform .18s ease}
+  .proj:hover{transform:translateY(-2px)}
+  .proj summary{list-style:none;cursor:pointer;padding:26px 30px;display:block;position:relative;border-radius:var(--radius)}
+  .proj summary::-webkit-details-marker{display:none}
+  .proj summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+  .proj .kind{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--amber);margin-bottom:7px}
+  .proj h3{margin:0;font-size:1.32rem;line-height:1.4;font-weight:700}
+  .proj .chev{position:absolute;top:26px;right:30px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--teal-deep);transition:transform .2s ease}
+  .proj .chev svg{width:16px;height:16px}
+  .proj[open] .chev{transform:rotate(180deg)}
+  .proj-highlight{color:var(--muted);margin:9px 0 0;font-size:.98rem;line-height:1.6;max-width:38em}
+  .proj summary .metrics{margin-top:16px}
+  .proj summary .metric{padding:12px 14px}
+  .proj summary .metric b{font-size:1.35rem}
+  .proj .kind,.proj h3{padding-right:48px}
+  @media(max-width:760px){
+    .proj .chev{top:22px;right:22px}
+    .proj summary .metrics{grid-template-columns:repeat(3,1fr);gap:8px}
+    .proj summary .metric{padding:10px}
+    .proj summary .metric b{font-size:1.1rem}
+    .proj summary .metric span{font-size:.76rem;line-height:1.45;display:block}
+  }
+  .proj-body{padding:0 30px 28px;border-top:1px solid var(--line-soft)}
+  .proj-body p{color:var(--ink-soft);margin:18px 0 0;max-width:52em}
+  .proj-body p strong{color:var(--ink)}
+  .project-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+  .project-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg-soft);color:var(--teal-deep);font-family:var(--mono);font-size:.85rem;font-weight:700}
+  .project-links a:hover{border-color:var(--teal);text-decoration:none}
+  .badge-private{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line-soft);border-radius:999px;background:var(--surface-2);color:var(--muted);font-family:var(--mono);font-size:.82rem;line-height:1.5}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  .metric{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+  .metric b{display:block;font-family:var(--serif);font-size:1.65rem;line-height:1.2;color:var(--teal-deep);font-weight:900}
+  .metric span{color:var(--muted);font-size:.87rem}
+  @media(max-width:760px){
+    .proj summary{padding:22px}
+    .proj-body{padding:0 22px 24px}
+    .metrics{grid-template-columns:1fr}
+  }
+
+
+  .arch{margin-top:26px}
+  .arch h4{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px;color:var(--teal-deep)}
+  .arch .arch-note{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+  .arch figure{margin:0}
+  .arch a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .arch a:hover{border-color:var(--teal)}
+  .arch img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;background:var(--surface)}
+  .arch figure.video-fig{max-width:780px;margin:0 auto}
+  .arch video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#000}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .steps span{text-align:center;font-size:.85rem;line-height:1.45;color:var(--ink-soft);background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:12px;padding:7px 4px}
+  .steps b{color:var(--teal-deep)}
+  @media(max-width:560px){.steps{gap:5px}.steps span{font-size:.72rem;padding:6px 2px}}
+  .arch figcaption{color:var(--muted);font-size:.88rem;line-height:1.6;padding:10px 2px 0}
+  .arch figcaption b{color:var(--ink-soft)}
+  .arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  .arch-grid .span2{grid-column:span 2}
+  @media(max-width:760px){.arch-grid{grid-template-columns:1fr}.arch-grid .span2{grid-column:span 1}}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-col{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:26px}
+  .skill-col h3{margin:0;font-size:1.08rem;font-weight:700}
+  .skill-col .zh{color:var(--faint);font-size:.85rem;font-weight:600;margin-left:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-family:var(--mono);font-size:.82rem;background:var(--bg-soft);border:1px solid var(--line-soft);
+    color:var(--ink-soft);border-radius:999px;padding:6px 13px}
+  .training{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:24px 26px;display:flex;gap:18px;align-items:flex-start}
+  .training .badge-nv{flex:none;font-family:var(--mono);color:var(--teal-deep);
+    background:var(--teal-tint);border-radius:9px;padding:8px 13px;font-size:.85rem}
+  .training p{margin:0;color:var(--ink-soft)}
+  .training p strong{color:var(--ink)}
+  @media(max-width:900px){.skills{grid-template-columns:1fr}.training{flex-direction:column;gap:12px}}
+
+  .honor-group{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;color:var(--amber);
+    margin:38px 0 6px;text-transform:uppercase}
+  .honor-group:first-of-type{margin-top:0}
+  .honors{border-top:1px solid var(--line)}
+  .honor{display:grid;grid-template-columns:110px 1fr auto;gap:26px;padding:20px 2px;
+    border-bottom:1px solid var(--line-soft);align-items:baseline}
+  .honor .yr{font-family:var(--mono);color:var(--teal-deep);font-size:.88rem}
+  .honor b{display:block;font-family:var(--serif);font-size:1.08rem;line-height:1.5;font-weight:700}
+  .honor span.desc{color:var(--muted);font-size:.93rem}
+  .honor .pill{font-family:var(--mono);font-size:.74rem;color:var(--green);background:var(--green-bg);
+    border-radius:999px;padding:4px 11px;white-space:nowrap}
+  @media(max-width:700px){
+    .honor{grid-template-columns:1fr;gap:5px}
+    .honor .pill{justify-self:start}
+  }
+  .honor-fig{margin:4px 0 26px 136px;max-width:520px}
+  .honor-fig a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .honor-fig a:hover{border-color:var(--teal)}
+  .honor-fig img{display:block;width:100%;height:auto}
+  .honor-fig figcaption{color:var(--muted);font-size:.88rem;line-height:1.6;padding:9px 2px 0}
+  @media(max-width:700px){.honor-fig{margin-left:0}}
+
+  .photos-link{font-family:var(--mono);font-size:.82rem;white-space:nowrap;margin-left:6px}
+  /* Masonry: natural aspect ratios, caption below the photo, never over it */
+  .gallery{columns:3;column-gap:16px}
+  .tile{break-inside:avoid;margin:0 0 16px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);overflow:hidden;transition:border-color .18s ease}
+  .tile:hover{border-color:var(--teal)}
+  .tile-img{display:block;width:100%;padding:0;border:0;background:var(--surface-2);cursor:zoom-in;overflow:hidden}
+  .tile-img img{display:block;width:100%;height:auto;transition:transform .25s ease}
+  .tile:hover .tile-img img{transform:scale(1.02)}
+  .tile .cap{padding:15px 18px 17px}
+  .tile .cat{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:5px}
+  .tile h3{margin:0;font-size:1.08rem;line-height:1.45;font-weight:700;color:var(--ink)}
+  .tile p{margin:5px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+  @media(max-width:900px){.gallery{columns:2;column-gap:12px}.tile{margin-bottom:12px}}
+  @media(max-width:480px){.tile .cap{padding:12px 14px 14px}.tile h3{font-size:.98rem}.tile p{font-size:.82rem}}
+
+  /* Documents & notices inside Honors: small click-to-enlarge previews */
+  .honor-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:14px 0 8px;align-items:start}
+  .doc{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+  .doc:hover{border-color:var(--teal)}
+  .doc a{display:block;aspect-ratio:4/3;background:#fff;cursor:zoom-in;overflow:hidden}
+  .doc img{display:block;width:100%;height:100%;object-fit:cover}
+  /* Per-document crop focus so every preview fills the same 4/3 frame:
+     certificates keep the title/name band, email notices keep the
+     subject/sender at the left. Clicking opens the full document. */
+  .doc:nth-child(1) img{object-position:center 30%}
+  .doc:nth-child(2) img{object-position:left center}
+  .doc:nth-child(3) img{object-position:left center}
+  .doc:nth-child(4) img{object-position:center 25%}
+  .doc figcaption{padding:12px 14px 14px}
+  .doc figcaption b{display:block;font-family:var(--serif);font-size:.98rem;line-height:1.45;color:var(--ink)}
+  .doc figcaption span{display:block;color:var(--muted);font-size:.85rem}
+  @media(max-width:900px){.honor-docs{grid-template-columns:repeat(2,1fr);gap:12px}}
+  @media(max-width:640px){
+    .honor-docs{gap:10px}
+    .doc figcaption{padding:10px 11px 12px}
+    .doc figcaption b{font-size:.86rem;line-height:1.4}
+    .doc figcaption span{font-size:.76rem;line-height:1.45;margin-top:2px}
+  }
+  .exp-cert{margin:20px 0 0;max-width:440px}
+  .exp-cert a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+  .exp-cert a:hover{border-color:var(--teal)}
+  .exp-cert img{display:block;width:100%;height:auto}
+  .exp-cert figcaption{color:var(--muted);font-size:.88rem;line-height:1.6;padding:9px 2px 0}
+
+  /* Lightbox: no backdrop-filter — it leaves stale-paint ghosting (overlapping
+     card text) in iOS webviews after the overlay closes. Near-opaque instead. */
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgb(10,18,14);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px 20px max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .lightbox[hidden]{display:none}
+  html.lb-open,html.lb-open body{overflow:hidden}
+  .lightbox figure{margin:0;width:100%;max-width:min(1100px,100%);text-align:center}
+  #lbImgSlot{display:grid;place-items:center;min-height:min(46dvh,520px)}
+  .lightbox img{display:block;margin:0 auto;max-width:100%;
+    max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;
+    object-fit:contain;border-radius:10px;background:#fff}
+  .lightbox img.lb-loading{opacity:0;visibility:hidden}
+  .lightbox figcaption{color:#f2ecdc;margin-top:14px;font-size:.98rem;line-height:1.55;text-wrap:balance}
+  .lightbox figcaption .lb-count{display:block;color:#b3c0b2;font-family:var(--mono);font-size:.78rem;margin-top:4px}
+  .lb-btn{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.08);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;
+    display:grid;place-items:center}
+  .lb-btn:hover{background:rgba(255,255,255,.2)}
+  .lb-close{top:16px;right:16px}
+  .lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:14px;top:50%;transform:translateY(-50%)}
+  @media(max-width:560px){.lb-prev{left:6px}.lb-next{right:6px}.lightbox{padding-left:10px;padding-right:10px}}
+
+  .contact-box{border:1px solid var(--line);border-radius:20px;background:var(--surface);
+    padding:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .contact-box h2{margin-bottom:14px}
+  .contact-box p{color:var(--muted);margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.8}
+  .contact-links{display:grid;gap:12px}
+  .contact-links>a,.copy-row{display:flex;align-items:center;gap:14px;background:var(--bg);
+    border:1px solid var(--line);border-radius:12px;padding:15px 18px;color:var(--ink);
+    min-height:58px;font-size:1rem;word-break:break-all}
+  .contact-links>a:hover{border-color:var(--teal);text-decoration:none}
+  .copy-row>span{flex:1;min-width:0}
+  .copy-row .email-text{color:var(--ink);word-break:break-all}
+  .copy-row .email-text:hover{color:var(--teal-deep)}
+  .contact-links .ic{flex:none;width:21px;height:21px;color:var(--teal-deep)}
+  .contact-links small{display:block;color:var(--faint);font-size:.76rem;font-family:var(--mono);letter-spacing:.08em}
+  .copy-btn{margin-left:auto;flex:none;font-family:var(--mono);font-size:.8rem;background:var(--teal-tint);
+    color:var(--teal-deep);border:1px solid transparent;border-radius:8px;padding:9px 16px;min-height:44px;min-width:44px;cursor:pointer}
+  .copy-btn:hover{background:var(--teal-tint-2)}
+  @media(max-width:860px){.contact-box{grid-template-columns:1fr;padding:30px 24px}}
+  @media(max-width:560px){
+    .contact-links>a,.copy-row{font-size:.93rem;padding:14px 15px;gap:11px}
+    .copy-row{flex-wrap:wrap}
+    .cta-btn{flex:1 1 42%;justify-content:center;padding:12px 14px}
+  }
+
+  footer{border-top:1px solid var(--line-soft);padding:28px 0 38px;color:var(--muted);font-size:.92rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-right:72px}
+  footer .socials a{width:44px;height:44px}
+
+  :root{color-scheme:light dark}
+  html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="light"]{color-scheme:light}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  [hidden]{display:none!important}
+  .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--surface);
+    color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 16px;transition:top .15s ease}
+  .skip-link:focus{top:12px}
+  .pos-c20{object-position:center 20%}
+  .pos-c28{object-position:center 28%}
+  .pos-c30{object-position:center 30%}
+  .pos-c32{object-position:center 32%}
+  .pos-c38{object-position:center 38%}
+  .pos-c42{object-position:center 42%}
+  .pos-42-15{object-position:42% 15%}
+  .pos-62-18{object-position:62% 18%}
+  .vol-photos figure.vol-wide{flex-basis:420px;max-width:560px}
+  .contact-links .email-text{color:var(--ink)}
+  .clipboard-helper{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+  @media print{
+    html{--bg:#fff!important;--bg-soft:#fff!important;--surface:#fff!important;--surface-2:#fff!important;
+      --ink:#111!important;--ink-soft:#222!important;--muted:#444!important;--faint:#555!important;
+      --teal:#0b4f4a!important;--teal-deep:#0b4f4a!important;--teal-tint:#e6f2ef!important;
+      --teal-tint-2:#eef6f3!important;--line:#bbb!important;--line-soft:#ddd!important;
+      --green:#14532d!important;--green-bg:#e7f4ea!important;--amber:#7a5510!important;color-scheme:light}
+    body{background:#fff}
+    header,.copy-btn,.hero-cta,.skip-link,.proj .chev{display:none!important}
+    .hero{padding-top:24px}
+    section{padding:36px 0}
+    .proj,.tile,.honor,.job,.metric,.skill-col,.contact-box{break-inside:avoid}
+    .arch video{display:none}
+    .lightbox{display:none!important}
+    a[href^="https://"]::after{content:" (" attr(href) ")";font-size:.82em;word-break:break-all}
+  }
+
+  .tile,.doc,.proj,.contact-links>a,.copy-row,.vol-photos a,.arch a,.honor-fig a,.exp-cert a{
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .tile:hover,.doc:hover,.proj:hover,.contact-links>a:hover,.vol-photos a:hover,
+  .arch a:hover,.honor-fig a:hover,.exp-cert a:hover{
+    transform:translateY(-2px);border-color:var(--teal);box-shadow:var(--shadow)}
+  /* Touch: a tap leaves :hover stuck, and the transformed layer ghosts over
+     neighbouring card text after the lightbox closes. No lift without hover. */
+  @media(hover:none){
+    .tile:hover,.doc:hover,.proj:hover,.contact-links>a:hover,.vol-photos a:hover,
+    .arch a:hover,.honor-fig a:hover,.exp-cert a:hover{transform:none;box-shadow:none}
+    .tile:hover .tile-img img{transform:none}
+  }
+  .proj summary:hover{background:var(--bg-soft)}
+  .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 30px}
+  .filter-bar button{min-height:44px;padding:8px 18px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    font:inherit;font-size:.92rem;font-weight:600}
+  .filter-bar button:hover{border-color:var(--teal);color:var(--teal-deep)}
+  .filter-bar button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+  .back-top{position:fixed;right:18px;z-index:90;width:48px;height:48px;border-radius:50%;cursor:pointer;
+    bottom:calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border:1px solid var(--line);background:var(--surface);color:var(--teal-deep);
+    box-shadow:var(--shadow);display:grid;place-items:center;font-size:1.25rem;line-height:1}
+  .back-top:hover{border-color:var(--teal);transform:translateY(-2px)}
+  .lb-download{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:9px 20px;
+    border-radius:999px;background:#f2ecdc;color:#12211c;font-weight:700;font-size:.92rem}
+  .lb-download:hover{text-decoration:none;background:#fff}
+  @media print{.back-top,.filter-bar,.nav-toggle{display:none!important}}
+  .lang-switch{display:inline-flex;margin-left:auto;border:1px solid var(--line);border-radius:999px;
+    padding:3px;background:var(--surface);flex:none}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;
+    font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:44px;min-width:44px;line-height:1.2}
+  .lang-switch button:hover{color:var(--teal-deep)}
+  .lang-switch button[aria-pressed="true"]{background:var(--teal-tint);color:var(--teal-deep)}
+  .theme-btn{margin-left:4px}
+  html[lang^="zh"] h1 .zh{letter-spacing:.06em}
+  html[lang^="zh"] h2 .zh{letter-spacing:.04em}
+  html[lang^="zh"] body{line-break:strict;text-spacing-trim:trim-start}
+  html[lang^="zh"] .contact-box h2 .zh{display:block;margin-left:0}
+  html[lang^="zh"] p,html[lang^="zh"] li,html[lang^="zh"] figcaption,
+  html[lang^="zh"] .proj-highlight,html[lang^="zh"] .contact-box h2{text-wrap:pretty}
+  .nb{white-space:nowrap}
+  @media(max-width:560px){
+    .nav{gap:10px}
+    .lang-switch button{padding:6px 10px;font-size:.82rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><circle cx="12" cy="2.6" r="1.1" fill="currentColor" stroke="none"/><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M2.8 11v3M21.2 11v3"/><circle cx="9.3" cy="11.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="14.7" cy="11.2" r="1.15" fill="currentColor" stroke="none"/><path d="M9.5 15.2h5"/></svg></span><span class="brand-name" data-i18n="brand">Li-Ting Chen<span class="zh">陳立庭</span></span></a>
+    <nav class="links" id="navLinks" aria-label="Sections" data-i18n-aria="nav-aria">
+      <a href="#about" data-i18n="nav-about">About</a>
+      <a href="#experience" data-i18n="nav-experience">Experience</a>
+      <a href="#projects" data-i18n="nav-projects">Projects</a>
+      <a href="#skills" data-i18n="nav-skills">Skills</a>
+      <a href="#honors" data-i18n="nav-honors">Honors</a>
+      <a href="#photos" data-i18n="nav-photos">Photos</a>
+      <a href="#volunteering" data-i18n="nav-volunteering">Volunteering</a>
+      <a class="keep" href="#contact" data-i18n="nav-contact">Contact</a>
+      <a class="nav-resume resume-btn" href="assets/Li-Ting_Chen_Resume.pdf" download="Li-Ting_Chen_Resume.pdf" data-i18n="nav-resume">Resume</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="lang-switch" role="group" aria-label="Language" id="langSwitch">
+      <button type="button" id="langZh" aria-pressed="true">中文</button>
+      <button type="button" id="langEn" aria-pressed="false">EN</button>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="avatar">
+          <img src="assets/images/d9aa8f44a92c.webp" data-i18n-alt="alt-avatar" alt="Li-Ting Chen 陳立庭" width="800" height="800" decoding="async" fetchpriority="high">
+        </div>
+        <div>
+          <span class="badge" data-i18n="badge">Open to Summer 2027 Internships</span>
+          <div class="name-row">
+            <h1 data-i18n="h1">Li-Ting Chen<span class="zh">陳立庭</span></h1>
+            <span class="socials">
+              <a href="https://www.linkedin.com/in/liting-chen-tw/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg>
+              </a>
+              <a href="https://github.com/JacksonChen-TW" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </a>
+              <a href="#contact" class="email-link" data-i18n-aria="aria-email" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </span>
+          </div>
+          <p class="role" data-i18n="role">Robotics, Embedded Systems &amp; Edge AI</p>
+          <p class="lede" data-i18n="lede1">I'm a junior in the Electrical and Computer Engineering track of the Applied Science bachelor's program at <strong>National Taiwan University of Science and Technology</strong>, ranked <strong>1st in my department</strong>. I like hardware-software integration — taking models from training to deployment, applying digital twin technology to robot arms and drones, and writing STM32 firmware. Lately I've been designing a 32-bit RISC-V CNN accelerator.</p>
+          <div class="hero-cta">
+            <a class="cta-btn primary" href="#projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span data-i18n="cta-projects">View Projects</span></a>
+            <a class="cta-btn secondary resume-btn" href="assets/Li-Ting_Chen_Resume.pdf" download="Li-Ting_Chen_Resume.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
+              <span data-i18n="cta-resume">Resume / CV</span></a>
+            <a class="cta-btn secondary" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span data-i18n="cta-contact">Contact</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>3.96<span class="unit"> / 4.30</span></b><span data-i18n="stat1">GPA, cumulative</span></div>
+        <div class="stat"><b>#1</b><span data-i18n="stat2">in my department</span></div>
+        <div class="stat"><b>2026</b><span data-i18n="stat3">College Outstanding Youth 院傑出青年</span></div>
+        <div class="stat"><b>2028</b><span data-i18n="stat4">B.S. expected, Taiwan Tech 台科大</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-about">About<span class="zh">關於我</span></h2></div>
+      <div class="about-grid">
+        <div>
+          <p data-i18n="about1">I'm a junior in the <strong>Electrical and Computer Engineering track</strong> of Taiwan Tech's Applied Science program, with minors in Technology Management and <span class="nb">Finance</span>. I'm very interested in <strong>hardware–software integration</strong>. In my past internships, I was responsible for everything from model training and edge deployment to drone sensor-noise tuning and real-flight validation.</p>
+          <p data-i18n="about2">At <strong>ITRI</strong>, I wired Vision-Language-Action planning into PX4 drone flight control and built robot-arm workflows in NVIDIA Isaac Sim. At <strong>Hsiang Cheng Electric</strong>, I wrote STM32 firmware for a cable tester that has since been delivered to field engineers for everyday use. At <strong>Oyama College in Japan</strong>, I trained CNNs on acoustic data. More recently, I've been implementing a <strong>32-bit RISC-V CNN accelerator</strong> in Verilog, aiming for tape-out in the second half of 2027.</p>
+          <p data-i18n="about3">I'm looking for a <strong>Summer 2027 internship</strong> in robotics, embedded systems, computer vision / AOI, or edge AI. I'm comfortable working across the stack—from RTL and firmware to edge perception.</p>
+        </div>
+        <div class="focus">
+          <div data-i18n="focus1"><b>Robotics &amp; autonomy</b><span>ROS 2, PX4 / MAVLink, Isaac Sim digital twins, VLA path planning</span></div>
+          <div data-i18n="focus2"><b>Embedded &amp; firmware</b><span>STM32, embedded C, Jetson, hardware bring-up and validation</span></div>
+          <div data-i18n="focus3"><b>Edge AI &amp; silicon</b><span>YOLO11 AOI inspection, RISC-V RTL design, CNN acceleration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-experience">Experience<span class="zh">經歷</span></h2>
+        <p data-i18n="exp-intro">I've worked at a research institute, a company, and a lab in Japan — all of it hands-on, with real hardware. <a class="photos-link" href="#photos">相關照片 ↓</a></p></div>
+
+      <article class="job">
+        <div class="when" data-i18n="exp1-when"><span class="when-date">Dec 2026 – Present</span><span class="loc">ITRI · Chung Hsing Campus, Taiwan</span></div>
+        <div>
+          <h3 data-i18n="exp1-title">Robotics Vision Engineering Intern</h3>
+          <div class="org" data-i18n="exp1-org">Industrial Technology Research Institute (ITRI), Information &amp; Communications Research Labs</div>
+          <ul>
+            <li data-i18n="exp1-li1">Built an <strong>NVIDIA Isaac Sim digital-twin pipeline</strong> (Ubuntu) for <strong>robotic arm manipulation</strong>.</li>
+            <li data-i18n="exp1-li2">Automated <strong>Python teleoperation trajectory generation</strong> for pick-and-place tasks, validating <strong>sim-to-real alignment</strong> against physical hardware.</li>
+          </ul>
+          <div class="tags"><span class="tag">Isaac Sim</span><span class="tag">Python</span><span class="tag">Ubuntu</span><span class="tag" data-i18n="tag-digital-twin">Digital Twin</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when" data-i18n="exp2-when"><span class="when-date">Jul – Sep 2026</span><span class="loc">ITRI · Taiwan</span></div>
+        <div>
+          <h3 data-i18n="exp2-title">Drone Flight Control &amp; Systems Integration Intern</h3>
+          <div class="org" data-i18n="exp2-org">Industrial Technology Research Institute (ITRI)</div>
+          <ul>
+            <li data-i18n="exp2-li1">Integrated <strong>Cube Orange+ (PX4 / MAVLink)</strong>, <strong>NVIDIA Jetson</strong>, and the ground station (<strong>ROS 2 / JSON</strong>) for real-time telemetry and flight-state control.</li>
+            <li data-i18n="exp2-li2">Connected <strong>Vision-Language-Action (VLA)</strong> path planning and depth perception to PX4 for <strong>VLA-guided obstacle avoidance</strong>, turning obstacle detections directly into avoidance maneuvers.</li>
+            <li data-i18n="exp2-li3">Validated takeoff, landing, waypoint navigation, hovering, and obstacle avoidance in <strong>Gazebo and Isaac Sim</strong> before outdoor test flights; mitigated <strong>IMU/depth sensor noise</strong> across outdoor test flights to close the <strong>sim-to-real gap</strong>.</li>
+          </ul>
+          <div class="tags"><span class="tag">PX4</span><span class="tag">ROS 2</span><span class="tag">Jetson</span><span class="tag">VLA</span><span class="tag">Gazebo</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when" data-i18n="exp3-when"><span class="when-date">Dec 2025 – Feb 2026</span><span class="loc">New Taipei City, Taiwan</span></div>
+        <div>
+          <h3 data-i18n="exp3-title">Firmware Engineering Intern</h3>
+          <div class="org" data-i18n="exp3-org">Hsiang Cheng Electric Corp., Ltd. 祥正電機</div>
+          <ul>
+            <li data-i18n="exp3-li1">Developed <strong>embedded C firmware</strong> on <strong>STM32G031K8</strong> with <strong>1-to-8 MUX/Decoder switching</strong> for <strong>single-pass 40-pin cable open/short testing</strong>.</li>
+            <li data-i18n="exp3-li2">Reduced <strong>enclosure volume by ~67%</strong> versus the previous unit and deployed it for <strong>daily field engineer use</strong>.</li>
+          </ul>
+          <div class="tags"><span class="tag">STM32</span><span class="tag">Embedded C</span><span class="tag">GPIO / MUX</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when" data-i18n="exp4-when"><span class="when-date">Jul – Aug 2025 · 2 months</span><span class="loc">Oyama, Shizuoka, Japan · On-site</span></div>
+        <div>
+          <h3 data-i18n="exp4-title">Summer Research Intern</h3>
+          <div class="org" data-i18n="exp4-org">National Institute of Technology, Oyama College 日本小山高專 · Internship</div>
+          <ul>
+            <li data-i18n="exp4-li1">Built an <strong>end-to-end acoustic environment classification ML pipeline</strong>, from data collection to model tuning.</li>
+          </ul>
+          <div class="tags"><span class="tag">Convolutional Neural Networks (CNN)</span><span class="tag">TensorFlow</span><span class="tag" data-i18n="tag-signal">Signal Processing</span></div>
+          <figure class="exp-cert">
+            <a href="assets/images/08ead7948b59.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/08ead7948b59.jpg" data-i18n-alt="exp4-alt" alt="Oyama College Certificate of Achievement for CHEN, LI-TING, internship July 10 to August 8, 2025, issued August 8, 2025" loading="lazy" decoding="async" width="1024" height="768"></a>
+            <figcaption data-i18n="exp4-cap">Oyama College Certificate of Achievement (2025). Click to enlarge.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-projects">Selected Projects<span class="zh">精選專案</span></h2>
+        <p data-i18n="proj-intro">From RTL to AI on a production line. Every project had a real constraint to deal with — click one to see the details.</p></div>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-main">
+            <span class="kind" data-i18n="p1-kind">DIGITAL IC DESIGN · FLAGSHIP PROJECT · 2026 – PRESENT</span>
+            <h3 data-i18n="p1-title">RISC-V CPU + AI Accelerator SoC — IC 設計專題</h3>
+            <p class="proj-highlight" data-i18n="p1-highlight">32-bit RV32I CPU + TinyLeNet accelerator on one SoC, running on an FPGA over UART.</p>
+            <div class="metrics">
+              <div class="metric"><b>97.60%</b><span data-i18n="p1-m1">TinyLeNet Q8.8 MNIST accuracy (float: 97.66%)</span></div>
+              <div class="metric"><b>26 / 0</b><span data-i18n="p1-m2">Integration test PASS / FAIL</span></div>
+              <div class="metric"><b>2.281 ns</b><span data-i18n="p1-m3">WNS at 100 MHz · LUT 1,089 · FF 1,041</span></div>
+            </div>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="proj-body">
+          <p data-i18n="p1-p1">I designed a <strong>32-bit RV32I multi-cycle CPU</strong> (five-state FSM) in Verilog and put a <strong>TinyLeNet AI accelerator</strong> on the same SoC. A <strong>custom-0 instruction</strong> kicks it off: the CPU writes the image in, polls <strong>DONE</strong>, then reads back <strong>CLASS / SCORE</strong>. Integration tests: <strong>26 / 26 pass, 0 fail</strong>.</p>
+          <p data-i18n="p1-p2">The accelerator runs <strong>TinyLeNet in Q8.8 fixed point</strong> on MNIST at <strong>97.60% accuracy</strong>, just 0.06% under the float model's 97.66%. The whole <strong>accel_top</strong> flow passes simulation and runs on an <strong>Arty A7-100T FPGA</strong>, recognizing images sent in over <strong>UART</strong>. CPU synthesis: <strong>LUT 1,089 · FF 1,041 · WNS 2.281 ns at 100 MHz</strong>.</p>
+
+          <div class="arch">
+            <h4 data-i18n="p1-arch-h">硬體架構 Datapath</h4>
+            <p class="arch-note" data-i18n="p1-arch-note">CPU datapath、Controller 接線、CPU–AI 加速器介面和模擬波形都在下面，點圖可以放大。</p>
+            <figure>
+              <a href="assets/images/14317c5fc28e.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/14317c5fc28e.jpg" data-i18n-alt="alt-ic1" alt="RV32I multi-cycle CPU 整體 datapath：PC、IM、Decoder、Reg File、ALU、DM、JB Unit 與 Controller 接線" decoding="async" width="1363" height="648"></a>
+              <figcaption data-i18n="p1-cap1"><b>整體 Datapath（multi-cycle CPU）</b> — PC → IM → Decoder → Reg File → ALU / DM / JB Unit，Controller 用 pc_w_en、next_pc_sel、alu_op、wb_sel 這些控制訊號去控制各個 Mux 和寫入使能；紅點是 ab_out_reg、橘點是 alu_out_reg。</figcaption>
+            </figure>
+            <div class="arch-grid">
+              <figure>
+                <a href="assets/images/6891988a754b.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/6891988a754b.jpg" data-i18n-alt="alt-ic2" alt="Datapath 與 Controller 接線圖，紅框標示 Controller" decoding="async" width="2586" height="1200"></a>
+                <figcaption data-i18n="p1-cap2"><b>Controller 接線（模組圖）</b> — 紅框是 Controller：讀 Decoder 給的 opcode / func3 / func7，決定 next_pc、IM / DM 寫入、ALU 運算元和 write-back 的 Mux 要怎麼選。</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/images/9c9185cc4534.webp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/9c9185cc4534.webp" data-i18n-alt="alt-ic3" alt="CPU 與 AI 加速器介面：acc_valid、acc_write、acc_addr、acc_wdata 與 acc_rdata、acc_rvalid、acc_ready，及內部位址規劃" decoding="async" width="2534" height="1155"></a>
+                <figcaption data-i18n="p1-cap3"><b>CPU–AI 加速器介面</b> — custom-0 指令靠 acc_valid / acc_ready 交握傳資料；內部位址：控制（0x00）、狀態（0x04）、輸入資料（0x08）、辨識結果（0x0C）、分數（0x10）。</figcaption>
+              </figure>
+              <figure class="span2">
+                <a href="assets/images/2f9310695f1d.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/2f9310695f1d.jpg" data-i18n-alt="alt-ic4" alt="CPU 模擬波形：五狀態 FSM state、pc_out、inst_out、alu_out 與 wb_data" decoding="async" width="1363" height="537"></a>
+                <figcaption data-i18n="p1-cap4"><b>模擬波形驗證</b> — 五個狀態（state 0x0–0x4）依序跑，pc_out / inst_out / alu_out / wb_data 每個週期都和預期值對過。</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="tags"><span class="tag">Verilog RTL</span><span class="tag">RV32I Multi-Cycle</span><span class="tag">Custom-0 ISA</span><span class="tag">TinyLeNet Q8.8</span><span class="tag">Arty A7-100T FPGA</span><span class="tag">UART</span></div>
+          <div class="project-links"><span class="badge-private" data-i18n="p1-badge">Code private (pre-tape-out / lab policy)</span><a href="https://github.com/JacksonChen-TW/riscv-ai-accelerator-soc" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub Repo &#8599;</a></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-main">
+            <span class="kind" data-i18n="p2-kind">AI MANUFACTURING · 2026 – PRESENT</span>
+            <h3 data-i18n="p2-title">Industrial AOI Defect Inspection for Aluminum Brake Calipers</h3>
+            <p class="proj-highlight" data-i18n="p2-highlight">AOI pipeline that catches every defective caliper — 0 NG escapes on the test set and in all 5 CV folds.</p>
+            <div class="metrics">
+              <div class="metric"><b>0</b><span data-i18n="p2-m1">NG escapes at τ = 0.50 — test set and all 5 CV folds</span></div>
+              <div class="metric"><b>87.5–95%</b><span data-i18n="p2-m2">5-fold part-level CV image top-1 (V2 val 100%, test 75%)</span></div>
+              <div class="metric"><b>5.77 ms</b><span data-i18n="p2-m3">Inference latency per image</span></div>
+            </div>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="proj-body">
+          <p data-i18n="p2-p1">I built an AOI pipeline for <strong>aluminum brake calipers</strong>: <strong>196 images of 49 parts</strong> (4 views each), split by part so the same part never appears in more than one of train/val/test. Preprocessing removes the background with <strong>SAM2</strong>, boosts surface contrast with <strong>Lab CLAHE</strong>, and masks glare in <strong>HSV</strong>; then <strong>YOLO11s-cls</strong> scores each view, and a part only auto-passes if even its weakest view clears the confidence threshold τ.</p>
+          <p data-i18n="p2-p2">V2 hit <strong>100% validation top-1</strong> and <strong>75% test image top-1</strong>, at <strong>5.77 ms per image</strong>. At τ = 0.50, <strong>no defective part slipped through</strong> — every NG part got sent to manual review — but only <strong>20% of good parts auto-passed</strong>. The problem isn't detection, it's confidence calibration. <strong>5-fold part-level CV</strong> shows the same thing: 87.5–95% image top-1, with <strong>0 NG escapes in every fold</strong>. Track 2 goes after calibration directly, with a <strong>DINOv2 anomaly-detection</strong> baseline (part AUROC 0.67–0.83) and preprocessing ablations. <strong>SAM2 + Lab CLAHE</strong> pushed good-part auto-pass to <strong>100% at τ = 0.50</strong> (40% at τ = 0.80, still 0 escapes), so that's where I'm headed now.</p>
+
+          <div class="arch">
+            <h4 data-i18n="p2-arch-h">開發紀錄 Caliper AOI YOLO V2</h4>
+            <p class="arch-note" data-i18n="p2-arch-note">前處理、異常熱圖、版本比較和門檻掃描，點圖可以放大。</p>
+            <figure>
+              <a href="assets/images/2f42b0de8a5b.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/2f42b0de8a5b.jpg" data-i18n-alt="alt-aoi1" alt="AOI 前處理四步：原圖、SAM2 去背、去背加 Lab CLAHE、HSV 高光遮罩（紅色標示反光）" loading="lazy" decoding="async" width="1600" height="393"></a>
+              <div class="steps" aria-hidden="true"><span data-i18n="step1"><b>1</b> 原圖</span><span data-i18n="step2"><b>2</b> SAM2 去背</span><span data-i18n="step3"><b>3</b> + Lab CLAHE</span><span data-i18n="step4"><b>4</b> HSV 高光遮罩</span></div>
+              <figcaption data-i18n="p2-cap1"><b>前處理四步</b> — 去背、拉對比、遮反光（紅色），模型只看卡鉗表面本身。SAM2 + Lab CLAHE 這組在 τ = 0.50 把良品自動放行率拉到 100%，NG 漏檢仍為 0。點圖放大。</figcaption>
+            </figure>
+            <div class="arch-grid">
+              <figure>
+                <a href="assets/images/1c230c11ad14.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/1c230c11ad14.jpg" data-i18n-alt="alt-aoi2" alt="DINOv2 異常熱圖：不良卡鉗兩視角原圖與對應熱圖，異常熱點集中於左側邊緣" loading="lazy" decoding="async" width="1063" height="938"></a>
+                <figcaption data-i18n="p2-cap2"><b>Track 2 · DINOv2 異常熱圖</b> — 不良件（NG）兩視角：熱點集中在左邊邊緣的缺陷上，是 YOLO 分類之外另外試的一條異常偵測路線（5-fold part AUROC 0.67–0.83）。</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/images/3b772c458bc6.webp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/3b772c458bc6.webp" data-i18n-alt="alt-aoi3" alt="V1 與 V2 比較圖：驗證準確率與良品自動放行率，及零件層級 min_p_ok 分離圖" loading="lazy" decoding="async" width="1800" height="675"></a>
+                <figcaption data-i18n="p2-cap3"><b>V1 vs. V2 比較</b> — V2 驗證 top-1 達 100%，但 τ = 0.50 良品放行率僅 20%（V1 為 100%）；右圖看得出來：V2 把良品的信心值壓低了，不良品還是有全攔下來，所以問題是信心校準，不是漏檢。</figcaption>
+              </figure>
+              <figure class="span2">
+                <a href="assets/images/71e9ccc3443c.webp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/71e9ccc3443c.webp" data-i18n-alt="alt-aoi4" alt="V2 零件層級門檻掃描曲線：τ=0.50 時良品放行率 20%、不良漏檢率 0%" loading="lazy" decoding="async" width="1200" height="675"></a>
+                <figcaption data-i18n="p2-cap4"><b>門檻掃描（part-level）</b> — τ 選 0.50：不良漏檢 0%，但良品放行只有 20%，離 80% 目標還差一截。Track 2 做前處理消融，就是想解這個取捨。</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="tags"><span class="tag">YOLO11s-cls</span><span class="tag">SAM2</span><span class="tag">Lab CLAHE</span><span class="tag">DINOv2</span><span class="tag">Part-Level CV</span><span class="tag">AOI</span></div>
+          <div class="project-links"><span class="badge-private" data-i18n="p2-badge">Dataset &amp; code private under industry NDA</span><a href="https://github.com/JacksonChen-TW/aoi-brake-caliper-inspection" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub Repo &#8599;</a></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-main">
+            <span class="kind" data-i18n="p3-kind">UNITY/C# APP · ALGORITHMS &amp; ADAPTIVE DIFFICULTY · 2026</span>
+            <h3 data-i18n="p3-title">Tangrade 巧級 — Adaptive Tangram Puzzle App 七巧板</h3>
+            <p class="proj-highlight" data-i18n="p3-highlight">Offline Unity/C# tangram app that generates precise-geometry verified puzzles matched to your ability.</p>
+            <div class="metrics">
+              <div class="metric"><b>&lt; 0.5 s</b><span data-i18n="p3-m1">On-device puzzle generation, precise-geometry verified solvable</span></div>
+              <div class="metric"><b>r ≈ 0.72</b><span data-i18n="p3-m2">Difficulty score vs. actual completion time</span></div>
+              <div class="metric"><b>~70%</b><span data-i18n="p3-m3">Target success rate via ELO ability rating</span></div>
+            </div>
+          </span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="proj-body">
+          <p data-i18n="p3-p1"><strong>Tangrade 巧級</strong> is a fully <strong>offline Unity/C# app</strong> — no account, no network. Every round it makes up a new tangram puzzle on the phone: random candidate silhouettes on an <strong>8×8 lattice</strong>, checked with a <strong>precise geometry (Dancing Links) exact-cover solver</strong> so every puzzle you get is actually solvable with the seven pieces. There's also a <strong>photo-to-puzzle</strong> mode that turns a photo of an everyday object into a silhouette, using <strong>Python, OpenCV, and U2-Net</strong> for preprocessing and contour extraction.</p>
+          <p data-i18n="p3-p2">Difficulty comes from the silhouette's geometry: <strong>how concave it is, symmetry, contact edges between pieces, whether pieces need flipping, elongated shapes</strong>. Player ability is tracked with an <strong>ELO-style rating</strong>, and the next puzzle is picked so you have about a <strong>70% chance of solving it</strong> — hard enough to be interesting, not so hard you quit. Generating a puzzle takes <strong>under 0.5 s</strong>, and the difficulty score correlates with real completion time at <strong>r ≈ 0.72</strong>.</p>
+          <p data-i18n="p3-p3"><strong>Finalist</strong> — Titansoft Agile Development Special Award, 31st InnoServe Awards （大專校院資訊服務應用創新競賽）.</p>
+
+          <div class="arch">
+            <h4 data-i18n="p3-arch-h">遊玩畫面 巧級 Tangrade</h4>
+            <p class="arch-note" data-i18n="p3-arch-note">一分鐘的實機遊玩影片：當場出題、拼圖、依實力調整下一題難度，也包含拍照變題目。</p>
+            <figure class="video-fig">
+              <video controls preload="none" playsinline width="1280" height="720" poster="assets/images/918690529dc3.jpg" data-i18n-aria="video-aria" aria-label="巧級 Tangrade 七巧板拼圖 App 遊玩影片">
+                <source src="assets/tangrade-demo.mp4" type="video/mp4">
+              </video>
+              <figcaption data-i18n="p3-cap1"><b>「你變強，題目就跟著變難」</b> — 當場出題 → 算出難度 → 你來拼（卡住有提示）→ 依實力出下一題。全程離線、不用帳號，每一題都保證拼得出來，也可以拍照變題目。</figcaption>
+            </figure>
+          </div>
+
+          <div class="tags"><span class="tag">Unity/C#</span><span class="tag">precise geometry Exact Cover</span><span class="tag" data-i18n="tag-lattice">8×8 Lattice Generation</span><span class="tag">ELO Rating</span><span class="tag">OpenCV</span><span class="tag">U2-Net</span><span class="tag">Offline-First</span></div>
+          <div class="project-links"><a href="https://github.com/JacksonChen-TW/tangrade-tangram-app" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub Repo &#8599;</a></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-skills">Skills<span class="zh">技能</span></h2></div>
+      <div class="skills">
+        <div class="skill-col">
+          <h3 data-i18n="sk1">Languages</h3>
+          <div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">C#</span><span class="chip">Verilog (RTL)</span></div>
+        </div>
+        <div class="skill-col">
+          <h3 data-i18n="sk2">Robotics, Embedded &amp; Hardware</h3>
+          <div class="chips"><span class="chip">ROS 2</span><span class="chip">PX4 / MAVLink</span><span class="chip">STM32</span><span class="chip">NVIDIA Jetson</span><span class="chip">Isaac Sim</span><span class="chip">Gazebo</span><span class="chip">RISC-V</span><span class="chip" data-i18n="chip-rtl">RTL Sim &amp; Synthesis</span><span class="chip">Linux</span><span class="chip">FPGA (Arty A7-100T)</span><span class="chip">UART</span></div>
+        </div>
+        <div class="skill-col">
+          <h3 data-i18n="sk3">AI, Vision &amp; Tools</h3>
+          <div class="chips"><span class="chip">TensorFlow</span><span class="chip">OpenCV</span><span class="chip">YOLO11</span><span class="chip">U2-Net</span><span class="chip">Unity</span><span class="chip">Git</span><span class="chip">SAM2</span><span class="chip">DINOv2</span><span class="chip">Unity/C#</span></div>
+        </div>
+      </div>
+      <div class="training">
+        <span class="badge-nv">NVIDIA DLI</span>
+        <p data-i18n="training"><strong>NVIDIA Isaac for Accelerated Robotics</strong> — training on Isaac ROS, Isaac Lab, SIL/ROS, and OpenUSD. &nbsp;·&nbsp; Languages: Mandarin (Native), English (Professional Working Proficiency).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="honors">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-honors">Honors &amp; Education<span class="zh">榮譽與學歷</span></h2>
+        <p data-i18n="honors-intro">Awards and scholarships from my time at Taiwan Tech. <a class="photos-link" href="#photos">相關照片 ↓</a></p></div>
+
+      <div class="filter-bar" id="honorFilter" role="group" aria-label="Filter honors">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="f-all">All</button>
+        <button type="button" data-filter="academic" aria-pressed="false" data-i18n="f-academic">Academic</button>
+        <button type="button" data-filter="scholarships" aria-pressed="false" data-i18n="f-scholarships">Scholarships</button>
+        <button type="button" data-filter="documents" aria-pressed="false" data-i18n="f-documents">Documents</button>
+        <button type="button" data-filter="education" aria-pressed="false" data-i18n="f-education">Education</button>
+      </div>
+
+      <p class="honor-group" data-hgroup="academic" data-i18n="hg1">International Journal</p>
+      <div data-hgroup="academic" class="honors">
+        <div class="honor"><span class="yr">2026</span><div><b>IEEE Transactions on Fuzzy Systems — 第二作者投稿</b><span class="desc">SCFR-KAN: Possibility-Calibrated Relative-Risk Stability in Federated Contrastive Learning · Second author</span></div><span class="pill" data-i18n="pill-review">Under Review</span></div>
+      </div>
+      <figure data-hgroup="academic" class="honor-fig">
+        <a href="assets/images/dd46c5107ccb.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/dd46c5107ccb.jpg" data-i18n-alt="alt-ieee" alt="IEEE Transactions on Fuzzy Systems 國際期刊論文投稿證明：SCFR-KAN，狀態審稿中，第二作者陳立庭" loading="lazy" decoding="async" width="1100" height="1559"></a>
+        <figcaption data-i18n="ieee-cap">投稿證明，狀態審稿中（Under Review），我是第二作者。點圖可以放大。</figcaption>
+      </figure>
+
+      <p class="honor-group" data-hgroup="academic" data-i18n="hg2">Academic Honors &amp; Competitions</p>
+      <div data-hgroup="academic" class="honors">
+        <div class="honor"><span class="yr">2026</span><div><b>國立臺灣科技大學應用科技學院傑出青年獎</b><span class="desc">College Outstanding Youth Award, College of Applied Sciences, Taiwan Tech</span></div></div>
+        <div class="honor"><span class="yr">2025–26</span><div><b>2025–26 學年度第1學期書卷獎</b><span class="desc">Academic Excellence Award (Book Award), Fall 2025</span></div></div>
+        <div class="honor"><span class="yr">2025–26</span><div><b>2025–26 學年度第2學期書卷獎</b><span class="desc">Academic Excellence Award (Book Award), Spring 2026</span></div></div>
+        <div class="honor"><span class="yr">2026</span><div><b>第31屆大專校院資訊服務應用創新競賽 — 入圍鈦坦敏捷開發特別獎</b><span class="desc">31st InnoServe Awards finalist, Titansoft Agile Development Special Award — Tangrade 巧級 tangram app</span></div></div>
+      </div>
+
+      <p class="honor-group" data-hgroup="scholarships" data-i18n="hg3">Scholarships — 2026 (7)</p>
+      <div data-hgroup="scholarships" class="honors">
+        <div class="honor"><span class="yr">2026</span><div><b>閎康科技創芯未來獎學金</b><span class="desc">MA-tek Scholarship for the Future of Chips</span></div></div>
+        <div class="honor"><span class="yr">2026</span><div><b>耀登炳南大專院校優秀人才獎學金</b><span class="desc">Outstanding Talent Scholarship for College Students</span></div></div>
+        <div class="honor"><span class="yr">2026</span><div><b>光寶科技獎學金</b><span class="desc">Lite-On Technology Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2026</span><div><b>美國聖路易大學校友會獎學金</b><span class="desc">Saint Louis University Alumni Association Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2026</span><div><b>劉路加文教基金會獎學金</b><span class="desc">Liu Lu-Jia Cultural &amp; Educational Foundation Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2026</span><div><b>祥和文教基金會獎學金</b><span class="desc">Hsiang Ho Cultural &amp; Educational Foundation Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2026</span><div><b>中華電信方賢齊獎學金</b><span class="desc">Chunghwa Telecom Fang Hsien-Chi Scholarship</span></div></div>
+      </div>
+
+      <p class="honor-group" data-hgroup="scholarships" data-i18n="hg4">Scholarships — 2025 (6)</p>
+      <div data-hgroup="scholarships" class="honors">
+        <div class="honor"><span class="yr">2025</span><div><b>臺科大中區校友會優秀學生獎學金</b><span class="desc">Taiwan Tech Central Taiwan Alumni Association Outstanding Student Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2025</span><div><b>嘉新兆福基金會獎學金</b><span class="desc">第67屆嘉新獎學金大學校院組 · 67th Chia Hsin Scholarship, University Division</span></div></div>
+        <div class="honor"><span class="yr">2025</span><div><b>崇友實業獎學金</b><span class="desc">Chung Yu Industrial Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2025</span><div><b>吳淑女獎學金</b><span class="desc">Wu Shu-Nu Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2025</span><div><b>龍山寺優秀學生獎學金</b><span class="desc">Longshan Temple Outstanding Student Scholarship</span></div></div>
+        <div class="honor"><span class="yr">2025</span><div><b>開元宗門文教基金會獎學金</b><span class="desc">Kaiyuan Zongmen Cultural &amp; Educational Foundation Scholarship</span></div></div>
+      </div>
+
+      <p class="honor-group" data-hgroup="scholarships" data-i18n="hg5">Scholarships — 2024 (1)</p>
+      <div data-hgroup="scholarships" class="honors">
+        <div class="honor"><span class="yr">2024</span><div><b>摩根投信優秀學生獎學金</b><span class="desc">J.P. Morgan Asset Management Outstanding Student Scholarship</span></div></div>
+      </div>
+
+      <p class="honor-group" data-hgroup="documents" data-i18n="hg-docs">Documents &amp; Notices</p>
+      <div data-hgroup="documents" class="honor-docs">
+        <figure class="doc">
+          <a href="assets/images/3bc6f4658951.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/3bc6f4658951.jpg" data-i18n-alt="doc1-alt" alt="Taiwan Tech Academic Excellence Award (Book Award) certificate" loading="lazy" decoding="async" width="600" height="800"></a>
+          <figcaption data-i18n="doc1-cap"><b>Academic Excellence Award certificate</b><span>Fall &amp; Spring, AY 2025–26 · Click to enlarge</span></figcaption>
+        </figure>
+        <figure class="doc">
+          <a href="assets/images/aa6aded71a0f.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/aa6aded71a0f.jpg" data-i18n-alt="doc2-alt" alt="2026 Chunghwa Telecom Fang Hsien-Chi Scholarship award notice and payment documents (college division)" loading="lazy" decoding="async" width="1590" height="712"></a>
+          <figcaption data-i18n="doc2-cap"><b>Chunghwa Telecom Fang Hsien-Chi Scholarship</b><span>2026 award notice · Click to enlarge</span></figcaption>
+        </figure>
+        <figure class="doc">
+          <a href="assets/images/e4f1d8867a60.webp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/e4f1d8867a60.webp" data-i18n-alt="doc3-alt" alt="Lite-On Cultural &amp; Educational Foundation 2026 Cultivation Program scholarship approval notice" loading="lazy" decoding="async" width="1170" height="602"></a>
+          <figcaption data-i18n="doc3-cap"><b>Lite-On Foundation Cultivation Program</b><span>2026 approval notice · Click to enlarge</span></figcaption>
+        </figure>
+        <figure class="doc">
+          <a href="assets/images/e15e40f1f14f.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/e15e40f1f14f.jpg" data-i18n-alt="doc4-alt" alt="Longshan Temple scholarship certificate for Taiwan Tech student Li-Ting Chen, awarded November 15, 2025" loading="lazy" decoding="async" width="768" height="1024"></a>
+          <figcaption data-i18n="doc4-cap"><b>Longshan Temple Outstanding Student Scholarship</b><span>Certificate, Nov 15, 2025 · Click to enlarge</span></figcaption>
+        </figure>
+      </div>
+
+      <p class="honor-group" data-hgroup="education" data-i18n="hg6">Education</p>
+      <div data-hgroup="education" class="honors">
+        <div class="honor"><span class="yr">2028</span><div><b>B.S., Taiwan Tech (expected Jun 2028)</b><span class="desc">Electrical &amp; Computer Engineering track, Applied Science · Minors in Technology Management &amp; Finance · GPA 3.96 / 4.30</span></div></div>
+        <div class="honor"><span class="yr">2027</span><div><b>Summer internship availability</b><span class="desc">Jun 14 – Sep 3, 2027 · Open to fall co-op / extension</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-photos">Photos<span class="zh">相關照片</span></h2>
+        <p data-i18n="photos-intro">Award ceremonies, labs, internship group photos, and flight tests — roughly matching the experience and honors above. Click any photo to enlarge.</p></div>
+
+      <div class="filter-bar" id="photoFilter" role="group" aria-label="Filter photos">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="f-all">All</button>
+        <button type="button" data-filter="honors" aria-pressed="false" data-i18n="f-honors">Honors</button>
+        <button type="button" data-filter="scholarship" aria-pressed="false" data-i18n="f-scholarships">Scholarships</button>
+        <button type="button" data-filter="experience" aria-pressed="false" data-i18n="f-experience">Experience</button>
+        <button type="button" data-filter="project" aria-pressed="false" data-i18n="f-projects">Projects</button>
+      </div>
+
+      <div class="gallery">
+        <article class="tile" data-cat="honors">
+          <button type="button" class="tile-img"><img src="assets/images/10ddc5adde8b.jpg" alt="陳立庭院傑出青年當選證書與獎牌，2026–27 學年第 21 屆臺科大應用科技學院傑出青年" loading="lazy" decoding="async" width="1400" height="1307"></button>
+          <div class="cap">
+            <span class="cat">榮譽 · 2026 年</span>
+            <h3>院傑出青年當選證書與獎牌</h3>
+            <p>第 21 屆應用科技學院傑出青年 — College Outstanding Youth Award, 2026</p>
+          </div>
+        </article>
+
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/7e922d581703.jpg" alt="陳立庭手持閎康科技創芯未來獎學金證書合影" loading="lazy" decoding="async" width="1000" height="928"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2026 年 · MA-tek</span>
+            <h3>閎康科技頒獎</h3>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/ae9ccabbd784.jpg" alt="陳立庭於 2026 耀登炳南獎學金背板前" loading="lazy" decoding="async" width="1000" height="834"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2026 年</span>
+            <h3>耀登炳南頒獎</h3>
+            <p>大專院校優秀人才獎學金</p>
+          </div>
+        </article>
+
+
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/f7e3f581f6bc.jpg" alt="陳立庭於美國聖路易大學校友會獎學金頒獎現場手持獎狀合影" loading="lazy" decoding="async" width="1200" height="1000"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2026 年</span>
+            <h3>美國聖路易大學校友會獎學金頒獎</h3>
+            <p>第三名 · 2026 年 12 月 20 日頒獎 — Saint Louis University Alumni Association</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/31a8301c3964.jpg" alt="祥和文教基金會 2026 年度優秀獎助學金頒獎合照，陳立庭左二" loading="lazy" decoding="async" width="1400" height="623"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2026 年</span>
+            <h3>祥和文教基金會獎學金頒獎</h3>
+            <p>2026 年度優秀獎助學金頒獎合照</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/ec2b8f0226db.jpg" alt="2026 耀登炳南獎學金頒獎典禮合照，陳立庭右三手持證書" loading="lazy" decoding="async" width="1400" height="617"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2026 年</span>
+            <h3>耀登炳南頒獎典禮合照</h3>
+            <p>2026 大專院校優秀人才獎學金暨創新研究獎</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/671cbbee6bd5.jpg" alt="第67屆嘉新獎學金頒獎典禮合照，陳立庭手持獎狀筒與頒獎人合影" loading="lazy" decoding="async" width="896" height="876"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2025 年</span>
+            <h3>嘉新獎學金頒獎典禮</h3>
+            <p>第 67 屆嘉新獎學金大學校院組頒獎合照 — Chia Hsin Scholarship</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/4e66f025562c.jpg" alt="崇友實業獎學金頒獎大合照，得獎學員與崇友實業同仁於手扶梯前合影，布條寫崇友實業獎學金" loading="lazy" decoding="async" width="916" height="855"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2025 年</span>
+            <h3>崇友實業獎學金頒獎合照</h3>
+            <p>崇友實業獎學金得獎學員大合照 — Chung Yu Industrial Scholarship</p>
+          </div>
+        </article>
+
+
+        <article class="tile" data-cat="experience">
+          <button type="button" class="tile-img"><img src="assets/images/a82dee5489b3.jpg" alt="陳立庭在工研院實驗室操作無人機設備" loading="lazy" decoding="async" width="600" height="800"></button>
+          <div class="cap">
+            <span class="cat">經歷 · 工研院</span>
+            <h3>工研院實習</h3>
+            <p>機器人視覺與 Isaac Sim 數位孿生</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="experience">
+          <button type="button" class="tile-img"><img src="assets/images/6c6b1a82b36f.jpg" alt="戶外草地無人機飛行測試，地面站筆電監控中" loading="lazy" decoding="async" width="600" height="800"></button>
+          <div class="cap">
+            <span class="cat">經歷 · 無人機</span>
+            <h3>無人機飛行測試</h3>
+            <p>PX4 / Jetson 戶外飛行與避障驗證</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="experience">
+          <button type="button" class="tile-img"><img src="assets/images/d2d5a0c396cd.jpg" alt="陳立庭與兩位祥正電機同仁於祥正電機股份有限公司招牌前合影比讚" loading="lazy" decoding="async" width="1208" height="652"></button>
+          <div class="cap">
+            <span class="cat">經歷 · 韌體</span>
+            <h3>祥正電機實習合照</h3>
+            <p>韌體研發實習 — Hsiang Cheng Electric Corp., Ltd.</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="experience">
+          <button type="button" class="tile-img"><img src="assets/images/10cb03ac2d92.jpg" alt="陳立庭在日本小山高專發表聲學環境辨識研究" loading="lazy" decoding="async" width="800" height="600"></button>
+          <div class="cap">
+            <span class="cat">經歷 · 日本</span>
+            <h3>日本小山高專發表</h3>
+            <p>Oyama College 聲學環境辨識研究發表 — Summer Research Intern, 2025</p>
+          </div>
+        </article>
+
+
+        <article class="tile" data-cat="project">
+          <button type="button" class="tile-img"><img src="assets/images/0b765dc70761.jpg" alt="AOI 專案鋁合金煞車卡鉗，SAM2 去背與 Lab CLAHE 前處理後影像" loading="lazy" decoding="async" width="485" height="485"></button>
+          <div class="cap">
+            <span class="cat">專案 · AOI</span>
+            <h3>AOI 卡鉗瑕疵檢測</h3>
+            <p>鋁合金煞車卡鉗 — SAM2 去背 + Lab CLAHE 前處理，YOLO11s-cls V2</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="project">
+          <button type="button" class="tile-img"><img src="assets/images/32e6410a0501.jpg" alt="陳立庭在 InnoServe 競賽巧級 Tangrade 七巧板攤位前" loading="lazy" decoding="async" width="1400" height="794"></button>
+          <div class="cap">
+            <span class="cat">專案 · InnoServe</span>
+            <h3>Tangram 競賽攤位</h3>
+            <p>巧級 Tangrade 七巧板拼圖 App — 鈦坦敏捷開發特別獎入圍</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="project">
+          <button type="button" class="tile-img"><img src="assets/images/949fb6036e24.jpg" alt="陳立庭於第31屆大專校院資訊服務應用創新競賽背板前" loading="lazy" decoding="async" width="1100" height="583"></button>
+          <div class="cap">
+            <span class="cat">專案 · InnoServe</span>
+            <h3>InnoServe 背板</h3>
+            <p>第31屆大專校院資訊服務應用創新競賽</p>
+          </div>
+        </article>
+
+        <article class="tile" data-cat="scholarship">
+          <button type="button" class="tile-img"><img src="assets/images/86bea9817ed8.jpg" alt="陳立庭手持祥和文教基金會獎狀合影" loading="lazy" decoding="async" width="1000" height="818"></button>
+          <div class="cap">
+            <span class="cat">獎學金 · 2026 年</span>
+            <h3>祥和獎狀合照</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="volunteering">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-volunteering">Volunteering<span class="zh">志工與幹部經歷</span></h2>
+        <p data-i18n="vol-intro">泰國義診和科學教育、陪長者、課程助教，還有社團、宿舍和系學會的幹部經驗。</p></div>
+
+      <article class="job">
+        <div class="when">Aug 28–31, 2026<span class="loc">2026 年 · Bangkok, Thailand 泰國曼谷</span></div>
+        <div>
+          <h3>泰國曼谷義診與科學教育志工</h3>
+          <div class="org">亞太大學志工聯盟（APUVA）· 與國立臺灣科技大學泰國校友會合辦</div>
+          <ul>
+            <li>在<strong>曼谷中華會館</strong>參加「APUVA 偏鄉 STEAM+M 科學教育」和義診：義診 <strong>8 小時</strong>、醫療關懷教育訓練 <strong>2 小時</strong>、曼谷文化交流 <strong>24 小時</strong>（服務證上有寫）。</li>
+            <li>被聘為臺科大亞太大學志工聯盟<strong>第九屆國際長</strong>，負責籌備「APUVA 偏鄉 STEAM+M 科學教育培訓計畫與大學社會公益」（聘書期間 2026.8–2028.7）。</li>
+          </ul>
+          <div class="vol-photos">
+            <figure>
+              <a href="assets/images/8c768b381591.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/8c768b381591.jpg" class="pos-c30" alt="陳立庭於泰國曼谷義診與科學教育活動現場陪伴孩童量測" loading="lazy" decoding="async" width="795" height="799"></a>
+              <figcaption>曼谷義診現場，陪小朋友量測。點圖可以放大。</figcaption>
+            </figure>
+            <figure class="vol-cert">
+              <a href="assets/images/2bd3eb1ef93c.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/2bd3eb1ef93c.jpg" class="contain" alt="亞太大學志工聯盟服務證：陳立庭參加 APUVA 偏鄉 STEAM+M 科學教育與泰國校友會合辦義診，義診服務 8 小時、醫療關懷教育訓練 2 小時、曼谷文化交流 24 小時" loading="lazy" decoding="async" width="559" height="799"></a>
+              <figcaption>亞太大學志工聯盟服務證（2026 年 9 月 5 日）。</figcaption>
+            </figure>
+            <figure class="vol-cert">
+              <a href="assets/images/3a658f3ec801.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/3a658f3ec801.jpg" class="contain" alt="亞太大學志工聯盟聘書：聘請陳立庭擔任臺科大亞太大學志工聯盟第九屆幹部國際長，期間 2026 年 8 月至 2028 年 7 月" loading="lazy" decoding="async" width="559" height="799"></a>
+              <figcaption>第九屆幹部國際長聘書（2026 年 8 月 1 日）。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when">Jan 3, 2025<span class="loc">2025 年 · Beitou, Taipei 北投</span></div>
+        <div>
+          <h3>安德利長者照顧志工</h3>
+          <div class="org">安德利居家長照機構 · 臺北市北投區清江里</div>
+          <ul>
+            <li>寒假去北投的長者服務中心，陪長輩<strong>唱歌、聊天、做伸展</strong>。</li>
+            <li>證明上寫的是 <strong>2025 年 1 月 3 日 09:00–11:00</strong>，在北投區清江里當里民活動志工。</li>
+          </ul>
+          <div class="vol-photos">
+            <figure>
+              <a href="assets/images/406963a59c01.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/406963a59c01.jpg" class="pos-c42" alt="陳立庭與安德利長者照顧志工活動的長者們合影" loading="lazy" decoding="async" width="800" height="600"></a>
+              <figcaption>和長輩們的活動合影。點圖可以放大。</figcaption>
+            </figure>
+            <figure class="vol-cert">
+              <a href="assets/images/16089a38ac93.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/16089a38ac93.jpg" class="contain" alt="安德利居家長照機構志工服務證明：陳立庭，服務日期 2025 年 1 月 3 日，服務時間 09:00–11:00，北投區清江里民活動志工" loading="lazy" decoding="async" width="565" height="799"></a>
+              <figcaption>安德利居家長照機構志工服務證明。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when">課程助教<span class="loc">中華民國物流協會</span></div>
+        <div>
+          <h3>智慧物流技術整合工程師課程助教</h3>
+          <div class="org">中華民國物流協會 Taiwan Association of Logistics Management</div>
+          <ul>
+            <li>當<strong>智慧物流技術整合工程師課程</strong>的助教，照片是和授課團隊、學員的合影。</li>
+          </ul>
+          <div class="vol-photos">
+            <figure class="vol-wide">
+              <a href="assets/images/da0e16effe1d.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/da0e16effe1d.jpg" class="pos-c42" alt="智慧物流技術整合工程師課程合影，陳立庭左前，背景為中華民國物流協會布條" loading="lazy" decoding="async" width="1400" height="933"></a>
+              <figcaption>智慧物流技術整合工程師課程合影，我在左前。點圖可以放大。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when">2025–2026 年<span class="loc">Taiwan Tech 國立臺灣科技大學</span></div>
+        <div>
+          <h3>社團、宿舍與系學會幹部</h3>
+          <div class="org">國立臺灣科技大學</div>
+          <ul>
+            <li><strong>2026 年亞太大學志工聯盟國際長</strong>：2026 年 8 月 28–31 日 去泰國曼谷義診、做科學教育。</li>
+            <li><strong>2025 年資工系學會公關長（跨系參與）</strong>：幫系上辦活動、籌經費，也負責和校友會聯繫。</li>
+            <li><strong>2025–26 學年度學生宿舍樓長</strong>：任期 2025 年 1 月 1 日至 12 月 31 日，協助處理宿舍事務（完任證書上有寫）。</li>
+          </ul>
+          <div class="vol-photos">
+            <figure>
+              <a href="assets/images/3553b5293a6e.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/3553b5293a6e.jpg" class="pos-c42" alt="社團幹部活動大合照" loading="lazy" decoding="async" width="800" height="533"></a>
+              <figcaption>社團幹部活動合影。點圖可以放大。</figcaption>
+            </figure>
+            <figure class="vol-cert">
+              <a href="assets/images/781528525db5.jpg" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="assets/images/781528525db5.jpg" class="contain" alt="國立臺灣科技大學學生宿舍幹部完任證書：陳立庭擔任 2025–26 學年度學生宿舍樓長，任期 2025 年 1 月 1 日至 12 月 31 日" loading="lazy" decoding="async" width="565" height="799"></a>
+              <figcaption>學生宿舍幹部完任證書：學生宿舍樓長（2026 年 1 月 7 日核發）。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2 data-i18n="h2-contact">Let's talk.<span class="zh">聯絡我</span></h2>
+          <p data-i18n="contact-p">I'm looking for a Summer 2027 internship in robotics, embedded systems, or edge AI. Email is fastest — I read everything and reply.</p>
+        </div>
+        <div class="contact-links">
+          <div class="copy-row">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span><small>EMAIL</small><a href="#contact" class="email-link email-text">j123979569 [at] gmail [dot] com</a></span>
+            <button class="copy-btn" id="copyEmail" type="button" aria-live="polite">Copy</button>
+          </div>
+          <a href="https://www.linkedin.com/in/liting-chen-tw/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg>
+            <span><small>LINKEDIN</small>linkedin.com/in/liting-chen-tw</span>
+          </a>
+          <a href="https://github.com/JacksonChen-TW" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span><small>GITHUB</small>github.com/JacksonChen-TW</span>
+          </a>
+          <a href="#top">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span data-i18n="based-in"><small>LOCATION</small>Taipei, Taiwan 台北</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer">© 2026 Li-Ting Chen 陳立庭</span>
+    <span class="socials">
+      <a href="https://www.linkedin.com/in/liting-chen-tw/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg>
+      </a>
+      <a href="https://github.com/JacksonChen-TW" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="#contact" class="email-link" data-i18n-aria="aria-email" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </a>
+    </span>
+  </div>
+</footer>
+
+<button type="button" class="back-top" id="backTop" aria-label="Back to top" hidden>&uarr;</button>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <figure>
+    <span id="lbImgSlot"></span>
+    <figcaption><span id="lbCap"></span><span class="lb-count" id="lbCount"></span>
+      <a class="lb-download" id="lbDownload" href="assets/Li-Ting_Chen_Resume.pdf" download="Li-Ting_Chen_Resume.pdf" hidden>Download PDF</a></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  var ZH={"skip": "跳至主要內容", "brand": "陳立庭<span class=\"zh\">Li-Ting Chen</span>", "nav-aria": "頁面章節", "nav-about": "關於我", "nav-experience": "經歷", "nav-projects": "專案", "nav-skills": "技能", "nav-honors": "榮譽", "nav-photos": "照片", "nav-contact": "聯絡", "nav-resume": "履歷", "nav-volunteering": "志工", "alt-avatar": "陳立庭（Li-Ting Chen）頭像", "h1": "陳立庭<span class=\"zh\">Li-Ting Chen</span>", "badge": "2027 年暑期實習尋找中", "role": "機器人、嵌入式系統與邊緣 AI", "lede1": "我是國立臺灣科技大學應用科技學士學位學程電資技術組的大三學生，<strong>系排第一</strong>。喜歡做軟硬體整合、模型訓練到落地、運用數位孿生技術在機器人手臂、無人機、STM32 韌體，最近在設計一顆 32-bit RISC-V CNN 加速器。", "cta-projects": "查看專案", "cta-contact": "聯絡我", "cta-resume": "履歷 / CV", "stat1": "累計 GPA", "stat2": "系排名", "stat3": "應用科技學院傑出青年", "stat4": "預計畢業 · 臺科大", "h2-about": "關於我<span class=\"zh\">About</span>", "about1": "我是臺科大應用科技學士學位學程<strong>電資技術組</strong>大三學生，輔修科技管理與<span class=\"nb\">財務金融</span>。我對<strong>軟硬體整合</strong>非常感興趣。在過去實習期間，我負責從模型訓練、邊緣部署一路到無人機感測器雜訊調校與實機驗證。", "about2": "在<strong>工研院</strong>實習時，我把視覺-語言-動作（VLA）規劃接進 PX4 無人機飛控，也在 NVIDIA Isaac Sim 裡搭機器人手臂的操作流程。在<strong>日本小山高專</strong>訓練過聲學 CNN。在<strong>祥正電機</strong>寫了線材測試機的 STM32 韌體，這套測試器目前已交付現場工程師日常使用；近期則以 Verilog 實作 32-bit <strong>RISC-V CNN 加速器</strong>，預計 2027 下半年下線。", "about3": "我在找 <strong>2027 年暑假的實習</strong>，機器人、嵌入式系統、電腦視覺／AOI、邊緣 AI <span class=\"nb\">都可以。</span>從晶片、韌體到模型感知，<span class=\"nb\">都能獨立完成。</span>", "focus1": "<b>機器人與自主系統</b><span>ROS 2、PX4 / MAVLink、Isaac Sim 數位孿生、VLA 路徑規劃</span>", "focus2": "<b>嵌入式與韌體</b><span>STM32、嵌入式 C、Jetson、硬體 bring-up 與驗證</span>", "focus3": "<b>邊緣 AI 與晶片</b><span>YOLO11 AOI 檢測、RISC-V RTL 設計、CNN 加速</span>", "h2-experience": "經歷<span class=\"zh\">Experience</span>", "exp-intro": "工研院、公司和日本的實驗室都待過，做的都是要碰真硬體的東西。 <a class=\"photos-link\" href=\"#photos\">相關照片 ↓</a>", "exp1-when": "<span class=\"when-date\">2026 年 12 月 – 至今</span><span class=\"loc\">工研院 · 中興院區，台灣</span>", "exp1-title": "機器人視覺工程實習生", "exp1-org": "工業技術研究院（ITRI）資訊與通訊研究所", "exp1-li1": "在 Ubuntu 上建置 <strong>NVIDIA Isaac Sim 數位孿生流程（digital-twin pipeline）</strong>，用於<strong>機器人手臂操作</strong>。", "exp1-li2": "以 Python <strong>自動產生遠端操作軌跡（teleoperation trajectory generation）</strong>供取放（pick-and-place）任務使用，並以實體硬體驗證<strong>模擬與實機的一致性（sim-to-real alignment）</strong>。", "tag-digital-twin": "數位孿生", "exp2-when": "<span class=\"when-date\">2026 年 7–9 月</span><span class=\"loc\">工研院 · 台灣</span>", "exp2-title": "無人機飛控與系統整合實習生", "exp2-org": "工業技術研究院（ITRI）", "exp2-li1": "整合 <strong>Cube Orange+（PX4 / MAVLink）</strong>、<strong>NVIDIA Jetson</strong> 與地面站（<strong>ROS 2 / JSON</strong>），負責即時遙測與飛行狀態控制。", "exp2-li2": "把<strong>視覺-語言-動作（VLA）</strong>路徑規劃與深度感知接進 PX4，實現 <strong>VLA 引導避障（VLA-guided obstacle avoidance）</strong>，障礙物偵測直接轉為避障動作。", "exp2-li3": "起飛、降落、航點飛行、懸停與避障先在 <strong>Gazebo 與 Isaac Sim</strong> 驗證，再進行戶外實飛；在戶外測試飛行中調校 <strong>IMU／深度感測器雜訊</strong>，縮小<strong>模擬與實機的落差（sim-to-real gap）</strong>。", "exp3-when": "<span class=\"when-date\">2025 年 12 月 – 2026 年 2 月</span><span class=\"loc\">新北市，台灣</span>", "exp3-title": "韌體工程實習生", "exp3-org": "祥正電機股份有限公司", "exp3-li1": "以 <strong>STM32G031K8</strong> 開發<strong>嵌入式 C 韌體</strong>，搭配 <strong>1 對 8 MUX/Decoder 切換</strong>，<strong>單次流程完成 40-pin 線材開路／短路測試</strong>。", "exp3-li2": "外殼體積較舊機縮小約 <strong>67%</strong>，已交付現場工程師<strong>日常使用</strong>。", "exp4-when": "<span class=\"when-date\">2025 年 7–8 月 · 2 個月</span><span class=\"loc\">日本靜岡縣小山町 · 實地</span>", "exp4-title": "暑期研究實習生", "exp4-org": "日本國立小山工業高等專門學校（小山高專）· 實習", "exp4-li1": "建置<strong>端到端聲學環境分類 ML 流程</strong>，從資料蒐集一路到模型調校。", "tag-signal": "訊號處理", "h2-projects": "精選專案<span class=\"zh\">Selected Projects</span>", "proj-intro": "從 RTL 到產線上的 AI，每個專案都有實際的限制要面對。點開可以看細節。", "p1-kind": "數位 IC 設計 · 代表專案 · 2026 – 至今", "p1-title": "RISC-V CPU + AI 加速器 SoC — IC 設計專題", "p1-p1": "用 Verilog 寫了一顆 <strong>32-bit RV32I 多週期 CPU</strong>（五狀態 FSM），再把 <strong>TinyLeNet AI 加速器</strong>接進同一顆 SoC。自訂一條 <strong>custom-0 指令</strong>來啟動加速器：CPU 把影像寫進去、等 <strong>DONE</strong>、再讀回 <strong>CLASS / SCORE</strong>。整合測試 <strong>26 / 26 全過（FAIL 0）</strong>。", "p1-p2": "加速器用 <strong>Q8.8 定點數</strong>跑 <strong>TinyLeNet</strong> 做 MNIST 辨識，準確率 <strong>97.60%</strong>，只比浮點版的 97.66% 低 0.06%。<strong>accel_top</strong> 整條流程模擬都過了，也上了 <strong>Arty A7-100T FPGA</strong>，影像從 <strong>UART</strong> 送進去就能<span class=\"nb\">辨識。</span>CPU 合成結果：<strong>LUT 1,089 · FF 1,041 · 100 MHz 下 WNS 2.281 ns</strong>。", "p1-m1": "TinyLeNet Q8.8 MNIST 準確率（浮點：97.66%）", "p1-m2": "整合測試 PASS / FAIL", "p1-m3": "100 MHz 下 WNS · LUT 1,089 · FF 1,041", "p2-kind": "AI 製造 · 2026 – 至今", "p2-title": "鋁合金煞車卡鉗 AOI 瑕疵檢測", "p2-p1": "做了一條<strong>鋁合金煞車卡鉗</strong>的 AOI 檢測流程：<strong>196 張影像／49 個零件</strong>（每件 4 個角度），切分時以零件為單位，同一件不會同時出現在訓練、驗證和測試集。前處理先用 <strong>SAM2</strong> 去背、<strong>Lab CLAHE</strong> 拉表面對比，<strong>HSV</strong> 把反光的地方遮掉，再用 <strong>YOLO11s-cls</strong> 一個角度一個角度評分；四個角度裡最弱的那個信心值也要過門檻 τ，整件才會自動放行。", "p2-p2": "V2 <strong>驗證 top-1 100%</strong>、<strong>測試影像 top-1 75%</strong>，一張推論 <strong>5.77 ms</strong>。τ = 0.50 時<strong>不良件一個都沒漏</strong>，NG 全被攔下來送人工複檢；代價是良品只有 <strong>20%</strong> 能自動放行。問題不在抓不到，而在信心值沒校準好。<strong>5 折零件層級 CV</strong> 也是同樣的結果：影像 top-1 87.5–95%，<strong>每一折 NG 漏檢都是 0</strong>。Track 2 就專門處理校準：一邊試 <strong>DINOv2 異常偵測</strong>（零件 AUROC 0.67–0.83），一邊做前處理消融；<strong>SAM2 + Lab CLAHE</strong> 把 τ = 0.50 的良品放行率拉到 <strong>100%</strong>（τ = 0.80 時 40%，漏檢還是 0），目前主要往這個方向走。", "p2-m1": "τ = 0.50 時 NG 漏檢 — <span class=\"nb\">測試集</span>和 5 折 CV 都是 0", "p2-m2": "5 折零件層級 CV 影像 top-1（V2 驗證 100%、測試 75%）", "p2-m3": "每張影像推論延遲", "p3-kind": "UNITY/C# APP · 演算法與難度調整 · 2026", "p3-title": "Tangrade 巧級 — 依實力調整難度的七巧板 App", "p3-p1": "<strong>Tangrade 巧級</strong>是完全<strong>離線的 Unity/C# App</strong>，不用帳號、不用網路，每一局都在手機上當場出新題目。先在 <strong>8×8 格點</strong>上隨機生成候選輪廓，再用 <strong>precise geometry（Dancing Links）精確覆蓋求解器</strong>驗證，確保出給玩家的每一題真的拼得出來。也可以<strong>拍照變題目</strong>：把日常物品的照片轉成七巧板輪廓，影像前處理和輪廓擷取是用 <strong>Python、OpenCV、U2-Net</strong> 做的。", "p3-p2": "難度是照輪廓的幾何算的：<strong>凹凸、對稱、板塊之間的接觸邊、要不要翻面、形狀是不是細長</strong>。玩家實力用類似 <strong>ELO 的評級</strong>追蹤，下一題會挑大概有 <strong>70% 機會過</strong>的難度——太簡單無聊，太難又會想放棄。出題<strong>不到 0.5 秒</strong>，難度分數和實際完成時間的相關 <strong>r ≈ 0.72</strong>。", "p3-p3": "<strong>入圍</strong>——第 31 屆大專校院資訊服務應用創新競賽，鈦坦敏捷開發特別獎。", "p3-m1": "裝置端出題，precise geometry 驗證保證可解", "p3-m2": "難度分數與實際完成時間相關性", "p3-m3": "用 ELO 評級挑題的目標成功率", "tag-lattice": "8×8 格點生成", "video-aria": "巧級 Tangrade 七巧板拼圖 App 遊玩影片", "p1-highlight": "32-bit RV32I CPU 與 TinyLeNet 加速器整合在同一顆 SoC，已上 FPGA 用 UART <span class=\"nb\">辨識。</span>", "p2-highlight": "AOI 檢測流程把不良卡鉗全攔下來——<span class=\"nb\">測試集</span>與 5 折 CV 的 NG 漏檢都是 0。", "p3-highlight": "完全離線的 Unity/C# 七巧板 App，當場出 precise geometry 驗證可解、依實力調整難度的題目。", "p1-badge": "程式碼未公開（tape-out 前／實驗室政策）", "p2-badge": "資料集與程式碼未公開（產業 NDA）", "f-all": "全部", "f-academic": "學術榮譽", "f-scholarships": "獎學金", "f-documents": "證明文件", "f-education": "學歷", "f-honors": "榮譽", "f-experience": "經歷", "f-projects": "專案", "h2-skills": "技能<span class=\"zh\">Skills</span>", "sk1": "程式語言", "sk2": "機器人與嵌入式", "sk3": "AI 與工具", "chip-rtl": "RTL 模擬與合成", "training": "<strong>NVIDIA Isaac for Accelerated Robotics</strong> — 訓練課程，內容包含 Isaac ROS、Isaac Lab、SIL/ROS 和 OpenUSD。&nbsp;·&nbsp;語言：中文（母語），英文（專業工作溝通能力）。", "h2-honors": "榮譽與學歷<span class=\"zh\">Honors &amp; Education</span>", "honors-intro": "在臺科大拿到的獎項和獎學金。 <a class=\"photos-link\" href=\"#photos\">相關照片 ↓</a>", "hg1": "國際期刊", "hg2": "學術榮譽及競賽", "hg3": "歷年獎學金 — 2026 年（7 項）", "hg4": "歷年獎學金 — 2025 年（6 項）", "hg5": "歷年獎學金 — 2024 年（1 項）", "hg-docs": "證明文件與通知", "hg6": "學歷", "pill-review": "審稿中", "h2-photos": "相關照片<span class=\"zh\">Photos</span>", "photos-intro": "頒獎、實驗室、實習合照和飛行測試的照片，大致對應上面的經歷和榮譽。點任一照片可以放大。", "doc1-cap": "<b>書卷獎獎狀</b><span>2025–26 學年度第 1、2 學期 · 點圖放大</span>", "doc1-alt": "國立臺灣科技大學書卷獎獎狀", "doc2-cap": "<b>中華電信方賢齊獎學金</b><span>2026 年得獎通知 · 點圖放大</span>", "doc2-alt": "2026 中華電信方賢齊先生獎學金得獎通知暨領款文件（大專組）", "doc3-cap": "<b>光寶文教基金會育成方案</b><span>2026 年審查通過通知 · 點圖放大</span>", "doc3-alt": "光寶文教基金會 2026 年育成方案計畫獎助學金審查通過通知", "doc4-cap": "<b>龍山寺優秀學生獎學金獎狀</b><span>2025 年 11 月 15 日頒發 · 點圖放大</span>", "doc4-alt": "財團法人台北市艋舺龍山寺獎狀：國立台灣科技大學學生陳立庭在校成績優良，頒給獎學金暨獎狀，2025 年 11 月 15 日", "exp4-cap": "小山高專結業證書（2025 年）。點圖可以放大。", "exp4-alt": "日本小山高專 Certificate of Achievement 結業證書，CHEN, LI-TING，2025 年 7 月 10 日至 8 月 8 日實習，2025 年 8 月 8 日核發", "h2-contact": "有實習機會，歡迎找我聊聊。<span class=\"zh\">Let's talk.</span>", "contact-p": "我在找 2027 年暑假的實習，機器人、嵌入式系統、邊緣 AI 都可以。寄 email 最快，我每封都會看、會回。", "based-in": "<small>LOCATION</small>台北", "h2-volunteering": "志工與幹部經歷<span class=\"zh\">Volunteering</span>", "footer": "© 2026 陳立庭 Li-Ting Chen", "aria-email": "電子郵件"}, EN={"alt-avatar": "Portrait of Li-Ting Chen", "stat3": "College Outstanding Youth", "stat4": "B.S. expected · Taiwan Tech", "exp-intro": "I've worked at a research institute, a company, and a lab in Japan — all of it hands-on, with real hardware. <a class=\"photos-link\" href=\"#photos\">Photos ↓</a>", "exp3-org": "Hsiang Cheng Electric Corp., Ltd.", "exp4-org": "National Institute of Technology, Oyama College · Internship", "p1-title": "RISC-V CPU + AI Accelerator SoC — IC Design Project", "p1-arch-h": "Hardware Architecture — Datapath", "p1-arch-note": "CPU datapath, controller wiring, the CPU–AI accelerator interface, and simulation waveforms — click any figure to enlarge.", "p1-cap1": "<b>Overall Datapath (multi-cycle CPU)</b> — PC → IM → Decoder → Reg File → ALU / DM / JB Unit, the Controller uses pc_w_en, next_pc_sel, alu_op, wb_sel, and related control signals to drive each mux and write enable; red dots are ab_out_reg, orange dots alu_out_reg.", "p1-cap2": "<b>Controller Wiring (module diagram)</b> — the red box is the Controller: it reads opcode / func3 / func7 from the Decoder and decides how the muxes are set for next_pc, IM / DM writes, ALU operands, and write-back.", "p1-cap3": "<b>CPU–AI Accelerator Interface</b> — the custom-0 instruction talks over an acc_valid / acc_ready handshake; internal addresses: control (0x00), status (0x04), input data (0x08), recognition result (0x0C), score (0x10).", "p1-cap4": "<b>Simulation Waveform Verification</b> — the five states (0x0–0x4) run in sequence, and pc_out / inst_out / alu_out / wb_data were checked against expected values every cycle.", "alt-ic1": "Overall datapath of the RV32I multi-cycle CPU: PC, IM, Decoder, Reg File, ALU, DM, JB Unit, and Controller wiring", "alt-ic2": "Datapath and Controller wiring diagram, with the Controller highlighted in a red box", "alt-ic3": "CPU to AI accelerator interface: acc_valid, acc_write, acc_addr, acc_wdata, acc_rdata, acc_rvalid, acc_ready, and the internal address map", "alt-ic4": "CPU simulation waveforms: five-state FSM state, pc_out, inst_out, alu_out, and wb_data", "p2-arch-h": "Development Log — Caliper AOI YOLO V2", "p2-arch-note": "Preprocessing, anomaly heatmaps, the version comparison, and the threshold sweep — click any figure to enlarge.", "p2-cap1": "<b>Preprocessing in four steps</b> — cut out the background, boost contrast, mask the glare (red), so the model sees only the caliper surface. SAM2 + Lab CLAHE pushed good-part auto-pass to 100% at τ = 0.50 with NG escapes still at 0. Click to enlarge.", "step1": "<b>1</b> Original", "step2": "<b>2</b> SAM2 cutout", "step3": "<b>3</b> + Lab CLAHE", "step4": "<b>4</b> HSV glare mask", "p2-cap2": "<b>Track 2 · DINOv2 Anomaly Heatmaps</b> — two views of a defective (NG) part: hotspots concentrate on the defect at the left edge — another anomaly-detection route I tried alongside YOLO classification (5-fold part AUROC 0.67–0.83).", "p2-cap3": "<b>V1 vs. V2 Comparison</b> — V2 validation top-1 reaches 100%, but good-part auto-pass at τ = 0.50 is only 20% (V1: 100%); the right panel shows V2 pushing good-part confidence down while still catching every defective part — so the problem is confidence calibration, not missed detection.", "p2-cap4": "<b>Threshold Sweep (part-level)</b> — at the chosen τ = 0.50, the NG escape rate stays at 0% with a 20% good-part auto-pass rate, still short of the 80% target. That trade-off is what the Track 2 preprocessing ablations are trying to fix.", "alt-aoi1": "AOI preprocessing in four steps: original photo, SAM2 background removal, plus Lab CLAHE, and HSV glare mask in red", "alt-aoi2": "DINOv2 anomaly heatmaps: two views of a defective caliper with matching heatmaps, anomaly hotspots concentrated at the left edge", "alt-aoi3": "V1 vs. V2 comparison: validation accuracy and good-part auto-pass rate, plus part-level min_p_ok separation plot", "alt-aoi4": "V2 part-level threshold sweep curve: at τ=0.50, good-part auto-pass rate 20% and NG escape rate 0%", "p3-title": "Tangrade — Adaptive Tangram Puzzle App", "p3-arch-h": "Gameplay — Tangrade", "p3-arch-note": "One minute of gameplay on a real phone: a puzzle is generated on the spot, you solve it, and the next one adapts to your ability. Photo-to-puzzle is in there too.", "video-aria": "Tangrade tangram puzzle app gameplay video", "p3-cap1": "<b>“As you get stronger, the puzzles get harder”</b> — generate on the spot → score the difficulty → you solve it (hints when stuck) → the next puzzle is picked to match your ability. Fully offline, no account, every puzzle guaranteed solvable, and you can turn a photo into a puzzle too.", "hg1": "International Journal", "hg2": "Academic Honors &amp; Competitions", "hg3": "Scholarships — 2026 (7)", "hg4": "Scholarships — 2025 (6)", "hg5": "Scholarships — 2024 (1)", "hg6": "Education", "honors-intro": "Awards and scholarships from my time at Taiwan Tech. <a class=\"photos-link\" href=\"#photos\">Photos ↓</a>", "alt-ieee": "IEEE Transactions on Fuzzy Systems submission confirmation: SCFR-KAN, under review, second author Li-Ting Chen", "ieee-cap": "Submission confirmation — status: Under Review; I'm the second author. Click to enlarge.", "photos-intro": "Award ceremonies, labs, internship group photos, and flight tests — roughly matching the experience and honors above. Click any photo to enlarge.", "based-in": "<small>LOCATION</small>Taipei, Taiwan", "vol-intro": "A medical mission and science education in Thailand, time with elders in Beitou, course TA work, and officer roles in clubs, the dorm, and the department association.", "footer": "© 2026 Li-Ting Chen"};
+  var HONOR_YR_EN={}, HONOR_EN_OV={"0": ["IEEE Transactions on Fuzzy Systems — second-author submission", "SCFR-KAN: Possibility-Calibrated Relative-Risk Stability in Federated Contrastive Learning · Second author"], "4": ["31st InnoServe Awards finalist, Titansoft Agile Development Special Award — Tangrade tangram app", "第31屆大專校院資訊服務應用創新競賽 — 入圍鈦坦敏捷開發特別獎"], "13": ["67th Chia Hsin Scholarship, University Division", "嘉新兆福基金會獎學金"]}, HONOR_ZH_OV={"19": ["學士學位，臺科大（預計 2028 年 6 月畢業）", "應用科技學士學位學程電資技術組 · 輔修科技管理與財務金融 · GPA 3.96 / 4.30"], "20": ["暑期實習可配合期間", "2027 年 6 月 14 日至 9 月 3 日 · 秋季延長也可以配合"]};
+  var PHOTOS_EN=[["Honors · 2026", "College Outstanding Youth certificate and medal", "The 21st Outstanding Youth of the College of Applied Sciences, 2026", "Li-Ting Chen's College Outstanding Youth certificate and medal, 21st Outstanding Youth of the College of Applied Sciences at Taiwan Tech, 2026"], ["Scholarship · 2026 · MA-tek", "MA-tek award ceremony", null, "Li-Ting Chen holding the MA-tek Scholarship for the Future of Chips certificate"], ["Scholarship · 2026", "Auden award ceremony", "Outstanding Talent Scholarship for College Students", "Li-Ting Chen in front of the 2026 Auden scholarship backdrop"], ["Scholarship · 2026", "Saint Louis University Alumni Association scholarship ceremony", "Third place · awarded December 20, 2026", "Li-Ting Chen holding a certificate at the Saint Louis University Alumni Association scholarship ceremony"], ["Scholarship · 2026", "Hsiang Ho Foundation scholarship ceremony", "2026 Outstanding Scholarship award group photo", "Group photo from the Hsiang Ho Cultural & Educational Foundation 2026 scholarship ceremony, Li-Ting Chen second from left"], ["Scholarship · 2026", "Auden scholarship ceremony group photo", "2026 Outstanding Talent Scholarship and Innovation Research Award", "Group photo from the 2026 Auden scholarship ceremony, Li-Ting Chen third from right holding a certificate"], ["Scholarship · 2025", "Chia Hsin Scholarship ceremony", "67th Chia Hsin Scholarship, University Division, award group photo", "Group photo from the 67th Chia Hsin Scholarship ceremony, Li-Ting Chen holding a certificate tube with the presenter"], ["Scholarship · 2025", "Chung Yu Industrial Scholarship group photo", "Award recipients group photo", "Chung Yu Industrial Scholarship award group photo with recipients and company staff in front of an escalator"], ["Experience · ITRI", "ITRI internship", "Robotics vision and Isaac Sim digital twins", "Li-Ting Chen operating drone equipment in an ITRI lab"], ["Experience · UAV", "Drone flight test", "PX4 / Jetson outdoor flight and obstacle-avoidance validation", "Outdoor drone flight test on grass with a ground-station laptop monitoring"], ["Experience · Firmware", "Hsiang Cheng Electric internship group photo", "Firmware engineering internship — Hsiang Cheng Electric Corp., Ltd.", "Li-Ting Chen with two Hsiang Cheng Electric colleagues in front of the company sign, giving thumbs up"], ["Experience · Japan", "Presentation at Oyama College, Japan", "Acoustic environment recognition research — Summer Research Intern, 2025", "Li-Ting Chen presenting acoustic environment recognition research at Oyama College in Japan"], ["Project · AOI", "AOI caliper defect inspection", "Aluminum brake caliper — SAM2 background removal + Lab CLAHE preprocessing, YOLO11s-cls V2", "Aluminum brake caliper from the AOI project after SAM2 background removal and Lab CLAHE preprocessing"], ["Project · InnoServe", "Tangram competition booth", "Tangrade tangram puzzle app — Titansoft Agile Development Special Award finalist", "Li-Ting Chen at the Tangrade tangram booth at the InnoServe competition"], ["Project · InnoServe", "InnoServe backdrop", "31st InnoServe Awards (Innovative Information Service Applications Competition)", "Li-Ting Chen in front of the 31st InnoServe Awards backdrop"], ["Scholarship · 2026", "Hsiang Ho certificate photo", null, "Li-Ting Chen holding a Hsiang Ho Cultural & Educational Foundation certificate"]], VOL_EN=[{"when": "Aug 28–31, 2026", "loc": "2026 · Bangkok, Thailand", "title": "Medical Mission & Science Education Volunteer, Bangkok, Thailand", "org": "Asia-Pacific University Volunteers Alliance (APUVA) · co-hosted with the Taiwan Tech Thailand Alumni Association", "lis": ["At the <strong>Bangkok Chung Hua Association</strong>, joined the APUVA rural STEAM+M science education program and medical mission: <strong>8 hours</strong> of medical service, <strong>2 hours</strong> of medical-care training, and <strong>24 hours</strong> of Bangkok cultural exchange (per the APUVA service certificate).", "I'm <strong>International Director</strong> of the 9th Taiwan Tech APUVA officer team, helping prepare the APUVA Rural STEAM+M Science Education Training Program and University Social Welfare initiative (term: Aug 2026 – Jul 2028)."], "caps": ["At the Bangkok medical mission, helping a child with measurements. Click to enlarge.", "APUVA service certificate (September 5, 2026).", "Appointment letter as 9th-term International Director (August 1, 2026)."], "alts": ["Li-Ting Chen helping a child with measurements at the Bangkok, Thailand medical mission and science education site", "APUVA service certificate: Li-Ting Chen joined the APUVA rural STEAM+M science education program and medical mission co-hosted with the Thailand Alumni Association — 8 hours of medical service, 2 hours of medical-care training, 24 hours of Bangkok cultural exchange", "APUVA appointment letter: Li-Ting Chen appointed International Director of the 9th Taiwan Tech APUVA officer team, term August 2026 to July 2028"]}, {"when": "Jan 3, 2025", "loc": "2025 · Beitou, Taipei", "title": "Elder Care Volunteer at Andeli", "org": "Andeli Home Long-Term Care Institution · Qingjiang Village, Beitou District, Taipei", "lis": ["Spent winter break at a senior service center in Beitou, <strong>singing, chatting, and doing stretching exercises</strong> with the elders.", "The certificate says <strong>January 3, 2025, 09:00–11:00</strong>, community activity volunteer in Qingjiang Village, Beitou District, Taipei."], "caps": ["Group photo with the elders. Click to enlarge.", "Andeli Home Long-Term Care Institution volunteer service certificate."], "alts": ["Li-Ting Chen with the elders at the Andeli elder care volunteer activity", "Andeli Home Long-Term Care Institution volunteer certificate: Li-Ting Chen, service date January 3, 2025, 09:00–11:00, community activity volunteer in Qingjiang Village, Beitou District"]}, {"when": "Course TA", "loc": "Taiwan Association of Logistics Management", "title": "Teaching Assistant, Smart Logistics Technology Integration Engineer Course", "org": "Taiwan Association of Logistics Management", "lis": ["TA for the <strong>Smart Logistics Technology Integration Engineer course</strong>; in the photo with the teaching team and students."], "caps": ["Group photo from the Smart Logistics Technology Integration Engineer course, me at front left. Click to enlarge."], "alts": ["Group photo from the Smart Logistics Technology Integration Engineer course, Li-Ting Chen front left, with a Taiwan Association of Logistics Management banner in the background"]}, {"when": "2025–2026", "loc": "Taiwan Tech", "title": "Club, Dormitory & Department Association Officer", "org": "National Taiwan University of Science and Technology (Taiwan Tech)", "lis": ["<strong>2026 APUVA International Director</strong>: traveled to Bangkok, Thailand, August 28–31, 2026 for the medical mission and science education program.", "<strong>2025 Public Relations Director, Dept. of CSIE Student Association (cross-department role)</strong>: helped run department events and fundraising, and kept in touch with the alumni association.", "<strong>AY 2025–26 student dormitory floor leader</strong>: term January 1 to December 31, 2025, helping with dorm affairs (per the completion certificate)."], "caps": ["Club officer activity group photo. Click to enlarge.", "Student dormitory officer completion certificate: dormitory floor leader (issued January 7, 2026)."], "alts": ["Club officer activity group photo", "Taiwan Tech student dormitory officer completion certificate: Li-Ting Chen served as AY 2025–26 student dormitory floor leader, term January 1 to December 31, 2025"]}], VOL_ZH=[{"when": "2026 年 8 月 28–31 日", "loc": "2026 年 · 泰國曼谷"}, {"when": "2025 年 1 月 3 日", "loc": "2025 年 · 台北北投"}, {"when": "課程助教", "loc": "中華民國物流協會"}, {"when": "2025–2026 年", "loc": "國立臺灣科技大學"}];
+  var TITLES={zh:'陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI',
+              en:'Li-Ting Chen — Robotics, Embedded Systems & Edge AI'};
+  var DESCS={zh:'陳立庭（Li-Ting Chen）— 機器人、嵌入式系統與邊緣 AI。臺科大電資技術組，系排名第一。',
+             en:'Li-Ting Chen — Robotics, Embedded Systems & Edge AI. Taiwan Tech ECE, ranked 1st in department.'};
+  var currentLang='zh';
+  var copied=false;
+
+  function cacheAttr(selector,attr){
+    var map={},els=document.querySelectorAll(selector);
+    for(var i=0;i<els.length;i++){
+      var k=els[i].getAttribute(attr);
+      if(!(k in map)){map[k]=attr==='data-i18n'?els[i].innerHTML:els[i].getAttribute(attr==='data-i18n-aria'?'aria-label':'alt');}
+    }
+    return map;
+  }
+  var origHTML=cacheAttr('[data-i18n]','data-i18n');
+  var origAria=cacheAttr('[data-i18n-aria]','data-i18n-aria');
+  var origAlt=cacheAttr('[data-i18n-alt]','data-i18n-alt');
+
+  var honorEls=document.querySelectorAll('#honors .honor');
+  var honorOrig=[];
+  for(var hi=0;hi<honorEls.length;hi++){
+    honorOrig.push({yr:honorEls[hi].querySelector('.yr').textContent,
+                    b:honorEls[hi].querySelector('b').innerHTML,
+                    desc:honorEls[hi].querySelector('.desc').innerHTML});
+  }
+  var tileEls=document.querySelectorAll('#photos .tile');
+  var tileOrig=[];
+  for(var ti=0;ti<tileEls.length;ti++){
+    var tp=tileEls[ti].querySelector('.cap p');
+    tileOrig.push({cat:tileEls[ti].querySelector('.cat').textContent,
+                   h3:tileEls[ti].querySelector('h3').textContent,
+                   p:tp?tp.textContent:null,
+                   alt:tileEls[ti].querySelector('img').getAttribute('alt')});
+  }
+  var volEls=document.querySelectorAll('#volunteering .job');
+  var volOrig=[];
+  for(var vi=0;vi<volEls.length;vi++){
+    var v=volEls[vi],lis=[],caps=[],alts=[],j;
+    var liEls=v.querySelectorAll('ul li'),capEls=v.querySelectorAll('figcaption'),imgEls=v.querySelectorAll('.vol-photos img');
+    for(j=0;j<liEls.length;j++){lis.push(liEls[j].innerHTML);}
+    for(j=0;j<capEls.length;j++){caps.push(capEls[j].textContent);}
+    for(j=0;j<imgEls.length;j++){alts.push(imgEls[j].getAttribute('alt'));}
+    volOrig.push({when:v.querySelector('.when').childNodes[0].textContent,
+                  loc:v.querySelector('.when .loc').textContent,
+                  title:v.querySelector('h3').textContent,
+                  org:v.querySelector('.org').textContent,
+                  lis:lis,caps:caps,alts:alts});
+  }
+
+  var themeBtn=document.getElementById('themeBtn');
+  function systemDark(){return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':systemDark();}
+  function syncThemeBtn(){
+    if(!(themeBtn instanceof HTMLButtonElement)){return;}
+    var d=isDark();
+    themeBtn.setAttribute('aria-pressed',d?'true':'false');
+    themeBtn.setAttribute('aria-label',currentLang==='zh'
+      ?(d?'切換為淺色主題':'切換為深色主題')
+      :(d?'Switch to light theme':'Switch to dark theme'));
+  }
+  if(themeBtn instanceof HTMLButtonElement){
+    themeBtn.addEventListener('click',function(){
+      root.setAttribute('data-theme',isDark()?'light':'dark');
+      syncThemeBtn();
+    });
+  }
+
+  var copyBtn=document.getElementById('copyEmail');
+  function syncCopyBtn(){
+    if(copyBtn instanceof HTMLButtonElement){
+      copyBtn.textContent=copied?(currentLang==='zh'?'已複製 \u2713':'Copied \u2713')
+                                :(currentLang==='zh'?'複製':'Copy');
+    }
+  }
+
+  function applyLang(lang,updateUrl){
+    currentLang=lang;
+    var dict=lang==='zh'?ZH:EN;
+    root.setAttribute('lang',lang==='zh'?'zh-Hant':'en');
+    document.title=TITLES[lang];
+    var meta=document.querySelector('meta[name="description"]');
+    if(meta){meta.setAttribute('content',DESCS[lang]);}
+    var ogT=document.querySelector('meta[property="og:title"]');
+    if(ogT){ogT.setAttribute('content',TITLES[lang]);}
+    var ogD=document.querySelector('meta[property="og:description"]');
+    if(ogD){ogD.setAttribute('content',DESCS[lang]);}
+    var i,els,k;
+    els=document.querySelectorAll('[data-i18n]');
+    for(i=0;i<els.length;i++){k=els[i].getAttribute('data-i18n');
+      els[i].innerHTML=(k in dict)?dict[k]:origHTML[k];}
+    els=document.querySelectorAll('[data-i18n-aria]');
+    for(i=0;i<els.length;i++){k=els[i].getAttribute('data-i18n-aria');
+      els[i].setAttribute('aria-label',(k in dict)?dict[k]:origAria[k]);}
+    els=document.querySelectorAll('[data-i18n-alt]');
+    for(i=0;i<els.length;i++){k=els[i].getAttribute('data-i18n-alt');
+      els[i].setAttribute('alt',(k in dict)?dict[k]:origAlt[k]);}
+    for(i=0;i<honorEls.length;i++){
+      var o=honorOrig[i],yr=o.yr,b=o.b,desc=o.desc;
+      if(lang==='en'){
+        if(o.yr in HONOR_YR_EN){yr=HONOR_YR_EN[o.yr];}
+        if(String(i) in HONOR_EN_OV){b=HONOR_EN_OV[String(i)][0];desc=HONOR_EN_OV[String(i)][1];}
+        else if(i<19){b=o.desc;desc=o.b;}
+      }else if(String(i) in HONOR_ZH_OV){
+        b=HONOR_ZH_OV[String(i)][0];desc=HONOR_ZH_OV[String(i)][1];
+      }
+      honorEls[i].querySelector('.yr').textContent=yr;
+      honorEls[i].querySelector('b').innerHTML=b;
+      honorEls[i].querySelector('.desc').innerHTML=desc;
+    }
+    for(i=0;i<tileEls.length&&i<PHOTOS_EN.length;i++){
+      var t=lang==='en'?{cat:PHOTOS_EN[i][0],h3:PHOTOS_EN[i][1],p:PHOTOS_EN[i][2],alt:PHOTOS_EN[i][3]}:tileOrig[i];
+      tileEls[i].querySelector('.cat').textContent=t.cat;
+      tileEls[i].querySelector('h3').textContent=t.h3;
+      var pEl=tileEls[i].querySelector('.cap p');
+      if(pEl&&t.p!==null){pEl.textContent=t.p;}
+      tileEls[i].querySelector('img').setAttribute('alt',t.alt);
+    }
+    for(i=0;i<volEls.length;i++){
+      var src=lang==='en'?VOL_EN[i]:null,zhPart=lang==='zh'?VOL_ZH[i]:null,vo=volOrig[i],j;
+      var whenEl=volEls[i].querySelector('.when');
+      whenEl.childNodes[0].textContent=src?src.when:(zhPart?zhPart.when:vo.when);
+      whenEl.querySelector('.loc').textContent=src?src.loc:(zhPart?zhPart.loc:vo.loc);
+      volEls[i].querySelector('h3').textContent=src?src.title:vo.title;
+      volEls[i].querySelector('.org').textContent=src?src.org:vo.org;
+      var liEls2=volEls[i].querySelectorAll('ul li');
+      for(j=0;j<liEls2.length;j++){liEls2[j].innerHTML=src?src.lis[j]:vo.lis[j];}
+      var capEls2=volEls[i].querySelectorAll('figcaption');
+      for(j=0;j<capEls2.length;j++){capEls2[j].textContent=src?src.caps[j]:vo.caps[j];}
+      var imgEls2=volEls[i].querySelectorAll('.vol-photos img');
+      for(j=0;j<imgEls2.length;j++){imgEls2[j].setAttribute('alt',src?src.alts[j]:vo.alts[j]);}
+    }
+    var zhBtn=document.getElementById('langZh'),enBtn=document.getElementById('langEn');
+    if(zhBtn){zhBtn.setAttribute('aria-pressed',lang==='zh'?'true':'false');}
+    if(enBtn){enBtn.setAttribute('aria-pressed',lang==='en'?'true':'false');}
+    var sw=document.getElementById('langSwitch');
+    if(sw){sw.setAttribute('aria-label',lang==='zh'?'語言切換':'Language');}
+    syncThemeBtn();
+    syncCopyBtn();
+    syncLightboxLabels();
+    if(updateUrl){
+      try{
+        window.history.replaceState(null,'','?lang='+lang+(window.location.hash||''));
+      }catch(e){}
+    }
+  }
+
+  function initialLang(){
+    try{
+      var q=new URLSearchParams(window.location.search).get('lang');
+      if(q==='en'||q==='zh'){return q;}
+    }catch(e){}
+    var nav=(navigator.language||'').toLowerCase();
+    if(nav.indexOf('en')===0){return 'en';}
+    return 'zh';
+  }
+  var langZhBtn=document.getElementById('langZh'),langEnBtn=document.getElementById('langEn');
+  if(langZhBtn){langZhBtn.addEventListener('click',function(){applyLang('zh',true);});}
+  if(langEnBtn){langEnBtn.addEventListener('click',function(){applyLang('en',true);});}
+  applyLang(initialLang(),false);
+  if(window.location.hash&&window.location.hash.length>1){
+    var hashEl=document.getElementById(window.location.hash.slice(1));
+    if(hashEl){try{hashEl.scrollIntoView({behavior:'instant'});}catch(e){hashEl.scrollIntoView();}}
+  }
+
+  var email=['j123979569','gmail.com'].join('@');
+  var links=document.querySelectorAll('.email-link');
+  for(var i=0;i<links.length;i++){
+    if(links[i] instanceof HTMLAnchorElement){links[i].setAttribute('href','mailto:'+email);}
+  }
+  var texts=document.querySelectorAll('.email-text');
+  for(var j=0;j<texts.length;j++){texts[j].textContent=email;}
+  if(copyBtn instanceof HTMLButtonElement){
+    var timer=null;
+    copyBtn.addEventListener('click',function(){
+      function done(){
+        copied=true;syncCopyBtn();
+        if(timer){clearTimeout(timer);}
+        timer=setTimeout(function(){copied=false;syncCopyBtn();},2000);
+      }
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=email;ta.readOnly=true;ta.className='clipboard-helper';
+        ta.setAttribute('aria-hidden','true');
+        document.body.appendChild(ta);
+        ta.select();
+        try{ta.setSelectionRange(0,ta.value.length);}catch(e){}
+        try{document.execCommand('copy');done();}
+        catch(e2){copyBtn.textContent=email;}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done,fallback);
+      }else{fallback();}
+    });
+  }
+  /* Lightbox: photos, documents, project figures, volunteering photos */
+  var lb=document.getElementById('lightbox'),lbImg=null,lbImgSlot=document.getElementById('lbImgSlot'),
+      lbCap=document.getElementById('lbCap'),lbCount=document.getElementById('lbCount'),
+      lbItems=[],lbIndex=0,lbReturnFocus=null;
+  function syncLightboxLabels(){
+    var zh=currentLang==='zh';
+    var tiles=document.querySelectorAll('#photos .tile');
+    for(var i=0;i<tiles.length;i++){
+      var btn=tiles[i].querySelector('.tile-img'),h=tiles[i].querySelector('h3');
+      if(btn&&h){btn.setAttribute('aria-label',(zh?'放大照片：':'Enlarge photo: ')+h.textContent);}
+    }
+    var c=document.getElementById('lbClose'),pv=document.getElementById('lbPrev'),nx=document.getElementById('lbNext');
+    if(c){c.setAttribute('aria-label',zh?'關閉':'Close');}
+    if(pv){pv.setAttribute('aria-label',zh?'上一張照片':'Previous photo');}
+    if(nx){nx.setAttribute('aria-label',zh?'下一張照片':'Next photo');}
+    if(lb){lb.setAttribute('aria-label',zh?'照片檢視':'Photo viewer');}
+    var dl2=document.getElementById('lbDownload');
+    if(dl2){dl2.textContent=zh?'下載 PDF':'Download PDF';}
+    var bt=document.getElementById('backTop');
+    if(bt){bt.setAttribute('aria-label',zh?'回到頂部':'Back to top');}
+    var nt=document.getElementById('navToggle');
+    if(nt){nt.setAttribute('aria-label',nt.getAttribute('aria-expanded')==='true'?(zh?'關閉選單':'Close menu'):(zh?'開啟選單':'Menu'));}
+    var hf=document.getElementById('honorFilter'),pf=document.getElementById('photoFilter');
+    if(hf){hf.setAttribute('aria-label',zh?'篩選榮譽':'Filter honors');}
+    if(pf){pf.setAttribute('aria-label',zh?'篩選照片':'Filter photos');}
+  }
+  /* A fresh <img> node for every item, shown only after it loads.
+     Reusing one element (and its decoded bitmap) left the previous
+     document painted in iOS webviews when a different card was opened,
+     so the caption changed but the picture did not. A new node cannot
+     carry a stale bitmap, and opacity 0 while loading means the wrong
+     image is never visible, even briefly. */
+  var lbToken=0;
+  function lbShow(){
+    var it=lbItems[lbIndex];if(!it){return;}
+    var token=++lbToken;
+    lbCap.textContent=it.cap||'';
+    lbCount.textContent=lbItems.length>1?(lbIndex+1)+' / '+lbItems.length:'';
+    var dl=document.getElementById('lbDownload');
+    if(dl){dl.hidden=!it.download;if(it.download){dl.setAttribute('href',it.download);}}
+    document.getElementById('lbPrev').hidden=lbItems.length<2;
+    document.getElementById('lbNext').hidden=lbItems.length<2;
+    var img=document.createElement('img');img.id='lbImg';
+    img.setAttribute('decoding','async');
+    img.setAttribute('alt',it.alt||'');
+    img.className='lb-loading';
+    var retried=false;
+    function reveal(){
+      if(token!==lbToken){return;}
+      if(img.decode){img.decode().then(function(){
+        if(token===lbToken){img.classList.remove('lb-loading');}
+      },function(){
+        if(token===lbToken){img.classList.remove('lb-loading');}
+      });}
+      else{img.classList.remove('lb-loading');}
+    }
+    img.addEventListener('load',reveal);
+    img.addEventListener('error',function(){
+      if(token!==lbToken){return;}
+      if(!retried){
+        retried=true;
+        img.setAttribute('src',it.src+(it.src.indexOf('?')<0?'?':'&')+'lb-retry=1');
+      }else{
+        img.classList.remove('lb-loading');
+      }
+    });
+    lbImg=img;
+    lbImgSlot.textContent='';
+    lbImgSlot.appendChild(img);
+    img.setAttribute('src',it.src);
+    if(img.complete&&img.naturalWidth>0){reveal();}
+  }
+  function lbOpen(items,index,trigger){
+    lbItems=items;lbIndex=index;lbReturnFocus=trigger||null;
+    document.documentElement.classList.add('lb-open');
+    /* Swap in the new image while still hidden, then reveal the overlay,
+       so a webview can never paint the previous photo under a new caption. */
+    lbShow();
+    lb.hidden=false;
+    document.getElementById('lbClose').focus();
+  }
+  function lbClose(){
+    lbToken++;
+    lb.hidden=true;
+    /* Drop the bitmap entirely: nothing stale left to repaint on reopen. */
+    lbImgSlot.textContent='';lbImg=null;lbCap.textContent='';lbCount.textContent='';
+    document.documentElement.classList.remove('lb-open');
+    if(lbReturnFocus&&lbReturnFocus.focus){
+      try{lbReturnFocus.focus({preventScroll:true});}
+      catch(e){lbReturnFocus.focus();}
+    }
+  }
+  function lbStep(d){lbIndex=(lbIndex+d+lbItems.length)%lbItems.length;lbShow();}
+  document.getElementById('lbClose').addEventListener('click',lbClose);
+  document.getElementById('lbPrev').addEventListener('click',function(){lbStep(-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){lbStep(1);});
+  lb.addEventListener('click',function(e){if(e.target===lb){lbClose();}});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden){return;}
+    if(e.key==='Escape'){lbClose();}
+    else if(e.key==='ArrowLeft'){lbStep(-1);}
+    else if(e.key==='ArrowRight'){lbStep(1);}
+    else if(e.key==='Tab'){
+      var focusables=lb.querySelectorAll('button:not([hidden]),a[href]:not([hidden])');
+      if(!focusables.length){return;}
+      var first=focusables[0],last=focusables[focusables.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  var tileBtns=document.querySelectorAll('#photos .tile-img');
+  for(var tbi=0;tbi<tileBtns.length;tbi++){
+    (function(btn,idx){
+      btn.addEventListener('click',function(){
+        var tiles=document.querySelectorAll('#photos .tile'),items=[],start=0;
+        for(var i=0;i<tiles.length;i++){
+          if(tiles[i].hidden){continue;}
+          var img=tiles[i].querySelector('img'),h=tiles[i].querySelector('h3'),pp=tiles[i].querySelector('.cap p');
+          if(i===idx){start=items.length;}
+          items.push({src:img.getAttribute('src'),alt:img.getAttribute('alt'),
+                      cap:h.textContent+(pp?' — '+pp.textContent:'')});
+        }
+        lbOpen(items,start,btn);
+      });
+    })(tileBtns[tbi],tbi);
+  }
+  var figLinks=document.querySelectorAll('a[href^="assets/"]');
+  for(var fli=0;fli<figLinks.length;fli++){
+    (function(link){
+      if(!link.querySelector('img')){return;}
+      link.addEventListener('click',function(e){
+        e.preventDefault();
+        /* Proof documents and volunteering photos open as a single item
+           taken from the clicked link itself — no group list, no index
+           that could shift by one. */
+        if(link.closest('.honor-docs,.vol-photos')){
+          var dim=link.querySelector('img'),dfig=link.closest('figure'),
+              dcap=dfig?dfig.querySelector('figcaption'):null;
+          lbOpen([{src:link.getAttribute('href'),alt:dim.getAttribute('alt'),
+                   cap:dcap?(dcap.innerText||dcap.textContent).trim().replace(/\s+/g,' '):dim.getAttribute('alt')}],0,link);
+          return;
+        }
+        var group=link.closest('.arch,.vol-photos')||link.parentNode;
+        var links=group.querySelectorAll('a[href^="assets/"]'),items=[],idx=0;
+        for(var i=0;i<links.length;i++){
+          var im=links[i].querySelector('img');if(!im){continue;}
+          var fig=links[i].closest('figure'),capEl=fig?fig.querySelector('figcaption'):null;
+          if(links[i]===link){idx=items.length;}
+          items.push({src:links[i].getAttribute('href'),alt:im.getAttribute('alt'),
+                      cap:capEl?(capEl.innerText||capEl.textContent).trim().replace(/\s+/g,' '):im.getAttribute('alt')});
+        }
+        lbOpen(items,idx,link);
+      });
+    })(figLinks[fli]);
+  }
+
+  /* Category filters */
+  function setupFilter(barId,itemSelector,attr){
+    var bar=document.getElementById(barId);if(!bar){return;}
+    var btns=bar.querySelectorAll('button[data-filter]');
+    for(var i=0;i<btns.length;i++){
+      (function(btn){
+        btn.addEventListener('click',function(){
+          for(var j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed',btns[j]===btn?'true':'false');}
+          var f=btn.getAttribute('data-filter'),items=document.querySelectorAll(itemSelector);
+          for(var k=0;k<items.length;k++){
+            items[k].hidden=!(f==='all'||items[k].getAttribute(attr)===f);
+          }
+          /* Force a synchronous reflow so grid/column relayout repaints in
+             one pass instead of leaving overlapping card text behind. */
+          void document.body.offsetHeight;
+        });
+      })(btns[i]);
+    }
+  }
+  setupFilter('honorFilter','#honors [data-hgroup]','data-hgroup');
+  setupFilter('photoFilter','#photos .tile','data-cat');
+
+  /* ScrollSpy */
+  var spyLinks={};
+  var navAs=document.querySelectorAll('nav.links a[href^="#"]');
+  for(var si=0;si<navAs.length;si++){spyLinks[navAs[si].getAttribute('href').slice(1)]=navAs[si];}
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting&&spyLinks[entries[i].target.id]){
+          for(var k in spyLinks){spyLinks[k].classList.remove('active');spyLinks[k].removeAttribute('aria-current');}
+          spyLinks[entries[i].target.id].classList.add('active');
+          spyLinks[entries[i].target.id].setAttribute('aria-current','true');
+        }
+      }
+    },{rootMargin:'-35% 0px -55% 0px'});
+    var spySecs=document.querySelectorAll('main section[id]');
+    for(var sj=0;sj<spySecs.length;sj++){spy.observe(spySecs[sj]);}
+  }
+
+  /* Back to top */
+  var backTop=document.getElementById('backTop');
+  if(backTop){
+    var onScroll=function(){backTop.hidden=window.scrollY<600;};
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    backTop.addEventListener('click',function(){
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    });
+  }
+
+  /* Mobile hamburger menu */
+  var navToggle=document.getElementById('navToggle'),navLinks=document.getElementById('navLinks');
+  function closeNav(){
+    if(navLinks){navLinks.classList.remove('open');}
+    if(navToggle){navToggle.setAttribute('aria-expanded','false');}
+    syncLightboxLabels();
+  }
+  if(navToggle&&navLinks){
+    navToggle.addEventListener('click',function(){
+      var open=navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+      syncLightboxLabels();
+    });
+    navLinks.addEventListener('click',function(e){
+      if(e.target.closest('a')){closeNav();}
+    });
+    document.addEventListener('click',function(e){
+      if(navLinks.classList.contains('open')&&!e.target.closest('header')){closeNav();}
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&navLinks.classList.contains('open')){closeNav();navToggle.focus();}
+    });
+  }
+
+  /* Resume / CV preview with download */
+  var resumeBtns=document.querySelectorAll('.resume-btn');
+  for(var ri=0;ri<resumeBtns.length;ri++){
+    (function(btn){
+      btn.addEventListener('click',function(e){
+        e.preventDefault();
+        lbOpen([{src:'assets/images/9859467993df.jpg',
+                 alt:currentLang==='zh'?'陳立庭履歷預覽':'Li-Ting Chen resume preview',
+                 cap:currentLang==='zh'?'陳立庭 Li-Ting Chen — 履歷':'Li-Ting Chen — Resume / CV',
+                 download:'assets/Li-Ting_Chen_Resume.pdf'}],0,btn);
+      });
+    })(resumeBtns[ri]);
+  }
+
+  var printState=null;
+  window.addEventListener('beforeprint',function(){
+    var items=document.querySelectorAll('details.proj');
+    printState=[];
+    for(var k=0;k<items.length;k++){printState.push(items[k].open);items[k].open=true;}
+  });
+  window.addEventListener('afterprint',function(){
+    if(!printState){return;}
+    var items=document.querySelectorAll('details.proj');
+    for(var k=0;k<items.length&&k<printState.length;k++){items[k].open=printState[k];}
+    printState=null;
+  });
+})();
+</script>
+</body>
+</html>

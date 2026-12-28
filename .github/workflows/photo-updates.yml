@@ -13,7 +13,7 @@ jobs:
       - name: Install tools
         run: |
           pip install -q pillow playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Apply photo updates
         run: |
           python3 - <<'PY'
@@ -22,7 +22,7 @@ jobs:
           from PIL import Image, ImageOps
           root=Path('.')
           s=(root/'index.html').read_text()
-          di=s.index('const D=')+len('const D=')
+          di=re.search(r'\bD\s*=\s*\{',s).end()-1
           D,end=json.JSONDecoder().raw_decode(s[di:])
           print('D keys',list(D.keys()))
           def deriv(src,kind,width):
@@ -46,8 +46,8 @@ jobs:
           up.unlink(); ensure('assets/itri-robotics-vision.jpg')
           D['docs']=[d for d in D['docs'] if d.get('src') not in ('assets/itri-robotics-vision.jpg','assets/kaiyuan-award-list.jpg')]
           D['docs'].append({'src':'assets/itri-robotics-vision.jpg','w':w,'h':h,'alt':{'en':'Robotics Vision internship at ITRI','zh':'工研院機器人視覺實習'},'cap':{'en':'Robotics Vision internship at ITRI','zh':'工研院機器人視覺實習'}})
-          assert "JOB_PHOTOS=[['itri-drone-work.jpg']" in s
-          s=s.replace("JOB_PHOTOS=[['itri-drone-work.jpg']","JOB_PHOTOS=[['itri-robotics-vision.jpg']",1)
+          s,n=re.subn(r"(JOB_PHOTOS\s*=\s*\[\[)'itri-drone-work\.jpg'",r"\1'itri-robotics-vision.jpg'",s,count=1); assert n,'JOB_PHOTOS not found'
+          print('job photos updated')
           # 2 Kaiyuan screenshot, crop user row
           from playwright.sync_api import sync_playwright
           with sync_playwright() as pw:
@@ -82,7 +82,7 @@ jobs:
           ensure('assets/kaiyuan-award-list.jpg')
           D['docs'].append({'src':'assets/kaiyuan-award-list.jpg','w':w,'h':h,'alt':{'en':'Kaiyuan scholarship recipient list showing Chen Li-Ting','zh':'開元宗門文教基金會獎學金獲獎名單（陳立庭）'},'cap':{'en':'Kaiyuan scholarship recipient list','zh':'開元宗門獲獎名單截圖'}})
           # PROOF index for Kaiyuan
-          pi=s.index('const PROOF=')+len('const PROOF=')
+          pi=re.search(r'PROOF\s*=\s*\[',s).end()-1
           depth=0; pj=pi
           for pj in range(pi,len(s)):
               if s[pj]=='[': depth+=1
@@ -147,7 +147,7 @@ jobs:
           if '.collab-photos figure:first-child img{object-position:center}' not in s:
               s=s.replace('.collab-photos figcaption{','.collab-photos figure:first-child img{object-position:center}\n.collab-photos figcaption{',1)
           # write D back (recompute offsets after edits)
-          di=s.index('const D=')+len('const D=')
+          di=re.search(r'\bD\s*=\s*\{',s).end()-1
           _,end=json.JSONDecoder().raw_decode(s[di:])
           s=s[:di]+json.dumps(D,ensure_ascii=False,separators=(',',':'))+s[di+end:]
           # CSP hashes: scripts then style, in meta order

@@ -2,9 +2,10 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+qDs8R96/7WsUZN4ECvmO8tdMobC9VEHaJjTxMqa7Dc=' 'sha256-Z/EWoozkrmmr8Nt7SgcGhz83HzWJXU9NuL2rQ53SJ8o='; script-src-attr 'none'; style-src 'sha256-cvkYZMzuV7RIJLIzp4CVs1j5urRu7qu62JLH8PtOi64='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'self'; frame-src 'self'; child-src 'self'; worker-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hYT5h2cLI3y9cxnd4j+zwhz8HfctgQvwduxEHZn8tbo='; script-src-attr 'none'; style-src 'sha256-XxlI5Pfa3z0VbwKchxgCTWwphRmegkOuN5EMabB1GvE='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none''none'; script-src 'sha256-OmIwlBtGq77xe/9NluN67ZpNag5T/Fnyf5kC69mdvDM='; script-src-attr 'none'; style-src 'sha256-XxlI5Pfa3z0VbwKchxgCTWwphRmegkOuN5EMabB1GvE='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none''sha256-4pcqWmqXTmp+14pT8UKTQlEYUq2B3szcYtSrxoPhQo4='; style-src 'sha256-XxlI5Pfa3z0VbwKchxgCTWwphRmegkOuN5EMabB1GvE=''none'; script-src 'sha256-ZzBtW/56pzX1697h9ozbCbm+weHBWW96fj2qOZnp2bI='; script-src-attr 'none'; style-src 'sha256-s3wIYPsfSNNTQLond7So+niIbAcGrFB5HqkkVJgL6NY='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -452,6 +453,417 @@ dialog[open]::backdrop{opacity:1}
 .collab-photos figcaption{font-size:.82rem;opacity:.8;margin-top:.35rem}
 .collab-tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.8rem 0}
 .collab-tags li{border:1px solid rgba(128,128,128,.4);border-radius:999px;padding:.15rem .6rem;font-size:.82rem}
+
+/* first-version hero/about (scoped) */
+.v1{
+    --bg:#f7f3e8; --bg-soft:#f1ebdb; --surface:#fbf8ef; --surface-2:#efe8d6;
+    --ink:#1c2b24; --ink-soft:#33473c; --muted:#5d6f63; --faint:#5f7063;
+    --teal:#0f766e; --teal-deep:#0b4f4a; --teal-tint:#cfe8e2; --teal-tint-2:#dcefe9;
+    --line:#ddd3ba; --line-soft:#e6dec9;
+    --green:#166534; --green-bg:#d9f2df; --amber:#855c0f; --on-teal:#ffffff;
+    --serif:Georgia,"Times New Roman","Songti TC","PMingLiU","Noto Serif TC",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --radius:16px; --shadow:0 10px 28px rgba(28,43,36,.10);
+  }
+.v1 *{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.v1 *,.v1 *::before,.v1 *::after{animation:none!important;transition:none!important}}
+.v1{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+    transition:background-color .25s ease,color .25s ease;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+.v1 a{color:var(--teal);text-decoration:none}
+.v1 a:hover{text-decoration:underline;text-underline-offset:3px}
+.v1 ::selection{background:var(--teal-tint);color:var(--ink)}
+.v1 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.v1 h1,.v1 h2,.v1 h3{font-family:var(--serif)}
+.v1 header{position:sticky;top:0;z-index:50;background:var(--bg);
+    border-bottom:1px solid var(--line-soft)}
+.v1 .nav{display:flex;align-items:center;gap:14px;min-height:64px}
+.v1 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--serif);
+    font-weight:700;font-size:1.05rem;white-space:nowrap}
+.v1 .brand:hover{text-decoration:none}
+.v1 .brand .mark{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--teal-tint);color:var(--teal-deep);font-size:.72rem;font-weight:900;
+    border:1px solid var(--line)}
+.v1 .brand .zh{color:var(--muted);font-weight:600;font-size:.92rem;margin-left:8px}
+.v1 nav.links{display:flex;gap:6px;margin-left:6px}
+.v1 nav.links a{color:var(--ink-soft);font-family:var(--serif);font-size:.95rem;padding:8px 8px;white-space:nowrap;border-radius:9px;
+    min-height:44px;display:inline-flex;align-items:center}
+.v1 nav.links a:hover{color:var(--teal-deep);background:var(--surface-2);text-decoration:none}
+.v1 .theme-btn{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;
+    border:1px solid transparent;background:transparent;color:var(--ink-soft);
+    display:grid;place-items:center}
+.v1 .theme-btn:hover{background:var(--surface-2);border-color:var(--line)}
+.v1 .theme-btn svg{width:20px;height:20px}
+.v1 .theme-btn .moon{display:none}
+.v1 nav.links a.active{background:var(--teal-tint);color:var(--teal-deep);font-weight:700}
+.v1 nav.links a.nav-resume{background:var(--teal);color:var(--on-teal);font-weight:700;border-radius:999px;padding:8px 16px;margin-left:4px}
+.v1 nav.links a.nav-resume:hover{background:var(--teal-deep);color:var(--on-teal)}
+.v1 .nav{position:relative}
+.v1 .nav-toggle{display:none;margin-left:4px;flex:none;width:44px;height:44px;border-radius:12px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);place-items:center}
+.v1 .nav-toggle svg{width:22px;height:22px}
+@media(max-width:1020px){.v1 .brand .zh{display:none}
+.v1 .nav-toggle{display:grid}
+.v1 nav.links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:60;
+      flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:10px;
+      background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.v1 nav.links.open{display:flex}
+.v1 nav.links a{min-height:48px;padding:10px 14px;font-size:1.05rem}
+.v1 nav.links a.nav-resume{margin:6px 0 2px;justify-content:center}}
+.v1 .v1-hero{padding:84px 0 0}
+.v1 .hero-grid{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:center}
+.v1 .avatar{width:340px;height:340px;max-width:100%;aspect-ratio:1;border-radius:50%;margin:0 auto;
+    background:var(--teal-tint-2);border:1px solid var(--line);overflow:hidden;position:relative}
+.v1 .avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%}
+.v1 .name-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.v1 h1{font-size:clamp(2.5rem,5.4vw,3.6rem);line-height:1.12;margin:0;font-weight:900}
+.v1 h1 .zh{font-size:.44em;font-weight:700;color:var(--muted);letter-spacing:.3em;margin-left:14px;white-space:nowrap}
+.v1 .socials{display:inline-flex;gap:4px;align-items:center}
+.v1 .socials a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft)}
+.v1 .socials a:hover{background:var(--surface-2);color:var(--teal-deep);text-decoration:none}
+.v1 .socials svg{width:19px;height:19px}
+.v1 .badge{margin:0 0 20px;display:inline-flex;align-items:center;gap:8px;background:var(--green-bg);
+    color:var(--green);font-weight:700;font-size:.88rem;padding:7px 15px;border-radius:999px;white-space:nowrap}
+.v1 .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.v1 .role{font-family:var(--serif);font-size:clamp(1.12rem,2.4vw,1.35rem);color:var(--teal-deep);
+    font-weight:600;margin:14px 0 0}
+.v1 .lede{font-family:var(--serif);font-size:1.06rem;line-height:1.85;color:var(--ink-soft);margin:26px 0 0;max-width:40em}
+.v1 .lede strong{color:var(--ink)}
+.v1 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.v1 .cta-btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:12px;
+    background:var(--teal-tint);color:var(--ink);font-family:var(--serif);font-weight:600;font-size:1rem;
+    border:1px solid transparent;transition:transform .18s ease,background-color .18s ease}
+.v1 .cta-btn:hover{background:var(--teal-tint-2);text-decoration:none;transform:translateY(-2px)}
+.v1 .cta-btn.primary{background:var(--teal);color:var(--on-teal);border-color:transparent}
+.v1 .cta-btn.primary:hover{background:var(--teal-deep);color:var(--on-teal)}
+.v1 .cta-btn.primary svg{color:var(--on-teal)}
+.v1 .cta-btn.secondary{background:transparent;border-color:var(--line)}
+.v1 .cta-btn.secondary:hover{background:var(--surface-2)}
+.v1 .cta-btn svg{width:18px;height:18px;color:var(--teal-deep);flex:none}
+.v1 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:76px;border-top:1px solid var(--line)}
+.v1 .stat{padding:24px 20px 28px;border-left:1px solid var(--line-soft)}
+.v1 .stat:first-child{border-left:none;padding-left:0}
+.v1 .stat b{display:block;font-family:var(--serif);font-size:1.85rem;line-height:1.2;font-weight:900}
+.v1 .stat b .unit{font-size:.95rem;color:var(--faint);font-weight:600}
+.v1 .stat span{color:var(--muted);font-size:.9rem}
+@media(max-width:920px){.v1 .v1-hero{padding-top:52px}
+.v1 .hero-grid{grid-template-columns:1fr;gap:40px}
+.v1 .avatar{width:232px;height:232px}
+.v1 .badge{margin-left:0}
+.v1 .stats{grid-template-columns:repeat(2,1fr);margin-top:52px}
+.v1 .stat{padding-left:18px}
+.v1 .stat:nth-child(odd){border-left:none;padding-left:0}
+.v1 .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}}
+.v1 section{padding:76px 0;scroll-margin-top:72px}
+.v1 section + section{border-top:1px solid var(--line-soft)}
+.v1 .sec-head{margin-bottom:40px}
+.v1 h2{font-size:clamp(1.8rem,3.6vw,2.35rem);margin:0;font-weight:900;line-height:1.25;text-wrap:balance}
+.v1 h2 .zh{color:var(--faint);font-size:.55em;font-weight:700;margin-left:14px;letter-spacing:.22em}
+.v1 .sec-head p{color:var(--muted);margin:12px 0 0;max-width:44em;text-wrap:balance;font-family:var(--serif);font-size:1.02rem}
+.v1 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px}
+.v1 .about-grid p{color:var(--ink-soft);margin:0 0 18px;font-family:var(--serif);font-size:1.04rem;line-height:1.85;text-wrap:pretty}
+.v1 #about p{text-wrap:pretty}
+.v1 .about-grid p strong{color:var(--ink)}
+.v1 .focus{border-top:1px solid var(--line);display:flex;flex-direction:column}
+.v1 .focus div{padding:18px 2px;border-bottom:1px solid var(--line-soft);flex:1;display:flex;flex-direction:column;justify-content:center}
+.v1 .focus b{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--teal-deep)}
+.v1 .focus span{color:var(--muted);font-size:.94rem}
+@media(max-width:860px){.v1 .about-grid{grid-template-columns:1fr;gap:34px}}
+.v1 .job{display:grid;grid-template-columns:210px 1fr;gap:40px;padding:34px 0;border-top:1px solid var(--line-soft)}
+.v1 .job:first-of-type{border-top:none;padding-top:6px}
+.v1 .when{font-family:var(--mono);font-size:.86rem;color:var(--teal-deep);padding-top:6px;line-height:1.6}
+.v1 .when .loc{display:block;color:var(--faint);font-size:.8rem;margin-top:4px}
+.v1 .when .when-date{white-space:nowrap}
+.v1 .job h3{margin:0;font-size:1.32rem;line-height:1.4;font-weight:700}
+.v1 .job .org{color:var(--muted);font-size:.96rem;margin-top:3px}
+.v1 .job ul{margin:14px 0 0;padding-left:20px;color:var(--ink-soft)}
+.v1 .job li{margin-bottom:9px}
+.v1 .job li strong{color:var(--ink)}
+.v1 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.v1 .tag{font-family:var(--mono);font-size:.78rem;color:var(--teal-deep);background:var(--teal-tint-2);
+    border:1px solid var(--line-soft);border-radius:999px;padding:4px 12px}
+@media(max-width:760px){.v1 .job{grid-template-columns:1fr;gap:10px}}
+.v1 .vol-photos{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+.v1 .vol-photos figure{margin:0;flex:1 1 190px;max-width:330px}
+.v1 .vol-photos a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.v1 .vol-photos a:hover{border-color:var(--teal)}
+.v1 .vol-photos img{display:block;width:100%;height:215px;object-fit:cover}
+.v1 .vol-photos img.contain{object-fit:contain;padding:6px;border:1px solid var(--line)}
+.v1 .vol-photos figure.vol-cert{flex:0 1 190px;max-width:190px}
+.v1 .vol-photos figcaption{color:var(--muted);font-size:.85rem;line-height:1.55;padding:8px 2px 0}
+@media(max-width:560px){.v1 .vol-photos figure{flex-basis:100%;max-width:none}
+.v1 .vol-photos img{height:230px}}
+.v1 .proj{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    margin-bottom:16px;overflow:hidden;transition:transform .18s ease}
+.v1 .proj:hover{transform:translateY(-2px)}
+.v1 .proj summary{list-style:none;cursor:pointer;padding:26px 30px;display:block;position:relative;border-radius:var(--radius)}
+.v1 .proj summary::-webkit-details-marker{display:none}
+.v1 .proj summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.v1 .proj .kind{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--amber);margin-bottom:7px}
+.v1 .proj h3{margin:0;font-size:1.32rem;line-height:1.4;font-weight:700}
+.v1 .proj .chev{position:absolute;top:26px;right:30px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--teal-deep);transition:transform .2s ease}
+.v1 .proj .chev svg{width:16px;height:16px}
+.v1 .proj[open] .chev{transform:rotate(180deg)}
+.v1 .proj-highlight{color:var(--muted);margin:9px 0 0;font-size:.98rem;line-height:1.6;max-width:38em}
+.v1 .proj summary .metrics{margin-top:16px}
+.v1 .proj summary .metric{padding:12px 14px}
+.v1 .proj summary .metric b{font-size:1.35rem}
+.v1 .proj .kind,.v1 .proj h3{padding-right:48px}
+@media(max-width:760px){.v1 .proj .chev{top:22px;right:22px}
+.v1 .proj summary .metrics{grid-template-columns:repeat(3,1fr);gap:8px}
+.v1 .proj summary .metric{padding:10px}
+.v1 .proj summary .metric b{font-size:1.1rem}
+.v1 .proj summary .metric span{font-size:.76rem;line-height:1.45;display:block}}
+.v1 .proj-body{padding:0 30px 28px;border-top:1px solid var(--line-soft)}
+.v1 .proj-body p{color:var(--ink-soft);margin:18px 0 0;max-width:52em}
+.v1 .proj-body p strong{color:var(--ink)}
+.v1 .project-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.v1 .project-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg-soft);color:var(--teal-deep);font-family:var(--mono);font-size:.85rem;font-weight:700}
+.v1 .project-links a:hover{border-color:var(--teal);text-decoration:none}
+.v1 .badge-private{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line-soft);border-radius:999px;background:var(--surface-2);color:var(--muted);font-family:var(--mono);font-size:.82rem;line-height:1.5}
+.v1 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.v1 .metric{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.v1 .metric b{display:block;font-family:var(--serif);font-size:1.65rem;line-height:1.2;color:var(--teal-deep);font-weight:900}
+.v1 .metric span{color:var(--muted);font-size:.87rem}
+@media(max-width:760px){.v1 .proj summary{padding:22px}
+.v1 .proj-body{padding:0 22px 24px}
+.v1 .metrics{grid-template-columns:1fr}}
+.v1 .arch{margin-top:26px}
+.v1 .arch h4{font-family:var(--serif);font-size:1.08rem;margin:0 0 6px;color:var(--teal-deep)}
+.v1 .arch .arch-note{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.v1 .arch figure{margin:0}
+.v1 .arch a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.v1 .arch a:hover{border-color:var(--teal)}
+.v1 .arch img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;background:var(--surface)}
+.v1 .arch figure.video-fig{max-width:780px;margin:0 auto}
+.v1 .arch video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#000}
+.v1 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.v1 .steps span{text-align:center;font-size:.85rem;line-height:1.45;color:var(--ink-soft);background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:12px;padding:7px 4px}
+.v1 .steps b{color:var(--teal-deep)}
+@media(max-width:560px){.v1 .steps{gap:5px}
+.v1 .steps span{font-size:.72rem;padding:6px 2px}}
+.v1 .arch figcaption{color:var(--muted);font-size:.88rem;line-height:1.6;padding:10px 2px 0}
+.v1 .arch figcaption b{color:var(--ink-soft)}
+.v1 .arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.v1 .arch-grid .span2{grid-column:span 2}
+@media(max-width:760px){.v1 .arch-grid{grid-template-columns:1fr}
+.v1 .arch-grid .span2{grid-column:span 1}}
+.v1 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.v1 .skill-col{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:26px}
+.v1 .skill-col h3{margin:0;font-size:1.08rem;font-weight:700}
+.v1 .skill-col .zh{color:var(--faint);font-size:.85rem;font-weight:600;margin-left:6px}
+.v1 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.v1 .chip{font-family:var(--mono);font-size:.82rem;background:var(--bg-soft);border:1px solid var(--line-soft);
+    color:var(--ink-soft);border-radius:999px;padding:6px 13px}
+.v1 .training{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+    padding:24px 26px;display:flex;gap:18px;align-items:flex-start}
+.v1 .training .badge-nv{flex:none;font-family:var(--mono);color:var(--teal-deep);
+    background:var(--teal-tint);border-radius:9px;padding:8px 13px;font-size:.85rem}
+.v1 .training p{margin:0;color:var(--ink-soft)}
+.v1 .training p strong{color:var(--ink)}
+@media(max-width:900px){.v1 .skills{grid-template-columns:1fr}
+.v1 .training{flex-direction:column;gap:12px}}
+.v1 .honor-group{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;color:var(--amber);
+    margin:38px 0 6px;text-transform:uppercase}
+.v1 .honor-group:first-of-type{margin-top:0}
+.v1 .honors{border-top:1px solid var(--line)}
+.v1 .honor{display:grid;grid-template-columns:110px 1fr auto;gap:26px;padding:20px 2px;
+    border-bottom:1px solid var(--line-soft);align-items:baseline}
+.v1 .honor .yr{font-family:var(--mono);color:var(--teal-deep);font-size:.88rem}
+.v1 .honor b{display:block;font-family:var(--serif);font-size:1.08rem;line-height:1.5;font-weight:700}
+.v1 .honor span.desc{color:var(--muted);font-size:.93rem}
+.v1 .honor .pill{font-family:var(--mono);font-size:.74rem;color:var(--green);background:var(--green-bg);
+    border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media(max-width:700px){.v1 .honor{grid-template-columns:1fr;gap:5px}
+.v1 .honor .pill{justify-self:start}}
+.v1 .honor-fig{margin:4px 0 26px 136px;max-width:520px}
+.v1 .honor-fig a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.v1 .honor-fig a:hover{border-color:var(--teal)}
+.v1 .honor-fig img{display:block;width:100%;height:auto}
+.v1 .honor-fig figcaption{color:var(--muted);font-size:.88rem;line-height:1.6;padding:9px 2px 0}
+@media(max-width:700px){.v1 .honor-fig{margin-left:0}}
+.v1 .photos-link{font-family:var(--mono);font-size:.82rem;white-space:nowrap;margin-left:6px}
+.v1 .gallery{columns:3;column-gap:16px}
+.v1 .tile{break-inside:avoid;margin:0 0 16px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);overflow:hidden;transition:border-color .18s ease}
+.v1 .tile:hover{border-color:var(--teal)}
+.v1 .tile-img{display:block;width:100%;padding:0;border:0;background:var(--surface-2);cursor:zoom-in;overflow:hidden}
+.v1 .tile-img img{display:block;width:100%;height:auto;transition:transform .25s ease}
+.v1 .tile:hover .tile-img img{transform:scale(1.02)}
+.v1 .tile .cap{padding:15px 18px 17px}
+.v1 .tile .cat{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:5px}
+.v1 .tile h3{margin:0;font-size:1.08rem;line-height:1.45;font-weight:700;color:var(--ink)}
+.v1 .tile p{margin:5px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+@media(max-width:900px){.v1 .gallery{columns:2;column-gap:12px}
+.v1 .tile{margin-bottom:12px}}
+@media(max-width:480px){.v1 .tile .cap{padding:12px 14px 14px}
+.v1 .tile h3{font-size:.98rem}
+.v1 .tile p{font-size:.82rem}}
+.v1 .honor-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:14px 0 8px;align-items:start}
+.v1 .doc{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.v1 .doc:hover{border-color:var(--teal)}
+.v1 .doc a{display:block;aspect-ratio:4/3;background:#fff;cursor:zoom-in;overflow:hidden}
+.v1 .doc img{display:block;width:100%;height:100%;object-fit:cover}
+.v1 .doc:nth-child(1) img{object-position:center 30%}
+.v1 .doc:nth-child(2) img{object-position:left center}
+.v1 .doc:nth-child(3) img{object-position:left center}
+.v1 .doc:nth-child(4) img{object-position:center 25%}
+.v1 .doc figcaption{padding:12px 14px 14px}
+.v1 .doc figcaption b{display:block;font-family:var(--serif);font-size:.98rem;line-height:1.45;color:var(--ink)}
+.v1 .doc figcaption span{display:block;color:var(--muted);font-size:.85rem}
+@media(max-width:900px){.v1 .honor-docs{grid-template-columns:repeat(2,1fr);gap:12px}}
+@media(max-width:640px){.v1 .honor-docs{gap:10px}
+.v1 .doc figcaption{padding:10px 11px 12px}
+.v1 .doc figcaption b{font-size:.86rem;line-height:1.4}
+.v1 .doc figcaption span{font-size:.76rem;line-height:1.45;margin-top:2px}}
+.v1 .exp-cert{margin:20px 0 0;max-width:440px}
+.v1 .exp-cert a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.v1 .exp-cert a:hover{border-color:var(--teal)}
+.v1 .exp-cert img{display:block;width:100%;height:auto}
+.v1 .exp-cert figcaption{color:var(--muted);font-size:.88rem;line-height:1.6;padding:9px 2px 0}
+.v1 .lightbox{position:fixed;inset:0;z-index:200;background:rgb(10,18,14);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px 20px max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.v1 .lightbox[hidden]{display:none}
+.v1 .lightbox figure{margin:0;width:100%;max-width:min(1100px,100%);text-align:center}
+.v1 #lbImgSlot{display:grid;place-items:center;min-height:min(46dvh,520px)}
+.v1 .lightbox img{display:block;margin:0 auto;max-width:100%;
+    max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);width:auto;height:auto;
+    object-fit:contain;border-radius:10px;background:#fff}
+.v1 .lightbox img.lb-loading{opacity:0;visibility:hidden}
+.v1 .lightbox figcaption{color:#f2ecdc;margin-top:14px;font-size:.98rem;line-height:1.55;text-wrap:balance}
+.v1 .lightbox figcaption .lb-count{display:block;color:#b3c0b2;font-family:var(--mono);font-size:.78rem;margin-top:4px}
+.v1 .lb-btn{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.08);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;
+    display:grid;place-items:center}
+.v1 .lb-btn:hover{background:rgba(255,255,255,.2)}
+.v1 .lb-close{top:16px;right:16px}
+.v1 .lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+.v1 .lb-next{right:14px;top:50%;transform:translateY(-50%)}
+@media(max-width:560px){.v1 .lb-prev{left:6px}
+.v1 .lb-next{right:6px}
+.v1 .lightbox{padding-left:10px;padding-right:10px}}
+.v1 .contact-box{border:1px solid var(--line);border-radius:20px;background:var(--surface);
+    padding:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.v1 .contact-box h2{margin-bottom:14px}
+.v1 .contact-box p{color:var(--muted);margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.8}
+.v1 .contact-links{display:grid;gap:12px}
+.v1 .contact-links>a,.v1 .copy-row{display:flex;align-items:center;gap:14px;background:var(--bg);
+    border:1px solid var(--line);border-radius:12px;padding:15px 18px;color:var(--ink);
+    min-height:58px;font-size:1rem;word-break:break-all}
+.v1 .contact-links>a:hover{border-color:var(--teal);text-decoration:none}
+.v1 .copy-row>span{flex:1;min-width:0}
+.v1 .copy-row .email-text{color:var(--ink);word-break:break-all}
+.v1 .copy-row .email-text:hover{color:var(--teal-deep)}
+.v1 .contact-links .ic{flex:none;width:21px;height:21px;color:var(--teal-deep)}
+.v1 .contact-links small{display:block;color:var(--faint);font-size:.76rem;font-family:var(--mono);letter-spacing:.08em}
+.v1 .copy-btn{margin-left:auto;flex:none;font-family:var(--mono);font-size:.8rem;background:var(--teal-tint);
+    color:var(--teal-deep);border:1px solid transparent;border-radius:8px;padding:9px 16px;min-height:44px;min-width:44px;cursor:pointer}
+.v1 .copy-btn:hover{background:var(--teal-tint-2)}
+@media(max-width:860px){.v1 .contact-box{grid-template-columns:1fr;padding:30px 24px}}
+@media(max-width:560px){.v1 .contact-links>a,.v1 .copy-row{font-size:.93rem;padding:14px 15px;gap:11px}
+.v1 .copy-row{flex-wrap:wrap}
+.v1 .cta-btn{flex:1 1 42%;justify-content:center;padding:12px 14px}}
+.v1 footer{border-top:1px solid var(--line-soft);padding:28px 0 38px;color:var(--muted);font-size:.92rem}
+.v1 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-right:72px}
+.v1 footer .socials a{width:44px;height:44px}
+.v1{color-scheme:light dark}
+.v1 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.v1 [hidden]{display:none!important}
+.v1 .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--surface);
+    color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 16px;transition:top .15s ease}
+.v1 .skip-link:focus{top:12px}
+.v1 .pos-c20{object-position:center 20%}
+.v1 .pos-c28{object-position:center 28%}
+.v1 .pos-c30{object-position:center 30%}
+.v1 .pos-c32{object-position:center 32%}
+.v1 .pos-c38{object-position:center 38%}
+.v1 .pos-c42{object-position:center 42%}
+.v1 .pos-42-15{object-position:42% 15%}
+.v1 .pos-62-18{object-position:62% 18%}
+.v1 .vol-photos figure.vol-wide{flex-basis:420px;max-width:560px}
+.v1 .contact-links .email-text{color:var(--ink)}
+.v1 .clipboard-helper{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+@media print{.v1{background:#fff}
+.v1 header,.v1 .copy-btn,.v1 .hero-cta,.v1 .skip-link,.v1 .proj .chev{display:none!important}
+.v1 .v1-hero{padding-top:24px}
+.v1 section{padding:36px 0}
+.v1 .proj,.v1 .tile,.v1 .honor,.v1 .job,.v1 .metric,.v1 .skill-col,.v1 .contact-box{break-inside:avoid}
+.v1 .arch video{display:none}
+.v1 .lightbox{display:none!important}
+.v1 a[href^="https://"]::after{content:" (" attr(href) ")";font-size:.82em;word-break:break-all}}
+.v1 .tile,.v1 .doc,.v1 .proj,.v1 .contact-links>a,.v1 .copy-row,.v1 .vol-photos a,.v1 .arch a,.v1 .honor-fig a,.v1 .exp-cert a{
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.v1 .tile:hover,.v1 .doc:hover,.v1 .proj:hover,.v1 .contact-links>a:hover,.v1 .vol-photos a:hover,.v1 .arch a:hover,.v1 .honor-fig a:hover,.v1 .exp-cert a:hover{
+    transform:translateY(-2px);border-color:var(--teal);box-shadow:var(--shadow)}
+@media(hover:none){.v1 .tile:hover,.v1 .doc:hover,.v1 .proj:hover,.v1 .contact-links>a:hover,.v1 .vol-photos a:hover,.v1 .arch a:hover,.v1 .honor-fig a:hover,.v1 .exp-cert a:hover{transform:none;box-shadow:none}
+.v1 .tile:hover .tile-img img{transform:none}}
+.v1 .proj summary:hover{background:var(--bg-soft)}
+.v1 .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 30px}
+.v1 .filter-bar button{min-height:44px;padding:8px 18px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    font:inherit;font-size:.92rem;font-weight:600}
+.v1 .filter-bar button:hover{border-color:var(--teal);color:var(--teal-deep)}
+.v1 .filter-bar button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.v1 .back-top{position:fixed;right:18px;z-index:90;width:48px;height:48px;border-radius:50%;cursor:pointer;
+    bottom:calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border:1px solid var(--line);background:var(--surface);color:var(--teal-deep);
+    box-shadow:var(--shadow);display:grid;place-items:center;font-size:1.25rem;line-height:1}
+.v1 .back-top:hover{border-color:var(--teal);transform:translateY(-2px)}
+.v1 .lb-download{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:9px 20px;
+    border-radius:999px;background:#f2ecdc;color:#12211c;font-weight:700;font-size:.92rem}
+.v1 .lb-download:hover{text-decoration:none;background:#fff}
+@media print{.v1 .back-top,.v1 .filter-bar,.v1 .nav-toggle{display:none!important}}
+.v1 .lang-switch{display:inline-flex;margin-left:auto;border:1px solid var(--line);border-radius:999px;
+    padding:3px;background:var(--surface);flex:none}
+.v1 .lang-switch button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;
+    font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:44px;min-width:44px;line-height:1.2}
+.v1 .lang-switch button:hover{color:var(--teal-deep)}
+.v1 .lang-switch button[aria-pressed="true"]{background:var(--teal-tint);color:var(--teal-deep)}
+.v1 .theme-btn{margin-left:4px}
+.v1 .nb{white-space:nowrap}
+@media(max-width:560px){.v1 .nav{gap:10px}
+.v1 .lang-switch button{padding:6px 10px;font-size:.82rem}}
+.v1 img,.v1 video{max-width:100%}
+.v1 .brand .mark{width:34px;height:34px;flex:none}
+.v1 .brand .mark svg{width:24px;height:24px;transition:transform .25s ease}
+.v1 .brand:hover .mark svg{transform:rotate(-6deg) translateY(-1px)}
+.v1 .nav a,.v1 .lang-switch button,.v1 .theme-btn,.v1 .nav-toggle{transition:transform .18s ease,color .18s ease,background-color .18s ease,border-color .18s ease}
+@media(hover:hover){.v1 .nav a:hover{transform:translateY(-1px)}
+.v1 .theme-btn:hover,.v1 .nav-toggle:hover{transform:translateY(-1px)}}
+.v1 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.v1 .reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.v1 .nav-toggle{order:99;margin-left:2px}
+.v1 .lang-switch{margin-left:auto}
+.v1 .brand{font-size:1rem;min-width:0}
+.v1 .gallery,.v1 .docs{grid-template-columns:1fr}
+.v1 .filter-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.v1 .filter-bar::-webkit-scrollbar{display:none}
+.v1 section{scroll-margin-top:76px}}
+@media(max-width:480px){.v1 .nav{gap:6px}
+.v1 .brand .zh{display:none}
+.v1 .lang-switch button{padding:6px 8px;min-width:40px}
+.v1 .theme-btn,.v1 .nav-toggle{width:42px;height:42px;flex:none}
+.v1 .wrap{padding-left:16px;padding-right:16px}
+.v1 h2{font-size:1.65rem}}
+@media(prefers-reduced-motion:reduce){.v1 .reveal{opacity:1;transform:none;transition:none}
+.v1 *,.v1 *::before,.v1 *::after{animation:none!important;transition:none!important}}
+.v1 .collab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.5rem}
+.v1 .collab-card{border:1px solid rgba(128,128,128,.35);border-radius:16px;padding:1.25rem}
+.v1 .collab-card h3{margin:.2rem 0 .4rem}
+.v1 .collab-org{opacity:.8;font-weight:600}
+.v1 .collab-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.75rem;margin:1rem 0}
+.v1 .collab-photos figure{margin:0}
+.v1 .collab-photos img{width:100%;height:180px;object-fit:cover;object-position:top;border-radius:12px;display:block}
+.v1 .collab-photos figcaption{font-size:.82rem;opacity:.8;margin-top:.35rem}
+.v1 .collab-tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.8rem 0}
+.v1 .collab-tags li{border:1px solid rgba(128,128,128,.4);border-radius:999px;padding:.15rem .6rem;font-size:.82rem}
 </style>
 </head>
 <body>
@@ -485,9 +897,9 @@ const D = {
     [{"zh": "邊緣 AI 與晶片", "en": "Edge AI &amp; silicon"}, {"zh": "YOLO11 AOI 檢測、<span class=\"nb\">RISC-V</span> RTL 設計、CNN 加速", "en": "YOLO11 AOI inspection, <span class=\"nb\">RISC-V</span> RTL design, CNN acceleration"}]
   ],
   "jobs": [
-    {"when": {"zh": "2026 年 12 月 – 至今", "en": "Dec 2026 – Present"}, "loc": {"zh": "工研院，中興院區，台灣", "en": "ITRI, Chung Hsing Campus, Taiwan"}, "title": {"zh": "機器人視覺工程實習生", "en": "Robotics Vision Engineering Intern"}, "org": {"zh": "工業技術研究院（ITRI）資訊與通訊研究所", "en": "Industrial Technology Research Institute (ITRI), Information &amp; Communications Research Labs"}, "li": [{"zh": "在 Ubuntu 上建置 <strong>NVIDIA Isaac Sim 數位孿生流程</strong>，用於<strong>機器人手臂操作</strong>。", "en": "Built an <strong>NVIDIA Isaac Sim digital-twin pipeline</strong> (Ubuntu) for <strong>robotic arm manipulation</strong>."}, {"zh": "以 Python <strong>自動產生遠端操作軌跡</strong>供取放任務使用，並以實體硬體驗證<strong>模擬與實機的一致性</strong>。", "en": "Automated <strong>Python teleoperation trajectory generation</strong> for pick-and-place tasks, validating <strong>sim-to-real alignment</strong> against physical hardware."}], "tags": ["Isaac Sim", "Python", "Ubuntu", {"zh": "數位孿生", "en": "Digital Twin"}], "figs": []},
+    {"when": {"zh": "2026 年 12 月 – 至今", "en": "Dec 2026 – Present"}, "loc": {"zh": "工研院，中興院區，台灣", "en": "ITRI, Chung Hsing Campus, Taiwan"}, "title": {"zh": "機器人視覺工程實習生", "en": "Robotics Vision Engineering Intern"}, "org": {"zh": "工業技術研究院（ITRI）資訊與通訊研究所", "en": "Industrial Technology Research Institute (ITRI), Information &amp; Communications Research Labs"}, "li": [{"zh": "在 Ubuntu 上建置 <strong>NVIDIA Isaac Sim 數位孿生流程</strong>，用於<strong>機器人手臂操作</strong>。", "en": "Built an <strong>NVIDIA Isaac Sim digital-twin pipeline</strong> (Ubuntu) for <strong>robotic arm manipulation</strong>."}, {"zh": "以 Python <strong>自動產生遠端操作軌跡</strong>供取放任務使用，並以實體硬體驗證<strong>模擬與實機的一致性</strong>。", "en": "Automated <strong>Python teleoperation trajectory generation</strong> for pick-and-place tasks, validating <strong>sim-to-real alignment</strong> against physical hardware."}], "tags": ["Isaac Sim", "Python", "Ubuntu", {"zh": "數位孿生", "en": "Digital Twin"}], "figs": [{"src": "assets/images/hc-photo-1.jpg", "w": 1024, "h": 768, "alt": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}, "cap": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}},{"src": "assets/images/hc-photo-2.jpg", "w": 1022, "h": 768, "alt": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}, "cap": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}},{"src": "assets/images/hc-photo-3.jpg", "w": 768, "h": 1024, "alt": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}, "cap": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}},{"src": "assets/images/hc-letter.jpg", "w": 768, "h": 1024, "alt": {"zh": "祥正電機推薦信（個人資訊已遮罩）", "en": "Recommendation letter from Hsiang Cheng Electric (personal info masked)"}, "cap": {"zh": "祥正電機推薦信（個人資訊已遮罩）", "en": "Recommendation letter from Hsiang Cheng Electric (personal info masked)"}}]},
     {"when": {"zh": "2026 年 7–9 月", "en": "Jul – Sep 2026"}, "loc": {"zh": "工研院，台灣", "en": "ITRI, Taiwan"}, "title": {"zh": "無人機飛控與系統整合實習生", "en": "Drone Flight Control &amp; Systems Integration Intern"}, "org": {"zh": "工業技術研究院（ITRI）", "en": "Industrial Technology Research Institute (ITRI)"}, "li": [{"zh": "整合 <strong>Cube Orange+（PX4 / MAVLink）</strong>、<strong>NVIDIA Jetson</strong> 與地面站（<strong>ROS 2 / JSON</strong>），負責即時遙測與飛行狀態控制。", "en": "Integrated <strong>Cube Orange+ (PX4 / MAVLink)</strong>, <strong>NVIDIA Jetson</strong>, and the ground station (<strong>ROS 2 / JSON</strong>) for real-time telemetry and flight-state control."}, {"zh": "把<strong>視覺-語言-動作（VLA）</strong>路徑規劃與深度感知接進 PX4，實現 <strong>VLA 引導避障</strong>，障礙物偵測直接轉為避障動作。", "en": "Connected <strong>Vision-Language-Action (VLA)</strong> path planning and depth perception to PX4 for <strong>VLA-guided obstacle avoidance</strong>, turning obstacle detections directly into avoidance maneuvers."}, {"zh": "起飛、降落、航點飛行、懸停與避障先在 <strong>Gazebo 與 Isaac Sim</strong> 驗證，再進行戶外實飛；在戶外測試飛行中調校 <strong><span class=\"nb\">IMU</span>／深度感測器雜訊</strong>，縮小<strong>模擬與實機的落差</strong>。", "en": "Validated takeoff, landing, waypoint navigation, hovering, and obstacle avoidance in <strong>Gazebo and Isaac Sim</strong> before outdoor test flights; mitigated <strong><span class=\"nb\">IMU</span>/depth sensor noise</strong> across outdoor test flights to close the <strong>sim-to-real gap</strong>."}], "tags": ["PX4", "ROS 2", "Jetson", "VLA", "Gazebo"], "figs": []},
-    {"when": {"zh": "2025 年 12 月 – 2026 年 2 月", "en": "Dec 2025 – Feb 2026"}, "loc": {"zh": "新北市，台灣", "en": "New Taipei City, Taiwan"}, "title": {"zh": "韌體工程實習生", "en": "Firmware Engineering Intern"}, "org": {"zh": "祥正電機股份有限公司", "en": "Hsiang Cheng Electric Corp., Ltd."}, "li": [{"zh": "以 <strong>STM32G031K8</strong> 開發<strong>嵌入式 C 韌體</strong>，搭配 <strong>1 對 8 MUX/Decoder 切換</strong>，<strong>單次流程完成 <span class=\"nb\">40-pin</span> 線材開路／短路測試</strong>。", "en": "Developed <strong>embedded C firmware</strong> on <strong>STM32G031K8</strong> with <strong>1-to-8 MUX/Decoder switching</strong> for <strong>single-pass <span class=\"nb\">40-pin</span> cable open/short testing</strong>."}, {"zh": "外殼體積較舊機縮小約 <strong>67%</strong>，已交付現場工程師<strong>日常使用</strong>。", "en": "Reduced <strong>enclosure volume by ~67%</strong> versus the previous unit and deployed it for <strong>daily field engineer use</strong>."}], "tags": ["STM32", "Embedded C", "GPIO / MUX"], "figs": []},
+    {"when": {"zh": "2025 年 12 月 – 2026 年 2 月", "en": "Dec 2025 – Feb 2026"}, "loc": {"zh": "新北市，台灣", "en": "New Taipei City, Taiwan"}, "title": {"zh": "韌體工程實習生", "en": "Firmware Engineering Intern"}, "org": {"zh": "祥正電機股份有限公司", "en": "Hsiang Cheng Electric Corp., Ltd."}, "li": [{"zh": "以 <strong>STM32G031K8</strong> 開發<strong>嵌入式 C 韌體</strong>，搭配 <strong>1 對 8 MUX/Decoder 切換</strong>，<strong>單次流程完成 <span class=\"nb\">40-pin</span> 線材開路／短路測試</strong>。", "en": "Developed <strong>embedded C firmware</strong> on <strong>STM32G031K8</strong> with <strong>1-to-8 MUX/Decoder switching</strong> for <strong>single-pass <span class=\"nb\">40-pin</span> cable open/short testing</strong>."}, {"zh": "外殼體積較舊機縮小約 <strong>67%</strong>，已交付現場工程師<strong>日常使用</strong>。", "en": "Reduced <strong>enclosure volume by ~67%</strong> versus the previous unit and deployed it for <strong>daily field engineer use</strong>."}], "tags": ["STM32", "Embedded C", "GPIO / MUX"], "figs": [{"src": "assets/images/hc-photo-1.jpg", "w": 1024, "h": 768, "alt": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}, "cap": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}},{"src": "assets/images/hc-photo-2.jpg", "w": 1022, "h": 768, "alt": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}, "cap": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}},{"src": "assets/images/hc-photo-3.jpg", "w": 768, "h": 1024, "alt": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}, "cap": {"zh": "祥正電機實習照片", "en": "Internship at Hsiang Cheng Electric"}},{"src": "assets/images/hc-letter.jpg", "w": 768, "h": 1024, "alt": {"zh": "祥正電機推薦信（個人資訊已遮罩）", "en": "Recommendation letter from Hsiang Cheng Electric (personal info masked)"}, "cap": {"zh": "祥正電機推薦信（個人資訊已遮罩）", "en": "Recommendation letter from Hsiang Cheng Electric (personal info masked)"}}]},
     {"when": {"zh": "2025 年 7–8 月", "en": "Jul – Aug 2025"}, "loc": {"zh": "日本靜岡縣小山町，實地", "en": "Oyama, Shizuoka, Japan, On-site"}, "title": {"zh": "暑期研究實習生", "en": "Summer Research Intern"}, "org": {"zh": "日本國立小山工業高等專門學校（小山高專）", "en": "National Institute of Technology, Oyama College"}, "li": [{"zh": "建置<strong>端到端聲學環境分類 ML 流程</strong>，從資料蒐集一路到模型調校。", "en": "Built an <strong>end-to-end acoustic environment classification ML pipeline</strong>, from data collection to model tuning."}], "tags": ["Convolutional Neural Networks (CNN)", "TensorFlow", {"zh": "訊號處理", "en": "Signal Processing"}], "figs": [{"src": "assets/images/08ead7948b59.jpg", "alt": {"zh": "日本小山高專 Certificate of Achievement 結業證書，CHEN, LI-TING，2025 年 7 月 10 日至 8 月 8 日實習，2025 年 8 月 8 日核發", "en": "Oyama College Certificate of Achievement for CHEN, LI-TING, internship July 10 to August 8, 2025, issued August 8, 2025"}, "w": 1024, "h": 768, "cap": {"zh": "小山高專結業證書（2025 年）。", "en": "Oyama College Certificate of Achievement (2025)."}}]}
   ],
   "projects": [
@@ -508,7 +920,7 @@ const D = {
     {"when": {"zh": "2026 年 8 月 28–31 日", "en": "Aug 28–31, 2026"}, "loc": {"zh": "2026 年，泰國曼谷", "en": "2026, Bangkok, Thailand"}, "title": {"zh": "泰國曼谷義診與科學教育志工", "en": "Medical Mission &amp; Science Education Volunteer, Bangkok, Thailand"}, "org": {"zh": "亞太大學志工聯盟（APUVA），與國立臺灣科技大學泰國校友會合辦", "en": "Asia-Pacific University Volunteers Alliance (APUVA), co-hosted with the Taiwan Tech Thailand Alumni Association"}, "li": [{"zh": "在<strong>曼谷中華會館</strong>參加「APUVA 偏鄉 STEAM+M 科學教育」和義診：義診 <strong>8 小時</strong>、醫療關懷教育訓練 <strong>2 小時</strong>、曼谷文化交流 <strong>24 小時</strong>（服務證上有寫）。", "en": "At the <strong>Bangkok Chung Hua Association</strong>, joined the APUVA rural STEAM+M science education program and medical mission: <strong>8 hours</strong> of medical service, <strong>2 hours</strong> of medical-care training, and <strong>24 hours</strong> of Bangkok cultural exchange (per the APUVA service certificate)."}, {"zh": "被聘為臺科大亞太大學志工聯盟<strong>第九屆國際長</strong>，負責籌備「APUVA 偏鄉 STEAM+M 科學教育培訓計畫與大學社會公益」（聘書期間 2026.8–2028.7）。", "en": "I'm <strong>International Director</strong> of the 9th Taiwan Tech APUVA officer team, helping prepare the APUVA Rural STEAM+M Science Education Training Program and University Social Welfare initiative (term: Aug 2026 – Jul 2028)."}], "tags": [], "figs": [{"src": "assets/images/8c768b381591.jpg", "alt": {"zh": "陳立庭於泰國曼谷義診與科學教育活動現場陪伴孩童量測", "en": "Li-Ting Chen helping a child with measurements at the Bangkok, Thailand medical mission and science education site"}, "w": 795, "h": 799, "cap": {"zh": "曼谷義診現場，陪小朋友量測。", "en": "At the Bangkok medical mission, helping a child with measurements."}}, {"src": "assets/images/2bd3eb1ef93c.jpg", "alt": {"zh": "亞太大學志工聯盟服務證：陳立庭參加 APUVA 偏鄉 STEAM+M 科學教育與泰國校友會合辦義診，義診服務 8 小時、醫療關懷教育訓練 2 小時、曼谷文化交流 24 小時", "en": "APUVA service certificate: Li-Ting Chen joined the APUVA rural STEAM+M science education program and medical mission co-hosted with the Thailand Alumni Association — 8 hours of medical service, 2 hours of medical-care training, 24 hours of Bangkok cultural exchange"}, "w": 559, "h": 799, "cap": {"zh": "亞太大學志工聯盟服務證（2026 年 9 月 5 日）。", "en": "APUVA service certificate (September 5, 2026)."}}, {"src": "assets/images/3a658f3ec801.jpg", "alt": {"zh": "亞太大學志工聯盟聘書：聘請陳立庭擔任臺科大亞太大學志工聯盟第九屆幹部國際長，期間 2026 年 8 月至 2028 年 7 月", "en": "APUVA appointment letter: Li-Ting Chen appointed International Director of the 9th Taiwan Tech APUVA officer team, term August 2026 to July 2028"}, "w": 559, "h": 799, "cap": {"zh": "第九屆幹部國際長聘書（2026 年 8 月 1 日）。", "en": "Appointment letter as 9th-term International Director (August 1, 2026)."}}]},
     {"when": {"zh": "2025 年 1 月 3 日", "en": "Jan 3, 2025"}, "loc": {"zh": "2025 年，台北北投", "en": "2025, Beitou, Taipei"}, "title": {"zh": "安德利長者照顧志工", "en": "Elder Care Volunteer at Andeli"}, "org": {"zh": "安德利居家長照機構，臺北市北投區清江里", "en": "Andeli Home Long-Term Care Institution, Qingjiang Village, Beitou District, Taipei"}, "li": [{"zh": "寒假去北投的長者服務中心，陪長輩<strong>唱歌、聊天、做伸展</strong>。", "en": "Spent winter break at a senior service center in Beitou, <strong>singing, chatting, and doing stretching exercises</strong> with the elders."}, {"zh": "證明上寫的是 <strong>2025 年 1 月 3 日 09:00–11:00</strong>，在北投區清江里當里民活動志工。", "en": "The certificate says <strong>January 3, 2025, 09:00–11:00</strong>, community activity volunteer in Qingjiang Village, Beitou District, Taipei."}], "tags": [], "figs": [{"src": "assets/images/406963a59c01.jpg", "alt": {"zh": "陳立庭與安德利長者照顧志工活動的長者們合影", "en": "Li-Ting Chen with the elders at the Andeli elder care volunteer activity"}, "w": 800, "h": 600, "cap": {"zh": "和長輩們的活動合影。", "en": "Group photo with the elders."}}, {"src": "assets/images/16089a38ac93.jpg", "alt": {"zh": "安德利居家長照機構志工服務證明：陳立庭，服務日期 2025 年 1 月 3 日，服務時間 09:00–11:00，北投區清江里民活動志工", "en": "Andeli Home Long-Term Care Institution volunteer certificate: Li-Ting Chen, service date January 3, 2025, 09:00–11:00, community activity volunteer in Qingjiang Village, Beitou District"}, "w": 565, "h": 799, "cap": {"zh": "安德利居家長照機構志工服務證明。", "en": "Andeli Home Long-Term Care Institution volunteer service certificate."}}]},
     {"when": {"zh": "課程助教", "en": "Course TA"}, "loc": {"zh": "中華民國物流協會", "en": "Taiwan Association of Logistics Management"}, "title": {"zh": "智慧物流技術整合工程師課程助教", "en": "Teaching Assistant, Smart Logistics Technology Integration Engineer Course"}, "org": {"zh": "中華民國物流協會 Taiwan Association of Logistics Management", "en": "Taiwan Association of Logistics Management"}, "li": [{"zh": "當<strong>智慧物流技術整合工程師課程</strong>的助教，照片是和授課團隊、學員的合影。", "en": "TA for the <strong>Smart Logistics Technology Integration Engineer course</strong>; in the photo with the teaching team and students."}], "tags": [], "figs": [{"src": "assets/images/da0e16effe1d.jpg", "alt": {"zh": "智慧物流技術整合工程師課程合影，陳立庭左前，背景為中華民國物流協會布條", "en": "Group photo from the Smart Logistics Technology Integration Engineer course, Li-Ting Chen front left, with a Taiwan Association of Logistics Management banner in the background"}, "w": 1400, "h": 933, "cap": {"zh": "智慧物流技術整合工程師課程合影，我在左前。", "en": "Group photo from the Smart Logistics Technology Integration Engineer course, me at front left."}}]},
-    {"when": {"zh": "2025–2026 年", "en": "2025–2026"}, "loc": {"zh": "國立臺灣科技大學", "en": "Taiwan Tech"}, "title": {"zh": "社團、宿舍與系學會幹部", "en": "Club, Dormitory &amp; Department Association Officer"}, "org": {"zh": "國立臺灣科技大學", "en": "National Taiwan University of Science and Technology (Taiwan Tech)"}, "li": [{"zh": "<strong>2026 年亞太大學志工聯盟國際長</strong>：2026 年 8 月 28–31 日 去泰國曼谷義診、做科學教育。", "en": "<strong>2026 APUVA International Director</strong>: traveled to Bangkok, Thailand, August 28–31, 2026 for the medical mission and science education program."}, {"zh": "<strong>2025 年資工系學會公關長（跨系參與）</strong>：幫系上辦活動、籌經費，也負責和校友會聯繫。", "en": "<strong>2025 Public Relations Director, Dept. of CSIE Student Association (cross-department role)</strong>: helped run department events and fundraising, and kept in touch with the alumni association."}, {"zh": "<strong>2025–26 學年度學生宿舍樓長</strong>：任期 2025 年 1 月 1 日至 12 月 31 日，協助處理宿舍事務（完任證書上有寫）。", "en": "<strong>AY 2025–26 student dormitory floor leader</strong>: term January 1 to December 31, 2025, helping with dorm affairs (per the completion certificate)."}], "tags": [], "figs": [{"src": "assets/images/3553b5293a6e.jpg", "alt": {"zh": "社團幹部活動大合照", "en": "Club officer activity group photo"}, "w": 800, "h": 533, "cap": {"zh": "社團幹部活動合影。", "en": "Club officer activity group photo."}}, {"src": "assets/images/781528525db5.jpg", "alt": {"zh": "國立臺灣科技大學學生宿舍幹部完任證書：陳立庭擔任 2025–26 學年度學生宿舍樓長，任期 2025 年 1 月 1 日至 12 月 31 日", "en": "Taiwan Tech student dormitory officer completion certificate: Li-Ting Chen served as AY 2025–26 student dormitory floor leader, term January 1 to December 31, 2025"}, "w": 565, "h": 799, "cap": {"zh": "學生宿舍幹部完任證書：學生宿舍樓長（2026 年 1 月 7 日核發）。", "en": "Student dormitory officer completion certificate: dormitory floor leader (issued January 7, 2026)."}}]}
+    {"when": {"zh": "2025–2026 年", "en": "2025–2026"}, "loc": {"zh": "國立臺灣科技大學", "en": "Taiwan Tech"}, "title": {"zh": "社團、宿舍與系學會幹部", "en": "Club, Dormitory &amp; Department Association Officer"}, "org": {"zh": "國立臺灣科技大學", "en": "National Taiwan University of Science and Technology (Taiwan Tech)"}, "li": [{"zh": "<strong>2026 年亞太大學志工聯盟國際長</strong>：2026 年 8 月 28–31 日 去泰國曼谷義診、做科學教育。", "en": "<strong>2026 APUVA International Director</strong>: traveled to Bangkok, Thailand, August 28–31, 2026 for the medical mission and science education program."}, {"zh": "<strong>2025 年資工系學會公關長（跨系參與）</strong>：幫系上辦活動、籌經費，也負責和校友會聯繫。", "en": "<strong>2025 Public Relations Director, Dept. of CSIE Student Association (cross-department role)</strong>: helped run department events and fundraising, and kept in touch with the alumni association."}, {"zh": "<strong>2025–26 學年度學生宿舍樓長</strong>：任期 2025 年 1 月 1 日至 12 月 31 日，協助處理宿舍事務（完任證書上有寫）。", "en": "<strong>AY 2025–26 student dormitory floor leader</strong>: term January 1 to December 31, 2025, helping with dorm affairs (per the completion certificate)."}], "tags": [], "figs": [{"src": "assets/images/cs-officer.jpg", "w": 768, "h": 1024, "alt": {"zh": "資工系學會公關長幹部證明（學號已遮罩）", "en": "CS Student Association PR officer certificate (student ID masked)"}, "cap": {"zh": "資工系學會公關長幹部證明（學號已遮罩）", "en": "CS Student Association PR officer certificate (student ID masked)"}},{"src": "assets/images/3553b5293a6e.jpg", "alt": {"zh": "社團幹部活動大合照", "en": "Club officer activity group photo"}, "w": 800, "h": 533, "cap": {"zh": "社團幹部活動合影。", "en": "Club officer activity group photo."}}, {"src": "assets/images/781528525db5.jpg", "alt": {"zh": "國立臺灣科技大學學生宿舍幹部完任證書：陳立庭擔任 2025–26 學年度學生宿舍樓長，任期 2025 年 1 月 1 日至 12 月 31 日", "en": "Taiwan Tech student dormitory officer completion certificate: Li-Ting Chen served as AY 2025–26 student dormitory floor leader, term January 1 to December 31, 2025"}, "w": 565, "h": 799, "cap": {"zh": "學生宿舍幹部完任證書：學生宿舍樓長（2026 年 1 月 7 日核發）。", "en": "Student dormitory officer completion certificate: dormitory floor leader (issued January 7, 2026)."}}]}
   ],
   "contactP": {"zh": "我在找 2027 年暑假的實習，機器人、嵌入式系統、邊緣 AI 都可以。寄 email 最快，我每封都會看、會回。", "en": "I'm looking for a Summer 2027 internship in robotics, embedded systems, or edge AI. Email is fastest — I read everything and reply."},
   "projIntro": {"zh": "從 RTL 到產線上的 AI，每個專案都有實際的限制要面對。點開可以看細節。", "en": "From RTL to AI on a production line. Every project had a real constraint to deal with — click one to see the details."},
@@ -663,16 +1075,70 @@ function render(){
   $('#menu').innerHTML=`<nav>${MENU.map(n=>`<a href="#${n}">${t(UI[n==='volunteering'?'vol':n])}</a>`).join('')}</nav><p><button type="button" data-resume>${t(UI.resume)}</button><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="${GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></p>`;
   menu(false);
   $('#main').innerHTML=`
-  <section class="hero" id="top">
-    <div class="tx"><h1 aria-label="${t(UI.name)}">${split(t(UI.name))}</h1><p class="alt">${t(UI.alt)}</p><p class="role">${t(D.role)}</p><p class="open">${t(D.badge)}</p>
-      <div class="go"><a class="btn" href="#projects">${t(UI.see)}</a><button class="link" type="button" data-resume>${t(UI.resume)}</button></div></div>
-    <div class="ph"><img src="assets/hero.webp" width="760" height="910" alt="${lang==='zh'?'陳立庭在工研院組裝無人機':'Li-Ting Chen assembling a drone at ITRI'}" fetchpriority="high"></div>
-  </section>
-  <section class="sec about" id="about"><div class="w split"><h2>${t(UI.about)}</h2>
-    <div><p class="say ink"><span class="vh">${attr(D.lede)}</span><span aria-hidden="true">${inkWords(t(D.lede))}</span></p><p class="q">${t(D.about[1])}</p><p class="q">${t(D.about[2])}</p>
-    <dl class="facts"><div><dt>${t(UI.rank)}</dt><dd>${t(UI.first)}</dd></div><div><dt>${t(UI.gpa)}</dt><dd>${roll('3.96')}</dd></div><div><dt>${t(UI.youth)}</dt><dd>${roll('2026')}</dd></div><div><dt>${t(UI.grad)}</dt><dd>${roll('2028')}</dd></div></dl></div>
-  </div></section>
-  <section class="sec" id="projects"><div class="w">${head('projects',D.projIntro)}
+  <div class="v1" id="top"><div class="v1-hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="avatar">
+          <img src="assets/images/d9aa8f44a92c.webp" data-i18n-alt="alt-avatar" alt="Li-Ting Chen 陳立庭" width="800" height="800" decoding="async" fetchpriority="high">
+        </div>
+        <div>
+          <span class="badge" data-i18n="badge">Open to Summer 2027 Internships</span>
+          <div class="name-row">
+            <h1 data-i18n="h1">Li-Ting Chen<span class="zh">陳立庭</span></h1>
+            <span class="socials">
+              <a href="https://www.linkedin.com/in/liting-chen-tw/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg>
+              </a>
+              <a href="https://github.com/JacksonChen-TW" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </a>
+              <a href="#contact" class="email-link" data-i18n-aria="aria-email" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </span>
+          </div>
+          <p class="role" data-i18n="role">Robotics, Embedded Systems &amp; Edge AI</p>
+          <p class="lede" data-i18n="lede1">I'm a junior in the Electrical and Computer Engineering track of the Applied Science bachelor's program at <strong>National Taiwan University of Science and Technology</strong>, ranked <strong>1st in my department</strong>. I like hardware-software integration — taking models from training to deployment, applying digital twin technology to robot arms and drones, and writing STM32 firmware. Lately I've been designing a 32-bit RISC-V CNN accelerator.</p>
+          <div class="hero-cta">
+            <a class="cta-btn primary" href="#projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span data-i18n="cta-projects">View Projects</span></a>
+            <button type="button" data-resume class="cta-btn secondary resume-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
+              <span data-i18n="cta-resume">Resume / CV</span></button>
+            <a class="cta-btn secondary" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span data-i18n="cta-contact">Contact</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>3.96<span class="unit"> / 4.30</span></b><span data-i18n="stat1">GPA, cumulative</span></div>
+        <div class="stat"><b>#1</b><span data-i18n="stat2">in my department</span></div>
+        <div class="stat"><b>2026</b><span data-i18n="stat3">College Outstanding Youth 院傑出青年</span></div>
+        <div class="stat"><b>2028</b><span data-i18n="stat4">B.S. expected, Taiwan Tech 台科大</span></div>
+      </div>
+    </div>
+  </div>
+<section id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="h2-about">About<span class="zh">關於我</span></h2></div>
+      <div class="about-grid">
+        <div>
+          <p data-i18n="about1">I'm a junior in the <strong>Electrical and Computer Engineering track</strong> of Taiwan Tech's Applied Science program, with minors in Technology Management and <span class="nb">Finance</span>. I'm very interested in <strong>hardware–software integration</strong>. In my past internships, I was responsible for everything from model training and edge deployment to drone sensor-noise tuning and real-flight validation.</p>
+          <p data-i18n="about2">At <strong>ITRI</strong>, I wired Vision-Language-Action planning into PX4 drone flight control and built robot-arm workflows in NVIDIA Isaac Sim. At <strong>Hsiang Cheng Electric</strong>, I wrote STM32 firmware for a cable tester that has since been delivered to field engineers for everyday use. At <strong>Oyama College in Japan</strong>, I trained CNNs on acoustic data. More recently, I've been implementing a <strong>32-bit RISC-V CNN accelerator</strong> in Verilog, aiming for tape-out in the second half of 2027.</p>
+          <p data-i18n="about3">I'm looking for a <strong>Summer 2027 internship</strong> in robotics, embedded systems, computer vision / AOI, or edge AI. I'm comfortable working across the stack—from RTL and firmware to edge perception.</p>
+        </div>
+        <div class="focus">
+          <div data-i18n="focus1"><b>Robotics &amp; autonomy</b><span>ROS 2, PX4 / MAVLink, Isaac Sim digital twins, VLA path planning</span></div>
+          <div data-i18n="focus2"><b>Embedded &amp; firmware</b><span>STM32, embedded C, Jetson, hardware bring-up and validation</span></div>
+          <div data-i18n="focus3"><b>Edge AI &amp; silicon</b><span>YOLO11 AOI inspection, RISC-V RTL design, CNN acceleration</span></div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+<section class="sec" id="projects"><div class="w">${head('projects',D.projIntro)}
     <div class="works">${D.projects.map(p=>{const x=PROJ[p.id];return `<button class="work" type="button" data-proj="${p.id}"><span class="pic fx-${p.id}"><span class="cv"><img src="${x.cover}" width="1280" height="800" alt="" loading="lazy" decoding="async">${p.id==='aoi'?`<img class="raw" src="${x.cover}" alt="" loading="lazy">`:''}${p.id==='tangrade'?PIECES.map(([n])=>`<img class="pc" data-n="${n}" src="assets/cover-piece-${n}.webp" alt="" loading="lazy">`).join(''):''}</span></span><h3>${short(p)}</h3><span class="q">${t(p.hl)}</span><span class="fig">${t(x.fig)}</span></button>`}).join('')}</div>
   </div></section>
   <section class="sec" id="experience"><div class="w split"><div><h2>${t(UI.experience)}</h2><p class="lede">${t(D.expIntro)}</p></div>
@@ -998,5 +1464,5 @@ let rz; addEventListener('resize',()=>{cancelAnimationFrame(rz); rz=requestAnima
 render(); route();
 if(location.hash&&!location.hash.startsWith('#project-')) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
 </script>
-</body>
+<script>(function(){var ZH={"alt-avatar": "陳立庭（Li-Ting Chen）頭像", "h1": "陳立庭<span class=\"zh\">Li-Ting Chen</span>", "badge": "2027 年暑期實習尋找中", "role": "機器人、嵌入式系統與邊緣 AI", "lede1": "我是國立臺灣科技大學應用科技學士學位學程電資技術組的大三學生，<strong>系排第一</strong>。喜歡做軟硬體整合、模型訓練到落地、運用數位孿生技術在機器人手臂、無人機、STM32 韌體，最近在設計一顆 32-bit RISC-V CNN 加速器。", "cta-projects": "查看專案", "cta-contact": "聯絡我", "cta-resume": "履歷 / CV", "stat1": "累計 GPA", "stat2": "系排名", "stat3": "應用科技學院傑出青年", "stat4": "預計畢業 · 臺科大", "h2-about": "關於我<span class=\"zh\">About</span>", "about1": "我是臺科大應用科技學士學位學程<strong>電資技術組</strong>大三學生，輔修科技管理與<span class=\"nb\">財務金融</span>。我對<strong>軟硬體整合</strong>非常感興趣。在過去實習期間，我負責從模型訓練、邊緣部署一路到無人機感測器雜訊調校與實機驗證。", "about2": "在<strong>工研院</strong>實習時，我把視覺-語言-動作（VLA）規劃接進 PX4 無人機飛控，也在 NVIDIA Isaac Sim 裡搭機器人手臂的操作流程。在<strong>日本小山高專</strong>訓練過聲學 CNN。在<strong>祥正電機</strong>寫了線材測試機的 STM32 韌體，這套測試器目前已交付現場工程師日常使用；近期則以 Verilog 實作 32-bit <strong>RISC-V CNN 加速器</strong>，預計 2027 下半年下線。", "about3": "我在找 <strong>2027 年暑假的實習</strong>，機器人、嵌入式系統、電腦視覺／AOI、邊緣 AI <span class=\"nb\">都可以。</span>從晶片、韌體到模型感知，<span class=\"nb\">都能獨立完成。</span>", "focus1": "<b>機器人與自主系統</b><span>ROS 2、PX4 / MAVLink、Isaac Sim 數位孿生、VLA 路徑規劃</span>", "focus2": "<b>嵌入式與韌體</b><span>STM32、嵌入式 C、Jetson、硬體 bring-up 與驗證</span>", "focus3": "<b>邊緣 AI 與晶片</b><span>YOLO11 AOI 檢測、RISC-V RTL 設計、CNN 加速</span>", "aria-email": "電子郵件"},EN={"alt-avatar": "Portrait of Li-Ting Chen", "stat3": "College Outstanding Youth", "stat4": "B.S. expected · Taiwan Tech"};function apply(){var v=document.querySelector(".v1");if(!v)return;var zh=document.documentElement.lang.indexOf("zh")===0,key=zh?"zh":"en";if(v.dataset.v1lang===key)return;v.dataset.v1lang=key;var D=zh?ZH:EN;v.querySelectorAll("[data-i18n]").forEach(function(e){var k=e.getAttribute("data-i18n");if(D[k]!=null)e.innerHTML=D[k]});v.querySelectorAll("[data-i18n-aria]").forEach(function(e){var k=e.getAttribute("data-i18n-aria");if(D[k]!=null)e.setAttribute("aria-label",D[k])});v.querySelectorAll("[data-i18n-alt]").forEach(function(e){var k=e.getAttribute("data-i18n-alt");if(D[k]!=null)e.setAttribute("alt",D[k])});v.querySelectorAll("[data-i18n-title]").forEach(function(e){var k=e.getAttribute("data-i18n-title");if(D[k]!=null)e.setAttribute("title",D[k])});}new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});apply();})();</script></body>
 </html>

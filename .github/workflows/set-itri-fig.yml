@@ -1,0 +1,38 @@
+name: set-itri-fig
+on:
+  push:
+    paths: ['.github/workflows/set-itri-fig.yml']
+permissions:
+  contents: write
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,hashlib,base64,json,os
+          assert os.path.exists('assets/itri-drone-work.jpg')
+          s=open('index.html',encoding='utf-8').read()
+          i=s.index('機器人視覺工程實習生')
+          j=s.index('"figs": [',i);k=s.index('[',j);depth=0
+          for p in range(k,len(s)):
+              if s[p]=='[': depth+=1
+              elif s[p]==']':
+                  depth-=1
+                  if depth==0: break
+          fig=json.dumps({'src':'assets/itri-drone-work.jpg','w':900,'h':1200,'alt':{'zh':'工研院無人機實習','en':'Drone internship at ITRI'},'cap':{'zh':'工研院無人機實習','en':'Drone internship at ITRI'}},ensure_ascii=False)
+          s=s[:j]+'"figs": ['+fig+']'+s[p+1:]
+          assert s.count('hc-letter.jpg')==1
+          def hashes(tag,x):
+              return ["'sha256-"+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode()+"'" for m in re.findall(r'<'+tag+r'>(.*?)</'+tag+r'>',x,re.S)]
+          s=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>','',s)
+          csp=("default-src 'none'; script-src "+' '.join(hashes('script',s))+"; script-src-attr 'none'; style-src "+' '.join(hashes('style',s))+"; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'self'; frame-src 'self'; child-src 'self'; worker-src 'none'; manifest-src 'self'")
+          s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">',1)
+          open('index.html','w',encoding='utf-8').write(s)
+          print('ok')
+          PY
+          rm .github/workflows/set-itri-fig.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -m "ITRI robotics vision entry: only drone photo as cover" && git push

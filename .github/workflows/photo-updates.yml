@@ -91,8 +91,8 @@ jobs:
                   if depth==0: break
           PROOF=ast.literal_eval(s[pi:pj+1])
           found=None
-          for gi,g in enumerate(D['honors']):
-              items=g.get('items',[]) if isinstance(g,dict) else g
+          print('honors',json.dumps(D['honors'],ensure_ascii=False)[:3000])          for gi,g in enumerate(D['honors'].values() if isinstance(D['honors'],dict) else D['honors']):
+              items=(g.get('items') or g.get('list') or []) if isinstance(g,dict) else (g[1] if len(g)>1 and isinstance(g[1],list) else g)
               for ii,it in enumerate(items):
                   if 'Kaiyuan' in str(it) or '開元' in str(it): found=(gi,ii,it)
           print('kaiyuan honor',found,'proof groups',[len(x) for x in PROOF])

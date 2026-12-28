@@ -1,0 +1,45 @@
+name: fix-letter
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove first recommendation letter image only
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path('index.html')
+          html = p.read_text(encoding='utf-8')
+          print('before prof:', html.count('assets/professor.jpg'))
+          print('before rec1:', html.count('assets/recommendation.jpg'))
+          print('before rec2:', html.count('assets/recommendation2.jpg'))
+          print('before collab section:', 'id="collaboration"' in html)
+          # Remove the <figure>...</figure> containing exactly assets/recommendation.jpg (not recommendation2)
+          pattern = re.compile(r'<figure\b[^>]*>(?:(?!</figure>).)*?src="assets/recommendation\.jpg"(?:(?!</figure>).)*?</figure>', re.S)
+          html2, n = pattern.subn('<!-- first recommendation letter image removed per request; professor photo and second letter kept -->', html, count=1)
+          print('figures removed:', n)
+          if n == 0:
+              # fallback: remove just the img tag
+              html2, n = re.subn(r'<img\b[^>]*src="assets/recommendation\.jpg"[^>]*>', '<!-- first recommendation letter image removed -->', html, count=1)
+              print('img removed fallback:', n)
+          assert 'assets/professor.jpg' in html2, 'professor photo missing'
+          assert 'assets/recommendation2.jpg' in html2, 'second letter missing'
+          assert 'assets/recommendation.jpg' not in html2, 'first letter still present'
+          assert 'id="collaboration"' in html2
+          p.write_text(html2, encoding='utf-8')
+          print('after prof:', html2.count('assets/professor.jpg'))
+          print('after rec2:', html2.count('assets/recommendation2.jpg'))
+          PY
+      - name: Commit
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Remove first recommendation letter image (keep professor photo and second letter)'; git push; fi

@@ -1,0 +1,185 @@
+name: merge-v1-hero-about
+on:
+  push:
+    paths: ['.github/workflows/merge-v1-hero-about.yml']
+permissions:
+  contents: write
+concurrency: merge-v1
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge first-version hero/about into current site
+        run: |
+          python3 - <<'PY'
+          import re, json, hashlib, base64, subprocess, os, sys
+          OLD='2a55d14'
+          old=subprocess.check_output(['git','show',OLD+':index.html'],text=True)
+          cur=open('index.html',encoding='utf-8').read()
+          assert 'class="v1"' not in cur, 'already merged'
+          def balanced(s,start,tag):
+              depth=0
+              for m in re.finditer(r'</?'+tag+r'\b[^>]*>',s[start:]):
+                  t=m.group(0)
+                  if t.startswith('</'):
+                      depth-=1
+                      if depth==0: return s[start:start+m.end()]
+                  elif not t.endswith('/>'): depth+=1
+              raise SystemExit('unbalanced '+tag)
+          hero=balanced(old,old.index('<div class="hero">'),'div')
+          about=balanced(old,old.index('<section id="about"'),'section')
+          print('hero',len(hero),'about',len(about))
+          markup=hero+'\n'+about
+          # resume anchor -> current site's data-resume preview button
+          markup,n=re.subn(r'<a class="([^"]*resume-btn[^"]*)"[^>]*>(.*?)</a>',r'<button type="button" data-resume class="\1">\2</button>',markup,flags=re.S)
+          print('resume buttons',n)
+          markup=markup.replace('class="hero"','class="v1-hero"')
+          def strip_reveal(m):
+              cls=[c for c in m.group(1).split() if c not in ('reveal','rv','in')]
+              return 'class="'+' '.join(cls)+'"'
+          markup=re.sub(r'class="([^"]*)"',strip_reveal,markup)
+          keys=sorted(set(re.findall(r'data-i18n(?:-aria|-alt|-title)?="([^"]+)"',markup)))
+          print('i18n keys',keys)
+          def get_dict(name):
+              i=old.index('var ZH=') if name=='ZH' else old.index(', EN=')
+              i=old.index('{',i); depth=0; instr=False; esc=False
+              for j in range(i,len(old)):
+                  c=old[j]
+                  if instr:
+                      if esc: esc=False
+                      elif c=='\\': esc=True
+                      elif c=='"': instr=False
+                  else:
+                      if c=='"': instr=True
+                      elif c=='{': depth+=1
+                      elif c=='}':
+                          depth-=1
+                          if depth==0: return json.loads(old[i:j+1])
+              raise SystemExit('dict not found '+name)
+          ZH={k:v for k,v in get_dict('ZH').items() if k in keys}
+          EN={k:v for k,v in get_dict('EN').items() if k in keys}
+          print('ZH entries',len(ZH),'EN entries',len(EN))
+          # restore any local assets referenced by hero/about that current tree lacks
+          refs=sorted(set(re.findall(r'(?:src|href)="(assets/[^"]+)"',markup)))
+          for p in refs:
+              p=p.split('?')[0].split('#')[0]
+              if not os.path.exists(p):
+                  r=subprocess.run(['git','checkout',OLD,'--',p])
+                  print('restore asset',p,r.returncode)
+          # --- scope old CSS under .v1 ---
+          css=re.search(r'<style>(.*?)</style>',old,re.S).group(1)
+          css=re.sub(r'\.hero(?![-\w])','.v1-hero',css)
+          for name in sorted(set(re.findall(r'@keyframes\s+([\w-]+)',css)),key=len,reverse=True):
+              css=re.sub(r'\b'+re.escape(name)+r'\b','v1-'+name,css)
+          def split_top(s,sep=','):
+              out=[];depth=0;cur=''
+              for c in s:
+                  if c in '([': depth+=1
+                  elif c in ')]': depth-=1
+                  if c==sep and depth==0: out.append(cur);cur=''
+                  else: cur+=c
+              out.append(cur);return out
+          def scope_sel(sel):
+              sel=sel.strip()
+              if not sel: return None
+              if sel==':root': return '.v1'
+              if re.match(r'html\b',sel): return None
+              if sel=='body': return '.v1'
+              if sel=='*': return '.v1 *'
+              if sel.startswith('body '): return '.v1 '+sel[5:]
+              return '.v1 '+sel
+          def scope_css(css):
+              out=[];i=0;n=len(css)
+              while i<n:
+                  # skip whitespace/comments between rules
+                  m=re.match(r'\s*(/\*.*?\*/\s*)*',css[i:],re.S)
+                  i+=m.end()
+                  if i>=n: break
+                  j=i;depth=0;instr=None
+                  while j<n:
+                      c=css[j]
+                      if instr:
+                          if c==instr: instr=None
+                      elif c in '"\'': instr=c
+                      elif c in '([': depth+=1
+                      elif c in ')]': depth-=1
+                      elif depth==0 and c in '{;': break
+                      j+=1
+                  if j>=n: break
+                  prelude=css[i:j].strip()
+                  if css[j]==';':
+                      if not prelude.startswith('@charset'): out.append(prelude+';')
+                      i=j+1;continue
+                  depth=0;k=j;instr=None
+                  while k<n:
+                      c=css[k]
+                      if instr:
+                          if c==instr and css[k-1]!='\\': instr=None
+                      elif c in '"\'': instr=c
+                      elif c=='{': depth+=1
+                      elif c=='}':
+                          depth-=1
+                          if depth==0: break
+                      k+=1
+                  body=css[j+1:k];i=k+1
+                  low=prelude.lower()
+                  if low.startswith('@media') or low.startswith('@supports'):
+                      if 'prefers-color-scheme' in low and 'dark' in low: continue
+                      inner=scope_css(body)
+                      if inner.strip(): out.append(prelude+'{'+inner+'}')
+                  elif low.startswith('@'):
+                      out.append(prelude+'{'+body+'}')
+                  else:
+                      sels=[scope_sel(s) for s in split_top(prelude)]
+                      sels=[s for s in sels if s]
+                      if sels: out.append(','.join(sels)+'{'+body+'}')
+              return '\n'.join(out)
+          scoped=scope_css(css)
+          assert '.v1 .v1-hero' in scoped or '.v1-hero' in scoped
+          assert 'data-theme' not in scoped
+          print('scoped css',len(scoped))
+          # --- splice markup into current template (hero+about span, before projects) ---
+          start=cur.index('<section class="hero" id="top">')
+          end=cur.index('<section id="projects"')
+          assert start<cur.index('<section id="about"')<end
+          safe=markup.replace('`','&#96;').replace('${','$&#123;')
+          wrapper='<div class="v1" id="top">'+safe+'</div>\n'
+          cur=cur[:start]+wrapper+cur[end:]
+          # append scoped CSS at end of current style
+          cur=cur.replace('</style>','\n/* first-version hero/about (scoped) */\n'+scoped+'\n</style>',1)
+          # --- i18n apply script ---
+          js=('<script>(function(){var ZH='+json.dumps(ZH,ensure_ascii=False)+',EN='+json.dumps(EN,ensure_ascii=False)+';'
+              'function apply(){var v=document.querySelector(".v1");if(!v)return;'
+              'var zh=document.documentElement.lang.indexOf("zh")===0,key=zh?"zh":"en";'
+              'if(v.dataset.v1lang===key)return;v.dataset.v1lang=key;var D=zh?ZH:EN;'
+              'v.querySelectorAll("[data-i18n]").forEach(function(e){var k=e.getAttribute("data-i18n");if(D[k]!=null)e.innerHTML=D[k]});'
+              'v.querySelectorAll("[data-i18n-aria]").forEach(function(e){var k=e.getAttribute("data-i18n-aria");if(D[k]!=null)e.setAttribute("aria-label",D[k])});'
+              'v.querySelectorAll("[data-i18n-alt]").forEach(function(e){var k=e.getAttribute("data-i18n-alt");if(D[k]!=null)e.setAttribute("alt",D[k])});'
+              'v.querySelectorAll("[data-i18n-title]").forEach(function(e){var k=e.getAttribute("data-i18n-title");if(D[k]!=null)e.setAttribute("title",D[k])});}'
+              'new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});apply();})();</script>')
+          assert '</body>' in cur
+          cur=cur.replace('</body>',js+'</body>',1)
+          # --- rebuild CSP with hashes for all inline script/style ---
+          def hashes(tag,s):
+              return ["'sha256-"+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode()+"'" for m in re.findall(r'<'+tag+r'>(.*?)</'+tag+r'>',s,re.S)]
+          cur=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>','',cur)
+          csp=("default-src 'none'; script-src "+' '.join(hashes('script',cur))+"; script-src-attr 'none'; "
+               "style-src "+' '.join(hashes('style',cur))+"; style-src-attr 'unsafe-inline'; font-src 'self'; "
+               "img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' data:; connect-src 'none'; "
+               "base-uri 'none'; form-action 'none'; object-src 'self'; frame-src 'self'; child-src 'self'; worker-src 'none'; manifest-src 'self'")
+          cur=cur.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">',1)
+          for marker in ['id="projects"','id="collaboration"','data-i18n="cta-resume"','data-i18n="about1"','class="v1"']:
+              assert marker in cur, marker
+          open('index.html','w',encoding='utf-8').write(cur)
+          print('done, index bytes',len(cur.encode()))
+          PY
+          rm .github/workflows/merge-v1-hero-about.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Merge first-version (2a55d14) hero/about + resume into current site; keep projects/collaboration presentation"
+          git push

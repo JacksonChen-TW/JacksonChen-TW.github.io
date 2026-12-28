@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content="default-src; script-src 'sha256-4pcqWmqXTmp+14pT8UKTQlEYUq2B3szcYtSrxoPhQo4='; style-src 'sha256-XxlI5Pfa3z0VbwKchxgCTWwphRmegkOuN5EMabB1GvE=''none'; script-src 'sha256-ZzBtW/56pzX1697h9ozbCbm+weHBWW96fj2qOZnp2bI='; script-src-attr 'none'; style-src 'sha256-s3wIYPsfSNNTQLond7So+niIbAcGrFB5HqkkVJgL6NY='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OmIwlBtGq77xe/9NluN67ZpNag5T/Fnyf5kC69mdvDM='; script-src-attr 'none'; style-src 'sha256-XxlI5Pfa3z0VbwKchxgCTWwphRmegkOuN5EMabB1GvE='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none''sha256-4pcqWmqXTmp+14pT8UKTQlEYUq2B3szcYtSrxoPhQo4='; style-src 'sha256-XxlI5Pfa3z0VbwKchxgCTWwphRmegkOuN5EMabB1GvE=''none'; script-src 'sha256-ZzBtW/56pzX1697h9ozbCbm+weHBWW96fj2qOZnp2bI='; script-src-attr 'none'; style-src 'sha256-s3wIYPsfSNNTQLond7So+niIbAcGrFB5HqkkVJgL6NY='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -604,7 +604,7 @@ const PROOF = [
 const EMAIL = ['j123979569','gmail.com'].join('@');
 const RESUME = {img:'assets/images/9859467993df.jpg', pdf:'https://jacksonchen-tw.github.io/assets/Li-Ting_Chen_Resume.pdf'};
 const LINKEDIN = 'https://www.linkedin.com/in/liting-chen-tw/', GITHUB = 'https://github.com/JacksonChen-TW';
-const UI = {
+const UI = {collaboration:{zh:'產學合作',en:'Collaboration'},
   title:{zh:'陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI',en:'Li-Ting Chen — Robotics, Embedded Systems & Edge AI'},
   name:{zh:'陳立庭',en:'Li-Ting Chen'}, alt:{zh:'Li-Ting Chen',en:'陳立庭'}, school:{zh:'臺灣科技大學',en:'Taiwan Tech'},
   see:{zh:'看專案',en:'See projects'}, resume:{zh:'履歷',en:'Resume'}, dl:{zh:'下載 PDF',en:'Download PDF'},
@@ -646,7 +646,7 @@ const inkWords = s => s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').match(/[A-Z
 
 /* ───────── 頁面 ───────── */
 const MENU = ['about','projects','experience','skills','honors','volunteering','photos','contact'];
-const NAV = ['projects','experience','honors','photos','contact'];
+const NAV = ['projects','collaboration','experience','honors','photos','contact'];
 let cat='all', full=false;
 const thumb = src => 'assets/thumbs/'+src.split('/').pop().replace(/\.\w+$/,'.webp');
 const mid = src => 'assets/mid/'+src.split('/').pop().replace(/\.\w+$/,'.webp');

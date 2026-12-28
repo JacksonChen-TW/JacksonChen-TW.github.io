@@ -137,7 +137,7 @@ jobs:
           assert 'data-theme' not in scoped
           print('scoped css',len(scoped))
           start=cur.index('<section class="hero" id="top">')
-          end=cur.index('<section id="projects"')
+          end=cur.rindex('<section',0,cur.index('id="projects"'))
           assert start<cur.index('id="about"')<end
           safe=markup.replace('`','&#96;').replace('${','$&#123;')
           wrapper='<div class="v1" id="top">'+safe+'</div>\n'

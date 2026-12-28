@@ -1,4 +1,4 @@
-name: fix-job-photos
+name: fix-job-photos2
 on:
   push:
     paths: ['.github/workflows/fix-job-photos.yml']

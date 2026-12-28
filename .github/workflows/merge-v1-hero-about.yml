@@ -161,24 +161,24 @@ jobs:
               for p in photos: dims[p]=(1200,900)
           def fig(p,zh,en):
               w,h=dims[p]
-              return '{src:"'+p+'",w:'+str(w)+',h:'+str(h)+',alt:{zh:"'+zh+'",en:"'+en+'"},cap:{zh:"'+zh+'",en:"'+en+'"}}'
+              return json.dumps({'src':p,'w':w,'h':h,'alt':{'zh':zh,'en':en},'cap':{'zh':zh,'en':en}},ensure_ascii=False)
           officer=fig(photos[0],'資工系學會公關長幹部證明（學號已遮罩）','CS Student Association PR officer certificate (student ID masked)')
           # insert officer fig at front of volunteering figs (zh + en entries)
           count=0
           for title in ['資工系學會公關長','PR Officer, CS Student Association']:
               i=cur.find(title)
               while i!=-1:
-                  j=cur.index('figs:[',i)+len('figs:[')
+                  j=cur.index('"figs": [',i)+len('"figs": [')
                   if 'cs-officer' not in cur[j:j+400]:
                       cur=cur[:j]+officer+','+cur[j:];count+=1
-                  i=cur.find(title,j)
+                  break
           print('officer fig insertions',count)
           hc_figs=','.join([fig(photos[1],'祥正電機實習照片','Internship at Hsiang Cheng Electric'),fig(photos[2],'祥正電機實習照片','Internship at Hsiang Cheng Electric'),fig(photos[3],'祥正電機實習照片','Internship at Hsiang Cheng Electric'),fig(photos[4],'祥正電機推薦信（個人資訊已遮罩）','Recommendation letter from Hsiang Cheng Electric (personal info masked)')])
           count=0;out=[];last=0
-          for m in re.finditer(r'figs:\[\]',cur):
+          for m in re.finditer(r'"figs": \[\]',cur):
               before=cur[max(0,m.start()-3000):m.start()]
               if '祥正電機股份有限公司' in before or 'Hsiang Cheng' in before:
-                  out.append(cur[last:m.start()]);out.append('figs:['+hc_figs+']');last=m.end();count+=1
+                  out.append(cur[last:m.start()]);out.append('"figs": ['+hc_figs+']');last=m.end();count+=1
           out.append(cur[last:]);cur=''.join(out)
           print('hc fig insertions',count)
           assert 'cs-officer.jpg' in cur and 'hc-letter.jpg' in cur and 'hc-photo-1.jpg' in cur

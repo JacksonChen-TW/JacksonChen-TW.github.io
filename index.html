@@ -483,14 +483,14 @@
     .nav{gap:10px}
     .lang-switch button{padding:6px 10px;font-size:.82rem}
   }
-</style>
-</head>
+/* RWD + subtle motion */ img,video{max-width:100%} .brand .mark{width:34px;height:34px;flex:none} .brand .mark svg{width:24px;height:24px;transition:transform .25s ease} .brand:hover .mark svg{transform:rotate(-6deg) translateY(-1px)} .nav a,.lang-switch button,.theme-btn,.nav-toggle{transition:transform .18s ease,color .18s ease,background-color .18s ease,border-color .18s ease} @media(hover:hover){.nav a:hover{transform:translateY(-1px)}.theme-btn:hover,.nav-toggle:hover{transform:translateY(-1px)}} .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease} .reveal.in{opacity:1;transform:none} @media(max-width:760px){.nav-toggle{order:99;margin-left:2px}.lang-switch{margin-left:auto}.brand{font-size:1rem;min-width:0}.gallery,.docs{grid-template-columns:1fr}.filter-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.filter-bar::-webkit-scrollbar{display:none}section{scroll-margin-top:76px}} @media(max-width:480px){.nav{gap:6px}.brand .zh{display:none}.lang-switch button{padding:6px 8px;min-width:40px}.theme-btn,.nav-toggle{width:42px;height:42px;flex:none}.wrap{padding-left:16px;padding-right:16px}h2{font-size:1.65rem}} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation:none!important;transition:none!important}} </style>
+</style></head>
 <body>
 <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><circle cx="12" cy="2.6" r="1.1" fill="currentColor" stroke="none"/><rect x="5" y="6" width="14" height="12" rx="3"/><path d="M2.8 11v3M21.2 11v3"/><circle cx="9.3" cy="11.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="14.7" cy="11.2" r="1.15" fill="currentColor" stroke="none"/><path d="M9.5 15.2h5"/></svg></span><span class="brand-name" data-i18n="brand">Li-Ting Chen<span class="zh">陳立庭</span></span></a>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg class="robot-icon" width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v7"/><circle cx="24" cy="5" r="2.6" fill="currentColor" stroke="none"/><rect x="10" y="14" width="28" height="24" rx="8" fill="var(--teal-tint)"/><path d="M6 24h4M38 24h4"/><circle cx="18" cy="25" r="2.4" fill="currentColor" stroke="none"/><circle cx="30" cy="25" r="2.4" fill="currentColor" stroke="none"/><path d="M18 32c2 2 10 2 12 0"/><path d="M20 42h8"/></svg></span><span class="brand-name" data-i18n="brand">Li-Ting Chen<span class="zh">陳立庭</span></span></a>
     <nav class="links" id="navLinks" aria-label="Sections" data-i18n-aria="nav-aria">
       <a href="#about" data-i18n="nav-about">About</a>
       <a href="#experience" data-i18n="nav-experience">Experience</a>
@@ -1674,6 +1674,6 @@
     printState=null;
   });
 })();
-</script>
+(function(){var els=document.querySelectorAll('section,.tile,.doc,.proj,.job');if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -6% 0px'});els.forEach(function(el){el.classList.add('reveal');io.observe(el);});})();</script>
 </body>
 </html>

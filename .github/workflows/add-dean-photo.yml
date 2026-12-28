@@ -1,0 +1,50 @@
+name: Add dean photo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update index.html
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, re, struct
+          p='index.html'
+          s=open(p,encoding='utf-8').read()
+          if 'assets/dean-photo.jpg' in s: raise SystemExit('already present')
+          d=open('assets/dean-photo.jpg','rb').read(); i=2; w=h=0
+          while i<len(d)-9:
+              if d[i]!=0xFF: i+=1; continue
+              m=d[i+1]
+              if m in (0xC0,0xC1,0xC2):
+                  h,w=struct.unpack('>HH',d[i+5:i+9]); break
+              ln=struct.unpack('>H',d[i+2:i+4])[0]; i+=2+ln
+          tile=(f'        <article class="tile" data-cat="honors">\n'
+                f'          <button type="button" class="tile-img" aria-label="放大：與應用科技學院院長何清華合影／院傑出青年頒獎"><img src="assets/dean-photo.jpg" alt="與應用科技學院院長何清華合影／院傑出青年頒獎" width="{w}" height="{h}" loading="lazy" decoding="async"></button>\n'
+                '          <span class="cat">榮譽 · 2026</span>\n'
+                '          <h3>與應用科技學院院長何清華合影</h3>\n'
+                '          <p>院傑出青年頒獎</p>\n'
+                '        </article>\n')
+          anchor='        <article class="tile" data-cat="honors">'
+          assert anchor in s, 'anchor not found'
+          s=s.replace(anchor,tile+anchor,1)
+          en="  {cat:'Honors · 2026',h:'With Dean Ching-Hua Ho, College of Applied Sciences',p:'College Outstanding Youth Award ceremony',alt:'Li-Ting Chen with Dean Ching-Hua Ho of the College of Applied Sciences at the College Outstanding Youth Award ceremony'},\n"
+          assert 'const PHOTOS_EN=[\n' in s
+          s=s.replace('const PHOTOS_EN=[\n','const PHOTOS_EN=[\n'+en,1)
+          def digest(tag):
+              m=re.search(rf'<{tag}>(.*?)</{tag}>',s,re.S); assert m,tag
+              return base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode()
+          s=re.sub(r"(script-src 'sha256-)[^']+(')",lambda m:m.group(1)+digest('script')+m.group(2),s,count=1)
+          s=re.sub(r"(style-src 'sha256-)[^']+(')",lambda m:m.group(1)+digest('style')+m.group(2),s,count=1)
+          open(p,'w',encoding='utf-8',newline='').write(s)
+          print('updated',w,h)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Add dean photo to related photos"
+          git push

@@ -1,0 +1,35 @@
+name: Update CSP hashes
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  csp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute style and script hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, base64, re, pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          def h(tag):
+              m = re.search(r'<' + tag + r'>(.*?)</' + tag + r'>', s, re.S)
+              return base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode()
+          s2 = re.sub(r"(script-src 'sha256-)[^']+", r'\g<1>' + h('script'), s, count=1)
+          s2 = re.sub(r"(style-src 'sha256-)[^']+", r'\g<1>' + h('style'), s2, count=1)
+          if s2 != s:
+              p.write_text(s2, encoding='utf-8')
+          PY
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo 'CSP hashes already current'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git commit -m 'chore(site): update CSP hashes'
+          git push

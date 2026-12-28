@@ -1,0 +1,201 @@
+name: deploy-zip
+on:
+  push:
+    paths:
+      - '_deploy/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-zip
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip, deploy and preserve collaboration section
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re, shutil, zipfile, hashlib, base64, glob
+          from pathlib import Path
+          repo = Path('.')
+          zips = sorted(set(glob.glob('_deploy/**/*.zip', recursive=True) + glob.glob('_deploy/*.zip')))
+          print('zips:', zips)
+          if not zips:
+              raise SystemExit('No zip found under _deploy/')
+          old = Path('index.html').read_text(encoding='utf-8', errors='ignore') if Path('index.html').exists() else ''
+          print('old has collaboration:', '產學合作' in old)
+          dest = Path('/tmp/site_extract')
+          if dest.exists():
+              shutil.rmtree(dest)
+          dest.mkdir(parents=True)
+          def fix_name(info):
+              name = info.filename
+              if not (info.flag_bits & 0x800):
+                  for enc in ('utf-8', 'big5', 'gbk'):
+                      try:
+                          name = name.encode('cp437').decode(enc); break
+                      except Exception:
+                          pass
+              return name
+          total = 0
+          for zpath in zips:
+              with zipfile.ZipFile(zpath) as z:
+                  for info in z.infolist():
+                      name = fix_name(info).replace(chr(92), '/')
+                      parts = [p for p in name.split('/') if p not in ('', '.', '..')]
+                      if not parts or '__MACOSX' in parts or parts[-1] == '.DS_Store':
+                          continue
+                      target = dest.joinpath(*parts)
+                      if info.is_dir() or name.endswith('/'):
+                          target.mkdir(parents=True, exist_ok=True)
+                      else:
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          with z.open(info) as src, open(target, 'wb') as out:
+                              shutil.copyfileobj(src, out)
+                          total += 1
+          print('extracted files:', total)
+          for p in sorted(dest.rglob('*')):
+              if p.is_file():
+                  print('  ', p.relative_to(dest), p.stat().st_size)
+          indexes = sorted(dest.rglob('index.html'), key=lambda p: (len(p.parts), str(p)))
+          if not indexes:
+              raise SystemExit('index.html not found in zip')
+          root = indexes[0].parent
+          print('site root in zip:', root.relative_to(dest) if root != dest else '.')
+          copied = 0
+          for p in sorted(root.rglob('*')):
+              if not p.is_file():
+                  continue
+              rel = p.relative_to(root)
+              if rel.parts[0] in ('.git', '.github', '_deploy', '__MACOSX') or rel.name == '.DS_Store':
+                  print('skip', rel); continue
+              out = repo / rel
+              out.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(p, out); copied += 1
+          print('copied files:', copied)
+          new_path = Path('index.html')
+          html = new_path.read_text(encoding='utf-8', errors='ignore')
+          print('new has collaboration:', '產學合作' in html)
+          merged = False
+          if old and '產學合作' in old and '產學合作' not in html and 'id="collaboration"' not in html:
+              m = re.search(r'<section[^>]*id=["\']collaboration["\'][^>]*>', old)
+              if m:
+                  depth = 0; section = None
+                  for t in re.finditer(r'</?section\b[^>]*>', old[m.start():]):
+                      tag = t.group(0)
+                      if tag.startswith('</'):
+                          depth -= 1
+                          if depth == 0:
+                              section = old[m.start():m.start()+t.end()]; break
+                      elif not tag.endswith('/>'):
+                          depth += 1
+                  if section:
+                      if '.collab-grid' not in html:
+                          rules = []
+                          for style in re.findall(r'<style[^>]*>(.*?)</style>', old, re.S|re.I):
+                              for rule in re.findall(r'[^}]*\.collab[^{}]*\{[^{}]*\}', style):
+                                  rule = rule.strip()
+                                  if rule and rule not in rules and '.collab' in rule.split('{')[0]:
+                                      rules.append(rule)
+                          if rules:
+                              css = '\n/* preserved collaboration */\n' + '\n'.join(rules) + '\n'
+                              html = html.replace('</style>', css + '</style>', 1) if '</style>' in html else html.replace('</head>', '<style>' + css + '</style></head>', 1)
+                              print('merged CSS rules:', len(rules))
+                      for var in ('ZH', 'EN'):
+                          entries = []
+                          for key, val in re.findall(r'"((?:collab|nav-collaboration)[^"]*)"\s*:\s*("(?:[^"\\]|\\.)*")', old):
+                              if ('"' + key + '"') not in html and all(e[0] != key for e in entries):
+                                  entries.append((key, val))
+                          dm = re.search(r'\b' + var + r'\s*=\s*\{', html)
+                          if entries and dm:
+                              ins = ''.join('"%s":%s,' % e for e in entries)
+                              html = html[:dm.end()] + ins + html[dm.end():]
+                              print('merged', var, 'i18n entries:', len(entries))
+                      nav = re.search(r'<a[^>]*href=["\']#collaboration["\'][^>]*>.*?</a>', old, re.S)
+                      if nav and '#collaboration' not in html:
+                          for tid in ('skills', 'honors', 'photos', 'contact'):
+                              pat = re.compile(r'(<a[^>]*href=["\']#' + tid + r'["\'][^>]*>)')
+                              if pat.search(html):
+                                  html = pat.sub(lambda mm: nav.group(0) + mm.group(1), html)
+                                  print('merged nav before', tid); break
+                      placed = False
+                      for tid in ('skills', 'honors', 'photos', 'volunteering', 'contact'):
+                          sm = re.search(r'<section[^>]*id=["\']' + tid + r'["\']', html)
+                          if sm:
+                              html = html[:sm.start()] + section + '\n' + html[sm.start():]; placed = True
+                              print('section before', tid); break
+                      if not placed:
+                          html = html.replace('</main>', section + '\n</main>', 1) if '</main>' in html else html.replace('</body>', section + '\n</body>', 1)
+                      merged = True
+          print('merged collaboration:', merged)
+          # Remove FIRST recommendation letter image; keep professor photo + second letter
+          img_tags = list(re.finditer(r'<img\b[^>]*>', html, re.I))
+          print('total img tags:', len(img_tags))
+          for im in img_tags:
+              if re.search(r'推薦|recommend|letter|教授|professor', im.group(0), re.I):
+                  print('IMG-CANDIDATE:', im.group(0)[:400])
+          for mm in re.finditer(r'推薦信|recommendation letter', html, re.I):
+              print('LETTER-CONTEXT:', re.sub(r'\s+', ' ', html[max(0,mm.start()-250):mm.start()+250])[:500])
+          cands = [im for im in img_tags if re.search(r'推薦信|recommendation|recommend|letter', im.group(0), re.I) and not re.search(r'教授|professor', im.group(0), re.I)]
+          print('letter img candidates:', len(cands))
+          if len(cands) >= 2:
+              first = cands[0]
+              start, end = first.start(), first.end()
+              # expand to wrapping figure/a containing only this img
+              for wrap in ('figure', 'a', 'div'):
+                  opens = list(re.finditer(r'<' + wrap + r'\b[^>]*>', html[max(0,start-600):start], re.I))
+                  closes = re.search(r'</' + wrap + r'>', html[end:end+600], re.I)
+                  if opens and closes:
+                      o = opens[-1]; o_start = max(0,start-600) + o.start()
+                      between_o = html[o_start:start]; between_c = html[end:end+closes.end()]
+                      if '</' + wrap + '>' not in between_o.lower() and ('<' + wrap) not in between_c.lower() and html[o_start:end+closes.end()].lower().count('<img') == 1 and len(between_o) < 400 and len(between_c) < 400:
+                          # for div, only if class hints letter/figure/photo/card
+                          if wrap == 'div' and not re.search(r'letter|figure|photo|card|recommend|推薦', o.group(0), re.I):
+                              continue
+                          start, end = o_start, end + closes.end()
+                          print('removing wrapped in', wrap)
+                          break
+              print('REMOVING first letter image:', html[start:end][:500])
+              html = html[:start] + '<!-- first recommendation letter image removed per request -->' + html[end:]
+          else:
+              print('WARNING: fewer than 2 letter img candidates; not removing automatically')
+          # Refresh CSP hashes (mirrors csp-hash workflow)
+          csp = re.search(r'(<meta[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*content=["\'])(.*?)(["\'])', html, re.S|re.I)
+          if csp:
+              def hashes(blocks):
+                  return ["'sha256-" + base64.b64encode(hashlib.sha256(b.encode()).digest()).decode() + "'" for b in blocks]
+              scripts = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S|re.I)
+              styles = re.findall(r'<style[^>]*>(.*?)</style>', html, re.S|re.I)
+              content = csp.group(2)
+              ext_script = bool(re.search(r'<script[^>]*\bsrc=', html, re.I))
+              ext_style = bool(re.search(r'<link[^>]*rel=["\']stylesheet', html, re.I))
+              def set_directive(content, name, values):
+                  if not values:
+                      return content
+                  newd = name + ' ' + ' '.join(values)
+                  return re.sub(name + r'\s+[^;]*', newd, content, count=1) if re.search(name + r'\s+[^;]*', content) else content.rstrip('; ') + '; ' + newd
+              content = set_directive(content, 'script-src', (["'self'"] if ext_script else []) + hashes(scripts))
+              content = set_directive(content, 'style-src', (["'self'"] if ext_style else []) + hashes(styles))
+              if 'raw.githubusercontent.com' in html and 'img-src' in content and 'raw.githubusercontent.com' not in content:
+                  content = re.sub(r'img-src\s+([^;]*)', r'img-src \1 https://raw.githubusercontent.com', content, count=1)
+              html = html[:csp.start()] + csp.group(1) + content + csp.group(3) + html[csp.end():]
+              print('CSP refreshed; scripts:', len(scripts), 'styles:', len(styles))
+          new_path.write_text(html, encoding='utf-8')
+          shutil.rmtree('_deploy', ignore_errors=True)
+          print('final has collaboration:', '產學合作' in html)
+          PY
+      - name: Commit deployed site
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+          else
+            git commit -m 'Deploy uploaded website zip (preserve 產學合作, remove first recommendation letter image)'
+            git push
+          fi

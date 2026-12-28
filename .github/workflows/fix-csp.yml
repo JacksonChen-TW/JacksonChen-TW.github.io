@@ -1,0 +1,75 @@
+name: fix-csp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean CSP, add collaboration Chinese title and nav
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re, hashlib, base64
+          from pathlib import Path
+          p = Path('index.html')
+          html = p.read_text(encoding='utf-8')
+          print('professor.jpg count', html.count('professor.jpg'))
+          print('recommendation.jpg count', html.count('/recommendation.jpg'))
+          print('recommendation2.jpg count', html.count('recommendation2.jpg'))
+          print('collaboration section', 'id="collaboration"' in html)
+          m = re.search(r'const UI\s*=\s*(.{0,600})', html, re.S)
+          print('UI snippet:', m.group(1)[:600] if m else 'not found')
+          m = re.search(r'const NAV\s*=\s*([^;]+);', html)
+          print('NAV:', m.group(1) if m else 'not found')
+          # Chinese title for preserved section
+          html = html.replace('>Industry-Academia Collaboration<', '>產學合作 Industry-Academia Collaboration<')
+          # Add nav entry if UI format is key:{zh:..,en:..} or key:[..]
+          if "'collaboration'" not in (re.search(r'const NAV\s*=\s*([^;]+);', html).group(1) if re.search(r'const NAV\s*=\s*([^;]+);', html) else ''):
+              ui = re.search(r'const UI\s*=\s*\{', html)
+              if ui and 'collaboration:' not in html[ui.start():ui.start()+3000] and '"collaboration"' not in html[ui.start():ui.start()+3000]:
+                  snippet = html[ui.start():ui.start()+800]
+                  print('UI head for nav insertion:', snippet[:800])
+                  if re.search(r"projects\s*:\s*\{", snippet):
+                      html = html[:ui.end()] + "collaboration:{zh:'產學合作',en:'Collaboration'}," + html[ui.end():]
+                      print('UI collaboration object inserted')
+                  elif re.search(r"projects\s*:\s*\[", snippet):
+                      html = html[:ui.end()] + "collaboration:['產學合作','Collaboration']," + html[ui.end():]
+                      print('UI collaboration array inserted')
+                  elif re.search(r'"projects"\s*:\s*\{', snippet):
+                      html = html[:ui.end()] + '"collaboration":{"zh":"產學合作","en":"Collaboration"},' + html[ui.end():]
+                      print('UI collaboration json inserted')
+              if 'collaboration' in html[html.find('const UI'):html.find('const UI')+3000]:
+                  html2, n = re.subn(r"(const NAV\s*=\s*\[\s*'projects'\s*,)", r"\1'collaboration',", html, count=1)
+                  print('NAV inserted:', n)
+                  html = html2
+          # Clean CSP: single directives, correct hashes for final inline script/style
+          def hashes(blocks):
+              out=[]
+              for b in blocks:
+                  h="'sha256-"+base64.b64encode(hashlib.sha256(b.encode()).digest()).decode()+"'"
+                  if h not in out: out.append(h)
+              return out
+          scripts = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S|re.I)
+          styles = re.findall(r'<style[^>]*>(.*?)</style>', html, re.S|re.I)
+          print('inline scripts', len(scripts), [len(s) for s in scripts])
+          print('inline styles', len(styles), [len(s) for s in styles])
+          csp = "default-src 'none'; script-src " + ' '.join(hashes(scripts)) + "; script-src-attr 'none'; style-src " + ' '.join(hashes(styles)) + "; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'"
+          html2, n = re.subn(r'(<meta[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*content=["\'])(.*?)(["\'])', lambda mm: mm.group(1)+csp+mm.group(3), html, count=1, flags=re.S|re.I)
+          print('CSP replaced:', n)
+          print('new CSP:', csp[:300])
+          html = html2
+          assert 'id="collaboration"' in html
+          assert 'professor.jpg' in html and 'recommendation2.jpg' in html
+          assert '/recommendation.jpg' not in html
+          p.write_text(html, encoding='utf-8')
+          PY
+      - name: Commit
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Fix CSP hashes, preserve collaboration title/nav, keep professor and second letter'; git push; fi

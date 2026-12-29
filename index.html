@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-rNyVZSlnIzypfy6xRe+j+wvB8hlRGn4wEQy2NDWGs9E='; script-src-attr 'none'; style-src 'sha256-V+Qh7eFa9WSaDP9a9ybqTy1gIabUfUT+B1ScDutrdgo='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-3ot+zSv4oG19YAxgnpEv8S/vRwLjahC1VkhTvGrW9Js='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -163,7 +163,7 @@ a{color:inherit}
 .aw b{text-wrap:balance}
 .aw img{outline:1px solid rgba(31,41,37,.12);outline-offset:-1px;width:68px;height:51px;object-fit:cover;border-radius:3px;flex:none;background:var(--mat);transition:scale .4s var(--e)}
 .aw:active img{scale:.94}
-a.aw{text-decoration:none}a.aw .ext{flex:none;color:var(--green);font-size:.875em;white-space:nowrap}a.aw:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+a.aw{text-decoration:none}.aw .ext{color:var(--green);font-size:.875em;white-space:nowrap}a.aw .ext{flex:none}.aw a.ext{display:block;margin-top:1px;line-height:1.5;text-decoration:none}.aw a.ext:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}.aw .awpic{flex:none;line-height:0}a.aw:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .lede{margin-top:14px;color:var(--soft);font-size:14px;line-height:1.9;max-width:17em}
 
 .flt{display:flex;flex-wrap:wrap;gap:2px 28px}
@@ -384,7 +384,7 @@ dialog[open]::backdrop{opacity:1}
 @media (hover:hover){
   .work:hover .pic:not(.fx-tangrade) img,.shot:hover img,.wall button:hover img{transform:scale(1.025)}
   .work:hover h3,.vols button:hover h3,button.aw:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-  button.aw:hover img{scale:1.08}.wall button:hover span{opacity:1}
+  button.aw:hover img,.aw .awpic:hover img{scale:1.08}.wall button:hover span{opacity:1}
   .link:hover{background-size:0 1px}.btn:hover{background:#2F5445}.line:hover{background:var(--mat)}
   .foot a:hover,.foot button:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}
 }
@@ -2851,8 +2851,15 @@ const nb = s => s.replace(/(^|[\s(（、])([\w]+-[\w]+)(?![^<]*>)/g,'$1<span cla
 const head = (k,p) => `<div class="top2"><h2>${t(UI[k])}</h2>${p?`<p>${t(p)}</p>`:''}</div>`;
 /* 獎項名稱太長時拆成主標題和小字：先看破折號，英文的學術獎再看第一個逗號 */
 const parts = (g,a) => {const [m,...x]=a.split(' — '); if(x.length||lang==='zh'||g>1) return [m,x.join(', ')]; const i=m.indexOf(', '); return i<0?[m,'']:[m.slice(0,i),m.slice(i+2)]};
-const award = g => D.honors[g].it.map(([y,a,b,pill],i)=>{const pr=pics((PROOF[g]||[])[i]||[]), [m,x]=parts(g,t(a)), sub=[x,t(pill)].filter(Boolean).join(sep()), inner=`<span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}</span>`;
+/* 有官方名單/報導連結的獎項：[網址, 中文標籤, 英文標籤]，鍵為 honors 組-序號 */
+const AW_LINK = {
+  '2-0':['https://www.matek.com/news-detail/590/','官方名單','Official list'],
+  '2-1':['https://www.auden.com.tw/2026scholarship_list/','官方名單','Official list'],
+  '3-1':['https://www.chf.ngo/%e5%98%89%e6%96%b0%e5%85%86%e7%a6%8f%e6%96%87%e5%8c%96%e5%9f%ba%e9%87%91%e6%9c%83%e9%a0%92%e7%99%bc%e4%b8%89%e9%86%85%e7%8d%8e%e5%ad%b8%e9%87%91%e3%80%80%e4%bb%a5%e3%80%8c%e6%8a%8a%e9%99%90%e5%88%b6/','官方報導','Official report'],
+};
+const award = g => D.honors[g].it.map(([y,a,b,pill],i)=>{const pr=pics((PROOF[g]||[])[i]||[]), [m,x]=parts(g,t(a)), sub=[x,t(pill)].filter(Boolean).join(sep()), inner=`<span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}</span>`, lk=AW_LINK[g+'-'+i];
   if(g===3&&i===5) return `<a class="aw" href="https://www.ky437.org.tw/page3.html" target="_blank" rel="noopener noreferrer">${inner}<span class="ext">${lang==='zh'?'官方名單':'Official list'} ↗</span></a>`;
+  if(lk&&pr.length) return `<div class="aw"><span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}<a class="ext" href="${lk[0]}" target="_blank" rel="noopener noreferrer">${lang==='zh'?lk[1]:lk[2]} ↗</a></span><button class="awpic" type="button" data-pics="${pr.map(p=>p.src).join(' ')}" aria-label="${attr(UI.zoom)}${attr(pr[0].cap)}"><img src="${thumb(pr[0].src)}" width="96" height="96" alt="" loading="lazy" decoding="async"></button></div>`;
   return pr.length?`<button class="aw" type="button" data-pics="${pr.map(p=>p.src).join(' ')}">${inner}<img src="${thumb(pr[0].src)}" width="96" height="96" alt="" loading="lazy" decoding="async"></button>`:`<p class="aw">${inner}</p>`}).join('');
 
 function render(){

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-74P9HzDhg/mS532NETLLs+i8loOqm8I3RejSecn2StA='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-PPKxcOLw6jr55XrPLkaEXqVAqO/xcbwAXexZ+UT0Ad8='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -2972,8 +2972,8 @@ const words = a => a.map(x=>`<span class="wd">${x}</span>`).join('');
 const inkWords = s => s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').match(/[A-Za-z0-9&+.,'’\-–]+|\s+|[^\s]/gu).map(c=>/^\s/.test(c)?' ':`<i${/^[A-Za-z0-9]/.test(c)?' class="nb"':''}>${c.replace(/&/g,'&amp;')}</i>`).join('');
 
 /* ───────── 頁面 ───────── */
-const MENU = ['about','experience','collaboration','honors','projects','skills','volunteering','photos','contact'];
-const NAV = ['experience','collaboration','honors','projects','photos','contact'];
+const MENU = ['about','experience','honors','collaboration','projects','skills','volunteering','photos','contact'];
+const NAV = ['experience','honors','collaboration','projects','photos','contact'];
 let cat='all', full=false;
 const thumb = src => 'assets/thumbs/'+src.split('/').pop().replace(/\.\w+$/,'.webp');
 const mid = src => 'assets/mid/'+src.split('/').pop().replace(/\.\w+$/,'.webp');
@@ -3019,11 +3019,11 @@ function render(){
   <section class="sec" id="experience"><div class="w split"><div><h2>${t(UI.experience)}</h2><p class="lede">${t(D.expIntro)}</p></div>
     <div class="jobs">${D.jobs.map((j,i)=>`<article class="job"><div><p class="when">${t(j.when)}</p><h3>${t(j.title)}</h3><p class="org">${t(j.org)}</p><ul>${j.li.map(l=>`<li>${t(l)}</li>`).join('')}</ul></div>${shotBtn([...pics(JOB_PHOTOS[i]),...j.figs.map(f=>PIC[f.src])])}</article>`).join('')}</div>
   </div></section>
-  <section class="sec" id="collaboration"><div class="w split"><div><h2>${t(UI.collaboration)}</h2><p class="lede">${t(D.collabIntro)}</p></div>
-    <div class="jobs">${D.collab.map(c=>`<article class="job${c.pics.length?'':' solo'}"><div><h3>${t(c.title)}</h3><p class="org">${t(c.org)}</p><ul><li>${t(c.p)}</li></ul><p class="tg">${c.tags.map(t).join(sep())}</p>${c.link?`<a class="link" href="${c.link}" target="_blank" rel="noopener noreferrer">${t(UI.repoOpen)}</a>`:''}</div>${c.pics.length?shotBtn(pics(c.pics)):''}</article>`).join('')}</div>
-  </div></section>
   <section class="sec" id="honors"><div class="w split"><div><h2>${t(UI.honors)}</h2><p class="lede">${t(UI.sch).replace('{n}',[2,3,4].reduce((n,g)=>n+D.honors[g].it.length,0))}</p></div>
     <div>${[[UI.aca,[1,0]],['2026',[2]],['2025',[3]],['2024',[4]]].map(([l,g])=>`<div class="yr"><p>${t(l)}</p><div>${g.map(x=>award(x)).join('')}</div></div>`).join('')}</div>
+  </div></section>
+  <section class="sec" id="collaboration"><div class="w split"><div><h2>${t(UI.collaboration)}</h2><p class="lede">${t(D.collabIntro)}</p></div>
+    <div class="jobs">${D.collab.map(c=>`<article class="job${c.pics.length?'':' solo'}"><div><h3>${t(c.title)}</h3><p class="org">${t(c.org)}</p><ul><li>${t(c.p)}</li></ul><p class="tg">${c.tags.map(t).join(sep())}</p>${c.link?`<a class="link" href="${c.link}" target="_blank" rel="noopener noreferrer">${t(UI.repoOpen)}</a>`:''}</div>${c.pics.length?shotBtn(pics(c.pics)):''}</article>`).join('')}</div>
   </div></section>
   <section class="sec" id="projects"><div class="w">${head('projects',D.projIntro)}
     <div class="works">${D.projects.map(p=>{const x=PROJ[p.id];return `<button class="work" type="button" data-proj="${p.id}"><span class="pic fx-${p.id}"><span class="cv"><img src="${x.cover}" width="1280" height="800" alt="" loading="lazy" decoding="async">${p.id==='aoi'?`<img class="raw" src="${x.cover}" alt="" loading="lazy">`:''}${p.id==='tangrade'?PIECES.map(([n])=>`<img class="pc" data-n="${n}" src="assets/cover-piece-${n}.webp" alt="" loading="lazy">`).join(''):''}</span></span><h3>${short(p)}</h3><span class="q">${t(p.hl)}</span><span class="fig">${t(x.fig)}</span></button>`}).join('')}</div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-xZJVgRjgd2TeoL40cnZuwN3nG6/g785c6JJ5IwZEFnI='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-ERT3tl4UahfcnV8n1IckQVZj6xPAmziZELIQSWZ9+ic='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -2994,7 +2994,6 @@ const AW_LINK = {
   '2-6':['https://drive.google.com/file/d/1-aeVzcQUfSpBSccl1PDCErQyClniP1Mn/view','官方名單','Official list'],
   '3-0':['https://mainalumni.ntust.edu.tw/news/435','官方報導','Official report'],
   '3-2':['https://www.gfc.org.tw/news','官方名單','Official list'],
-  '3-4':['https://www.facebook.com/LungShanTP/posts/pfbid027VZ8J6tRezKGxRj4cn7M46H267sZD9vicwMfFPX795eoYcUo5j6G2NW8oRRCf881l','官方報導','Official report'],
 };
 const award = g => D.honors[g].it.map(([y,a,b,pill],i)=>{const pr=pics((PROOF[g]||[])[i]||[]), [m,x]=parts(g,t(a)), sub=[x,t(pill)].filter(Boolean).join(sep()), inner=`<span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}</span>`, lk=AW_LINK[g+'-'+i];
   if(g===3&&i===5) return `<a class="aw" href="https://www.ky437.org.tw/page3.html" target="_blank" rel="noopener noreferrer">${inner}<span class="ext">${lang==='zh'?'官方名單':'Official list'} ↗</span></a>`;

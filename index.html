@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-/9vabe/Ook7rfhdSnirhysDiJlwTCsXbxpjJhWKm/dg='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-/9vabe/Ook7rfhdSnirhysDiJlwTCsXbxpjJhWKm/dg='; script-src-attr 'none'; style-src 'sha256-eYT8uddk9yaF7cnssLafqU66qPogKYbJfxwj6VQJD2w='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFBF8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131A17">
 <meta name="description" content="Li-Ting Chen 陳立庭 — Robotics, Embedded Systems & Edge AI. Taiwan Tech ECE, ranked 1st in department.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Li-Ting Chen 陳立庭 — Robotics, Embedded Systems & Edge AI">
@@ -454,6 +456,31 @@ dialog[open]::backdrop{opacity:1}
 .mo .fp .cv::after{display:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.raw{display:none!important}.mo .a,.mo .a *{opacity:1!important;translate:none!important;scale:1!important;rotate:none!important;clip-path:none!important;filter:none!important}.hd,.go,.mid,.flt,.foot nav{display:none!important}.hero{height:auto}}
+
+/* 深色模式：跟隨系統，深墨綠底 */
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#131A17;--mat:#1E2823;--ink:#E8EDE8;--soft:#A9B5AC;--line:#2D3A33;--green:#84BCA0;--deep:#0C110F}
+  .btn{background:#2E5B47;color:#fff}
+  .btn:active{background:#24493A}
+  .line{box-shadow:inset 0 0 0 1px #4C5E53}
+  .skip{background:var(--mat);color:var(--ink)}
+  .ph{background:#24332B}
+  .ph::after{box-shadow:inset 0 0 0 2px #3B4F43}
+  .aw img{outline-color:rgba(232,237,232,.16)}
+  .fg>button{background:#DCE2DB;outline-color:rgba(232,237,232,.14)}
+  .fg>button.dk{background:#0b0b0b}
+  .vid span{background:rgba(15,22,19,.88);color:#9FD0B4}
+  dialog::backdrop{background:rgba(0,0,0,.66)}
+  .lb{background:#0F1512}
+  .mo .ink i:not(.lit){color:#3E4C44}
+  .mo .fx-riscv .cv::after{box-shadow:0 0 18px 3px rgba(132,188,160,.45)}
+  .mo .fx-aoi .cv::after{background:linear-gradient(transparent,rgba(132,188,160,.25))}
+  .toast{box-shadow:inset 0 0 0 1px #3B4F43}
+  .foot{border-top:1px solid var(--line)}
+}
+@media (prefers-color-scheme:dark) and (hover:hover){
+  .btn:hover{background:#386E56}
+}
 </style>
 </head>
 <body>

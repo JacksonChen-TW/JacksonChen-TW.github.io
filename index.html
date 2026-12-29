@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-/9vabe/Ook7rfhdSnirhysDiJlwTCsXbxpjJhWKm/dg='; script-src-attr 'none'; style-src 'sha256-eYT8uddk9yaF7cnssLafqU66qPogKYbJfxwj6VQJD2w='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-9Id5ywu8FngQS6qKgjpM8QFn7+Q9vgZNSeHbDgOOk8Q='; script-src-attr 'none'; style-src 'sha256-lBJcbgPIwWa5cvKiDsvAS4aD7g1Wq4sd+NkTpb1wtEs='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -28,6 +28,7 @@
 <meta name="twitter:description" content="Robotics, embedded systems and edge AI — Taiwan Tech ECE, ranked 1st in department. Open to Summer 2027 internships.">
 <meta name="twitter:image" content="https://jacksonchen-tw.github.io/assets/og-card.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23cfe8e2' stroke='%230b4f4a' stroke-width='2'/%3E%3Cg fill='none' stroke='%230b4f4a' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 14v6'/%3E%3Crect x='16' y='20' width='32' height='26' rx='7'/%3E%3Cpath d='M10 30v7M54 30v7M26 40h12'/%3E%3C/g%3E%3Ccircle cx='32' cy='11' r='3' fill='%230b4f4a'/%3E%3Ccircle cx='26' cy='32' r='2.6' fill='%230b4f4a'/%3E%3Ccircle cx='38' cy='32' r='2.6' fill='%230b4f4a'/%3E%3C/svg%3E">
+<script>try{var th=localStorage.getItem('theme');if(th==='dark'||th==='light'){document.documentElement.dataset.theme=th;var c=th==='dark'?'#131A17':'#FAFBF8';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})}}catch(e){}</script>
 <style>
 @font-face{font-family:LTSans;src:url(assets/ltsans.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:LTSerif;src:url(assets/ltserif.woff2) format("woff2");font-weight:500 600;font-display:swap}
@@ -89,6 +90,8 @@ a{color:inherit}
 .hd nav a:hover::after,.hd nav [aria-current]::after{transform:none;transform-origin:left}
 .hd.on{box-shadow:0 1px var(--line)}
 .hbtn{min-width:44px;height:44px;display:grid;place-items:center;font-size:14px}
+#themeBtn{color:var(--soft);transition:color .2s}
+#themeBtn:hover{color:var(--ink)}
 #menuBtn{display:none}
 
 #main{overflow-x:clip}
@@ -457,29 +460,50 @@ dialog[open]::backdrop{opacity:1}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.raw{display:none!important}.mo .a,.mo .a *{opacity:1!important;translate:none!important;scale:1!important;rotate:none!important;clip-path:none!important;filter:none!important}.hd,.go,.mid,.flt,.foot nav{display:none!important}.hero{height:auto}}
 
-/* 深色模式：跟隨系統，深墨綠底 */
+/* 深色模式：預設跟隨系統；切換鍵以 data-theme 覆寫並記住選擇 */
+  :root[data-theme="dark"]{color-scheme:dark;--bg:#131A17;--mat:#1E2823;--ink:#E8EDE8;--soft:#A9B5AC;--line:#2D3A33;--green:#84BCA0;--deep:#0C110F}
+  :root[data-theme="dark"] .btn{background:#2E5B47;color:#fff}
+  :root[data-theme="dark"] .btn:active{background:#24493A}
+  :root[data-theme="dark"] .line{box-shadow:inset 0 0 0 1px #4C5E53}
+  :root[data-theme="dark"] .skip{background:var(--mat);color:var(--ink)}
+  :root[data-theme="dark"] .ph{background:#24332B}
+  :root[data-theme="dark"] .ph::after{box-shadow:inset 0 0 0 2px #3B4F43}
+  :root[data-theme="dark"] .aw img{outline-color:rgba(232,237,232,.16)}
+  :root[data-theme="dark"] .fg>button{background:#DCE2DB;outline-color:rgba(232,237,232,.14)}
+  :root[data-theme="dark"] .fg>button.dk{background:#0b0b0b}
+  :root[data-theme="dark"] .vid span{background:rgba(15,22,19,.88);color:#9FD0B4}
+  :root[data-theme="dark"] dialog::backdrop{background:rgba(0,0,0,.66)}
+  :root[data-theme="dark"] .lb{background:#0F1512}
+  :root[data-theme="dark"] .mo .ink i:not(.lit){color:#3E4C44}
+  :root[data-theme="dark"] .mo .fx-riscv .cv::after{box-shadow:0 0 18px 3px rgba(132,188,160,.45)}
+  :root[data-theme="dark"] .mo .fx-aoi .cv::after{background:linear-gradient(transparent,rgba(132,188,160,.25))}
+  :root[data-theme="dark"] .toast{box-shadow:inset 0 0 0 1px #3B4F43}
+  :root[data-theme="dark"] .foot{border-top:1px solid var(--line)}
 @media (prefers-color-scheme:dark){
-  :root{color-scheme:dark;--bg:#131A17;--mat:#1E2823;--ink:#E8EDE8;--soft:#A9B5AC;--line:#2D3A33;--green:#84BCA0;--deep:#0C110F}
-  .btn{background:#2E5B47;color:#fff}
-  .btn:active{background:#24493A}
-  .line{box-shadow:inset 0 0 0 1px #4C5E53}
-  .skip{background:var(--mat);color:var(--ink)}
-  .ph{background:#24332B}
-  .ph::after{box-shadow:inset 0 0 0 2px #3B4F43}
-  .aw img{outline-color:rgba(232,237,232,.16)}
-  .fg>button{background:#DCE2DB;outline-color:rgba(232,237,232,.14)}
-  .fg>button.dk{background:#0b0b0b}
-  .vid span{background:rgba(15,22,19,.88);color:#9FD0B4}
-  dialog::backdrop{background:rgba(0,0,0,.66)}
-  .lb{background:#0F1512}
-  .mo .ink i:not(.lit){color:#3E4C44}
-  .mo .fx-riscv .cv::after{box-shadow:0 0 18px 3px rgba(132,188,160,.45)}
-  .mo .fx-aoi .cv::after{background:linear-gradient(transparent,rgba(132,188,160,.25))}
-  .toast{box-shadow:inset 0 0 0 1px #3B4F43}
-  .foot{border-top:1px solid var(--line)}
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#131A17;--mat:#1E2823;--ink:#E8EDE8;--soft:#A9B5AC;--line:#2D3A33;--green:#84BCA0;--deep:#0C110F}
+  :root:not([data-theme="light"]) .btn{background:#2E5B47;color:#fff}
+  :root:not([data-theme="light"]) .btn:active{background:#24493A}
+  :root:not([data-theme="light"]) .line{box-shadow:inset 0 0 0 1px #4C5E53}
+  :root:not([data-theme="light"]) .skip{background:var(--mat);color:var(--ink)}
+  :root:not([data-theme="light"]) .ph{background:#24332B}
+  :root:not([data-theme="light"]) .ph::after{box-shadow:inset 0 0 0 2px #3B4F43}
+  :root:not([data-theme="light"]) .aw img{outline-color:rgba(232,237,232,.16)}
+  :root:not([data-theme="light"]) .fg>button{background:#DCE2DB;outline-color:rgba(232,237,232,.14)}
+  :root:not([data-theme="light"]) .fg>button.dk{background:#0b0b0b}
+  :root:not([data-theme="light"]) .vid span{background:rgba(15,22,19,.88);color:#9FD0B4}
+  :root:not([data-theme="light"]) dialog::backdrop{background:rgba(0,0,0,.66)}
+  :root:not([data-theme="light"]) .lb{background:#0F1512}
+  :root:not([data-theme="light"]) .mo .ink i:not(.lit){color:#3E4C44}
+  :root:not([data-theme="light"]) .mo .fx-riscv .cv::after{box-shadow:0 0 18px 3px rgba(132,188,160,.45)}
+  :root:not([data-theme="light"]) .mo .fx-aoi .cv::after{background:linear-gradient(transparent,rgba(132,188,160,.25))}
+  :root:not([data-theme="light"]) .toast{box-shadow:inset 0 0 0 1px #3B4F43}
+  :root:not([data-theme="light"]) .foot{border-top:1px solid var(--line)}
+}
+@media (hover:hover){
+  :root[data-theme="dark"] .btn:hover{background:#386E56}
 }
 @media (prefers-color-scheme:dark) and (hover:hover){
-  .btn:hover{background:#386E56}
+  :root:not([data-theme="light"]) .btn:hover{background:#386E56}
 }
 </style>
 </head>
@@ -2977,6 +3001,11 @@ const $ = (s,r=document) => r.querySelector(s), $$ = (s,r=document) => [...r.que
 const store = {get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang = [new URLSearchParams(location.search).get('lang'), store.get('lang')].find(l => l==='zh'||l==='en') || ((navigator.language||'').startsWith('en') ? 'en' : 'zh');
 const t = x => x==null ? '' : typeof x==='object' && 'zh' in x ? x[lang] : x;
+const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const SUN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+const themeIcon = () => themeNow()==='dark' ? SUN : MOON;
+const themeLabel = () => lang==='zh' ? (themeNow()==='dark' ? '切換為淺色模式' : '切換為深色模式') : (themeNow()==='dark' ? 'Switch to light mode' : 'Switch to dark mode');
 const attr = s => t(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const ICON = {in:'M4.98 3.5a2.49 2.49 0 11-4.980 0 2.490 2.490 0 014.980 0zM.24 8.160h4.520V23H.24zM8.340 8.160h4.330v2.030h.06c.6-1.140 2.080-2.340 4.280-2.340 4.580 0 5.420 3.010 5.420 6.920V23h-4.520v-7.230c0-1.720-.03-3.940-2.400-3.940-2.400 0-2.770 1.870-2.770 3.810V23H8.340z', gh:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'};
 const P = {mail:'M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500', x:'M6 6l12 12M18 6L6 18', left:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7', play:'M8 5.5v13l11-6.500z', plus:'M10.500 17a6.500 6.500 0 100-13 6.500 6.500 0 000 13zM15.500 15.500L20 20M10.500 8v5M8 10.500h5'};
@@ -3028,7 +3057,7 @@ const award = g => D.honors[g].it.map(([y,a,b,pill],i)=>{const pr=pics((PROOF[g]
 
 function render(){
   document.documentElement.lang = lang==='zh'?'zh-Hant':'en'; document.title=t(UI.title); $('#skip').textContent=t(UI.skip);
-  $('#hd').innerHTML=`<div class="w"><a class="me" href="#top">${t(UI.name)}</a><nav>${NAV.map(n=>`<a href="#${n}">${t(UI[n])}</a>`).join('')}</nav><button class="hbtn" type="button" data-lang aria-label="${lang==='zh'?'Switch to English':'切換為中文'}">${lang==='zh'?'EN':'中文'}</button><button class="hbtn" type="button" id="menuBtn" aria-label="${t(UI.menu)}" aria-expanded="false" aria-controls="menu"><span class="brg"><i></i><i></i></span></button></div>`;
+  $('#hd').innerHTML=`<div class="w"><a class="me" href="#top">${t(UI.name)}</a><nav>${NAV.map(n=>`<a href="#${n}">${t(UI[n])}</a>`).join('')}</nav><button class="hbtn" type="button" data-lang aria-label="${lang==='zh'?'Switch to English':'切換為中文'}">${lang==='zh'?'EN':'中文'}</button><button class="hbtn" type="button" id="themeBtn" data-theme-toggle aria-label="${themeLabel()}" aria-pressed="${themeNow()==='dark'}">${themeIcon()}</button><button class="hbtn" type="button" id="menuBtn" aria-label="${t(UI.menu)}" aria-expanded="false" aria-controls="menu"><span class="brg"><i></i><i></i></span></button></div>`;
   $('#menu').innerHTML=`<nav>${MENU.map(n=>`<a href="#${n}">${t(UI[n==='volunteering'?'vol':n])}</a>`).join('')}</nav><p><button type="button" data-resume>${t(UI.resume)}</button><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="${GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></p>`;
   menu(false);
   $('#main').innerHTML=`
@@ -3330,6 +3359,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
   if('close' in d) b.closest('#lb')?shut():$('#page').close();
   else if(b.id==='menuBtn'){if($('#menu').classList.contains('open')){menu(false); leave('menu')} else {enter('menu'); menu(true)}}
+  else if('themeToggle' in d){const nx=themeNow()==='dark'?'light':'dark'; document.documentElement.dataset.theme=nx; store.set('theme',nx); const c=nx==='dark'?'#131A17':'#FAFBF8'; $$('meta[name="theme-color"]').forEach(m=>m.content=c); b.innerHTML=themeIcon(); b.setAttribute('aria-label',themeLabel()); b.setAttribute('aria-pressed',String(nx==='dark'))}
   else if('lang' in d){lang=lang==='zh'?'en':'zh'; store.set('lang',lang); const swap=()=>{const y=scrollY, h=document.documentElement.scrollHeight; quietly=true; document.documentElement.classList.add('again'); render(); quietly=false; scrollTo({top:y*document.documentElement.scrollHeight/h,behavior:'instant'})}; document.startViewTransition&&!calm.matches?document.startViewTransition(swap):swap()}
   else if(d.proj){enter('page','#project-'+d.proj); openProj(d.proj)}
   else if(d.video){const v=document.createElement('video'); v.controls=true; v.playsInline=true; v.src=d.video; b.replaceWith(v); v.play().catch(()=>{})}
@@ -3343,6 +3373,7 @@ document.addEventListener('click',e=>{
 });
 addEventListener('hashchange',route);
 let rz; addEventListener('resize',()=>{cancelAnimationFrame(rz); rz=requestAnimationFrame(()=>{if(Math.floor($('.wall').getBoundingClientRect().width)!==wall.w) wall(true); if(LB.open){unzoom(true); fit(); T.scrollTo({left:T.clientWidth*at,behavior:'instant'})}})});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(!document.documentElement.dataset.theme){const b=$('#themeBtn'); if(b){b.innerHTML=themeIcon(); b.setAttribute('aria-label',themeLabel()); b.setAttribute('aria-pressed',String(themeNow()==='dark'))}}});
 render(); route();
 if(location.hash&&!location.hash.startsWith('#project-')) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
 </script>

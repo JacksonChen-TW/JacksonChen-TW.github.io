@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-UolK4dohsvrTztqqZJM0zsR43FBBNZImBe8ExIgVlKY='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-qPXeZ+Ph7SrJWbdmo8HwrhCYkAU5jptuX8ApXsi8nUw='; script-src-attr 'none'; style-src 'sha256-vAv+9gm/x+nynKGFKwdsn712FvTD+LPMUa/Myzh4diA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -1151,7 +1151,136 @@ const D = {
    "priv": null,
    "link": "https://github.com/JacksonChen-TW/px4-ros2-vla-bridge",
    "id": "px4"
-  }
+  },
+ {
+  "kind": {
+   "zh": "跨國研發 / 嵌入式系統",
+   "en": "INTERNATIONAL R&D / EMBEDDED SYSTEMS"
+  },
+  "title": {
+   "zh": "PinyinKing — 嵌入式中文發音學習系統",
+   "en": "PinyinKing — Embedded Mandarin Pronunciation Trainer"
+  },
+  "hl": {
+   "zh": "和中歐交換生團隊一起做的嵌入式裝置：唸出中文，螢幕即時畫出 pitch 曲線並判斷聲調。",
+   "en": "An embedded device built with a Central European exchange-student team: speak Mandarin and it plots your pitch curve and calls the tone."
+  },
+  "metrics": [
+   [
+    "4",
+    {
+     "zh": "中文四聲，以 pitch 曲線形狀判斷",
+     "en": "Mandarin tones, judged from the pitch-curve shape"
+    }
+   ],
+   [
+    "rise · dip · fall",
+    {
+     "zh": "上升、先降後升、下降——聲調規則",
+     "en": "The tone rules: rising, dipping, falling"
+    }
+   ],
+   [
+    {
+     "zh": "即時回饋",
+     "en": "Live feedback"
+    },
+    {
+     "zh": "裝置螢幕顯示拼音、聲調與曲線",
+     "en": "Pinyin, tone, and curve shown on the device screen"
+    }
+   ]
+  ],
+  "body": [
+   {
+    "zh": "<strong>PinyinKing</strong> 是和<strong>中歐交換生團隊（Central European Alliance）</strong>跨國合作的嵌入式中文發音學習系統。對母語沒有聲調的學習者來說，中文四聲是最難跨過去的一關，所以我們把練習搬到一台隨身裝置上：螢幕顯示要唸的<strong>拼音</strong>，唸完馬上畫出你的 <strong>pitch 曲線</strong>，並判斷這一聲唸得對不對。",
+    "en": "<strong>PinyinKing</strong> is an embedded Mandarin pronunciation trainer built in cross-border collaboration with a <strong>Central European exchange-student team (the “Central European Alliance”)</strong>. For learners whose first language has no tones, Mandarin's four tones are the hardest hurdle — so we put the practice on a handheld device: the screen shows the <strong>pinyin</strong> to say, then immediately plots your <strong>pitch curve</strong> and judges whether the tone was right."
+   },
+   {
+    "zh": "判斷方式看的是<strong>曲線形狀</strong>：聲調就是 pitch 的走向——<strong>上升（rise）、先降後升（dip）、下降（fall）</strong>，用規則把錄到的曲線對到四聲。裝置端即時顯示拼音、聲調編號和曲線，學習者當場就能看到自己唸的跟目標差在哪。我在團隊裡負責<strong>中文發音資料</strong>：篩選錄音裡發音有問題的樣本，也提供自己的男性聲音作為參考樣本。",
+    "en": "The judging looks at the <strong>shape of the curve</strong>: a tone is just where the pitch goes — <strong>rising, dipping, or falling</strong> — and rules map the recorded curve onto the four tones. The device shows the pinyin, the tone number, and the curve in real time, so learners see on the spot how their attempt differs from the target. My part of the team work was the <strong>Mandarin pronunciation data</strong>: screening the recordings for samples with pronunciation problems and contributing my own voice as a male reference sample."
+   },
+   {
+    "zh": "專案最後在課堂上<strong>發表並 live demo</strong>：從演算法說明到現場拿裝置唸給大家聽，完整走了一遍。",
+    "en": "We wrapped up with a <strong>classroom presentation and live demo</strong> — from explaining the algorithm to picking up the device and pronouncing tones in front of the class."
+   }
+  ],
+  "archH": {
+   "zh": "發表與裝置",
+   "en": "Presentation & Device"
+  },
+  "archNote": {
+   "zh": "課堂發表與 live demo 影片、裝置特寫和團隊合照。",
+   "en": "The classroom presentation and live demo video, a close-up of the device, and the team."
+  },
+  "steps": [],
+  "figs": [
+   {
+    "video": "assets/pinyinking-demo.mp4",
+    "poster": "assets/pinyinking-poster.jpg",
+    "alt": {
+     "zh": "PinyinKing 課堂發表與 live demo 影片",
+     "en": "PinyinKing classroom presentation and live demo video"
+    },
+    "cap": {
+     "zh": "<b>課堂發表與 live demo</b> — 先講聲調判斷的想法（tone 就是 pitch 的形狀：rise、dip、fall），再現場用裝置示範唸拼音、看曲線。",
+     "en": "<b>Classroom presentation & live demo</b> — first the idea behind tone judging (a tone is the shape of the pitch: rise, dip, fall), then a live run on the device: say the pinyin, see the curve."
+    }
+   },
+   {
+    "src": "assets/images/pinyinking-device.jpg",
+    "alt": {
+     "zh": "兩台 PinyinKing 嵌入式裝置特寫：一台螢幕顯示拼音 mǎ，另一台顯示 Tone 4 與 pitch 曲線",
+     "en": "Close-up of two PinyinKing embedded devices: one screen shows the pinyin mǎ, the other shows Tone 4 with a pitch curve"
+    },
+    "w": 1200,
+    "h": 1600,
+    "cap": {
+     "zh": "<b>裝置特寫</b> — 左邊出題顯示拼音「mǎ」，右邊唸完顯示判斷結果「Tone 4」和 pitch 曲線，學習者當場對照。",
+     "en": "<b>Device close-up</b> — on the left, the prompt shows the pinyin “mǎ”; on the right, after speaking, it shows the judged “Tone 4” with the pitch curve to compare against."
+    }
+   },
+   {
+    "src": "assets/images/pinyinking-team.jpg",
+    "alt": {
+     "zh": "PinyinKing 團隊合照：陳立庭與四位中歐交換生隊友，其中一人手持裝置",
+     "en": "PinyinKing team photo: Li-Ting Chen with four Central European exchange-student teammates, one holding the device"
+    },
+    "w": 1206,
+    "h": 904,
+    "cap": {
+     "zh": "<b>跨國團隊</b> — 和中歐交換生一起開發，發表當天與裝置合照。",
+     "en": "<b>The cross-border team</b> — built together with Central European exchange students; photo with the device on presentation day."
+    }
+   },
+   {
+    "src": "assets/images/pinyinking-presentation.jpg",
+    "alt": {
+     "zh": "PinyinKing 課堂發表：投影片寫著 PinyinKing、Central European Alliance + Jackson，團隊在講台前",
+     "en": "PinyinKing classroom presentation: the slide reads PinyinKing, Central European Alliance + Jackson, with the team at the podium"
+    },
+    "w": 1206,
+    "h": 904,
+    "cap": {
+     "zh": "<b>課堂發表</b> — 投影片「PinyinKing / Central European Alliance + Jackson」，團隊一起上台報告。",
+     "en": "<b>Classroom presentation</b> — the “PinyinKing / Central European Alliance + Jackson” slide, presented together as a team."
+    }
+   }
+  ],
+  "tags": [
+   "Embedded Device",
+   "Pitch Curve",
+   "Tone Classification",
+   "Pinyin",
+   {
+    "zh": "跨國團隊合作",
+    "en": "Cross-Cultural Team"
+   }
+  ],
+  "priv": null,
+  "link": "",
+  "id": "pinyinking"
+ }
  ],
  "skills": [
   [
@@ -2777,6 +2906,7 @@ const PROJ = {
   aoi:      {name:{zh:'煞車卡鉗 AOI 瑕疵檢測',en:'AOI for Brake Caliper Defects'}, cover:'assets/cover-aoi.webp', fig:{zh:'測試集不良品漏檢 0 件',en:'0 defective parts missed on the test set'}},
   tangrade: {cover:'assets/cover-tangrade.webp', fig:{zh:'0.5 秒內在手機上出一題',en:'A new puzzle on the phone in under 0.5 s'}},
   px4:      {cover:'assets/cover-px4.webp', fig:{zh:'模擬與實機都驗證過',en:'Validated in simulation and on hardware'}},
+  pinyinking:{cover:'assets/cover-pinyinking.webp', fig:{zh:'唸出中文，裝置即時判斷聲調',en:'Speak Mandarin, the device calls your tone'}},
 };
 /* 志工列表用的短標題和小字，點進去仍是完整名稱。順序和 D.vol 相同 */
 const VOL_SHORT = [
@@ -3070,7 +3200,7 @@ function openProj(id){
   openPage(short(p),`${sub?`<p class="sb">${sub}</p>`:''}${same?fig(p.figs[0]):`<img class="cvr" src="${PROJ[id].cover}" width="1280" height="800" alt="">`}<p class="lead">${t(p.hl)}</p>
     ${p.metrics.length?`<div class="nums">${p.metrics.map(([b,s])=>`<div><b>${t(b)}</b><span>${t(s)}</span></div>`).join('')}</div>`:''}
     <div class="copy">${p.body.map(b=>`<p>${t(b)}</p>`).join('')}</div>
-    <dl class="meta"><div><dt>${t(UI.tech)}</dt><dd>${p.tags.map(y=>nb(t(y))).join(sep())}</dd></div><div><dt>${t(UI.code)}</dt><dd>${p.priv?t(p.priv)+'<br>':''}<a href="${p.link}" target="_blank" rel="noopener noreferrer">${t(p.priv?UI.repo:UI.repoOpen)}</a></dd></div></dl>
+    <dl class="meta"><div><dt>${t(UI.tech)}</dt><dd>${p.tags.map(y=>nb(t(y))).join(sep())}</dd></div>${p.link||p.priv?`<div><dt>${t(UI.code)}</dt><dd>${p.priv?t(p.priv)+(p.link?'<br>':''):''}${p.link?`<a href="${p.link}" target="_blank" rel="noopener noreferrer">${t(p.priv?UI.repo:UI.repoOpen)}</a>`:''}</dd></div>`:''}</dl>
     ${rest.map(f=>fig(f)).join('')}`, nextBtn(UI.nextP,`data-proj="${q.id}"`,PROJ[q.id].cover,short(q)));
 }
 function openVol(i){

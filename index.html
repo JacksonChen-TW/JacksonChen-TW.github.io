@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kEzM21nrmLz7LHSfVRcKcY38gWxLozX6AlKGTXbqiho='; script-src-attr 'none'; style-src 'sha256-x/TPQQDxWeROf0ELDQ+i69O/U/lHIiRpFaVpVdBdwWw='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kEzM21nrmLz7LHSfVRcKcY38gWxLozX6AlKGTXbqiho='; script-src-attr 'none'; style-src 'sha256-gmimBQnCq0gRz0M1qdt45KSXzVpId2ChkUkudIDMT5I='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -51,7 +51,8 @@ h2{font-size:clamp(28px,2.7vw,38px);line-height:1.45;letter-spacing:.08em}
 h3{font-size:clamp(19px,1.55vw,22px);line-height:1.6;letter-spacing:.05em}
 :lang(en) h2{letter-spacing:0;line-height:1.3}
 :lang(en) h3{letter-spacing:0;line-height:1.42}
-p,li,dd{text-wrap:pretty}
+p,li,dd{text-wrap:wrap}
+:lang(zh) :is(.say,.about .q,.job li,.def dd,#contact .q){text-align:justify;text-justify:inter-character}
 strong{font-weight:inherit}
 .nb{white-space:nowrap}
 small,.s{font-size:14px;line-height:1.75}
@@ -60,7 +61,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 a{color:inherit}
 .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 :focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:2px}
-.w{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.w{width:100%;max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
 .sec{padding:var(--sec) 0 0}
 .q{color:var(--soft)}
 /* 所有段落共用同一條左側標題欄，內容都從同一個位置開始 */
@@ -114,13 +115,13 @@ a{color:inherit}
 .soc a{width:44px;height:44px;display:grid;place-items:center;color:var(--soft);transition:color .25s}
 .soc a:hover{color:var(--green)}.soc svg{width:20px;height:20px;fill:currentColor}.soc .i{width:23px;height:23px;fill:none}
 .foc{margin-top:clamp(36px,4vw,56px)}
-.job.solo{grid-template-columns:minmax(0,1fr)}.job.solo>div{max-width:calc(100% - clamp(220px,22vw,300px) - clamp(28px,4vw,64px))}
+.job.solo{grid-template-columns:minmax(0,1fr)}.job.solo>div{max-width:calc(100% - clamp(220px,22vw,300px) - clamp(28px,4vw,64px));margin-inline:auto}
 .tg{margin-top:12px;font-size:14px;color:var(--soft)}.job a.link{display:inline-block;margin-top:14px}
 #collaboration .shot img{object-position:50% 14%}
 
 .say{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.95vw,27px);line-height:2;letter-spacing:.05em}
 :lang(en) .say{letter-spacing:0;line-height:1.65}
-.about .q{margin-top:28px;max-width:44em}
+.about .q{margin-top:28px;max-width:44em;margin-inline:auto}
 .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:28px;margin-top:clamp(44px,5vw,72px)}
 .facts dt{font-size:14px;line-height:1.7;color:var(--soft)}
 .facts dd{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.7vw,38px);line-height:1.4;letter-spacing:.02em}
@@ -186,7 +187,7 @@ a.aw{text-decoration:none}.aw .ext{color:var(--green);font-size:.875em;white-spa
 .mid{margin-top:40px;display:flex;justify-content:center}
 
 .end{margin-top:var(--sec);background:var(--mat);padding:clamp(72px,8vw,120px) 0}
-.end .q{max-width:36em}
+.end .q{max-width:36em;margin-inline:auto}
 .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:20px 34px;margin-top:30px}
 .mailrow a{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.4vw,32px);line-height:1.6;letter-spacing:.01em}
 .foot{background:var(--deep);color:#E4EAE5;padding:clamp(48px,5vw,72px) 0 26px}
@@ -237,7 +238,7 @@ dialog[open]::backdrop{opacity:1}
 .fg>button.dk{background:#0b0b0b}
 .fg img{width:100%;height:auto;max-height:560px;object-fit:contain}
 .fg figcaption,.art li,.art .copy p{text-wrap:pretty}
-.fg figcaption{font-size:14px;line-height:1.65;color:var(--soft);margin-top:10px;max-width:46em}
+.fg figcaption{font-size:14px;line-height:1.65;color:var(--soft);margin-top:10px;max-width:46em;margin-inline:auto}
 .fg figcaption b{display:block;color:var(--ink);font-weight:500;font-size:15px}
 .vp .fg img{max-height:none;aspect-ratio:var(--r,auto);object-fit:cover}
 @media (min-width:640px){.vp .fg img{aspect-ratio:3/2}}

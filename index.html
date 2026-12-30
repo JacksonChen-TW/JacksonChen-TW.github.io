@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-DzbMRIH7qX4d1uaNjbrJsMI+1UX+MorP3ozai94IwKU='; script-src-attr 'none'; style-src 'sha256-lBJcbgPIwWa5cvKiDsvAS4aD7g1Wq4sd+NkTpb1wtEs='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-4JH7HDWH0Eqv0oqvVlaKVHXSJ53W+XCTJnn91Hz6t88='; script-src-attr 'none'; style-src 'sha256-lBJcbgPIwWa5cvKiDsvAS4aD7g1Wq4sd+NkTpb1wtEs='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -3089,8 +3089,8 @@ const AW_LINK = {
   '3-0':['https://mainalumni.ntust.edu.tw/news/435','官方報導','Official report'],
 };
 const award = g => D.honors[g].it.map(([y,a,b,pill],i)=>{const pr=pics((PROOF[g]||[])[i]||[]), [m,x]=parts(g,t(a)), sub=[x,t(pill)].filter(Boolean).join(sep()), inner=`<span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}</span>`, lk=AW_LINK[g+'-'+i];
-  if(g===3&&i===5) return `<a class="aw" href="https://www.ky437.org.tw/page3.html" target="_blank" rel="noopener noreferrer">${inner}<span class="ext">${lang==='zh'?'官方名單':'Official list'} ↗</span></a>`;
-  if(lk&&pr.length) return `<div class="aw"><span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}<a class="ext" href="${lk[0]}" target="_blank" rel="noopener noreferrer">${lang==='zh'?lk[1]:lk[2]} ↗</a></span><button class="awpic" type="button" data-pics="${pr.map(p=>p.src).join(' ')}" aria-label="${attr(UI.zoom)}${attr(pr[0].cap)}"><img src="${thumb(pr[0].src)}" width="96" height="96" alt="" loading="lazy" decoding="async"></button></div>`;
+  if(g===3&&i===5) return `<a class="aw" href="https://www.ky437.org.tw/page3.html" target="_blank" rel="noopener noreferrer">${inner}<span class="ext">${lang==='zh'?'官方名單':'Official list'}</span></a>`;
+  if(lk&&pr.length) return `<div class="aw"><span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}<a class="ext" href="${lk[0]}" target="_blank" rel="noopener noreferrer">${lang==='zh'?lk[1]:lk[2]}</a></span><button class="awpic" type="button" data-pics="${pr.map(p=>p.src).join(' ')}" aria-label="${attr(UI.zoom)}${attr(pr[0].cap)}"><img src="${thumb(pr[0].src)}" width="96" height="96" alt="" loading="lazy" decoding="async"></button></div>`;
   return pr.length?`<button class="aw" type="button" data-pics="${pr.map(p=>p.src).join(' ')}">${inner}<img src="${thumb(pr[0].src)}" width="96" height="96" alt="" loading="lazy" decoding="async"></button>`:`<p class="aw">${inner}</p>`}).join('');
 
 function render(){

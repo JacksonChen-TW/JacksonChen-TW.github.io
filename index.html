@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kEzM21nrmLz7LHSfVRcKcY38gWxLozX6AlKGTXbqiho='; script-src-attr 'none'; style-src 'sha256-x/TPQQDxWeROf0ELDQ+i69O/U/lHIiRpFaVpVdBdwWw='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-7Q/PsqMZLJNIsV8KXMTEhonflW6RZsR1iH7811qLm9s='; script-src-attr 'none'; style-src 'sha256-4VB9tE/hbW6xC7B+XrqVYheBYncGwK0MxsnXljmn8hc='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -242,9 +242,11 @@ dialog[open]::backdrop{opacity:1}
 .vp .fg img{max-height:none;aspect-ratio:var(--r,auto);object-fit:cover}
 @media (min-width:640px){.vp .fg img{aspect-ratio:3/2}}
 .nums div>span{text-wrap:pretty}
-/* PinyinKing 指標是詞組不是數字：大字可換行、說明留間距，手機改單欄堆疊避免擠窄 */
-.nums-wide b{white-space:normal;font-size:clamp(20px,2vw,26px);line-height:1.35}
-.nums-wide div>span{margin-top:6px;line-height:1.65}
+/* PinyinKing 指標是詞組不是數字：三項做成一致卡片，標題與說明層級分明、不留大片空白 */
+.nums-wide{gap:14px;align-items:stretch}
+.nums.nums-wide>div{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:3px}
+.nums-wide b{white-space:normal;font-size:clamp(21px,2vw,25px);line-height:1.35}
+.nums-wide div>span{margin-top:0;font-size:14px;line-height:1.65}
 .vid img,.fg video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none}
 .fg video{background:#000;border-radius:3px;object-fit:contain}
 .vid span{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(250,251,248,.95);color:var(--green);transition:scale .3s var(--e)}
@@ -446,10 +448,10 @@ dialog[open]::backdrop{opacity:1}
   /* 數字欄寬跟著最長的數字走，不會疊到說明 */
   .nums{grid-template-columns:max-content minmax(0,1fr);gap:14px 18px;padding:18px 0;align-items:center}
   .nums div{display:contents}
-  .nums-wide{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 0;align-items:start}
-  .nums-wide div{display:block}
-  .nums-wide b{font-size:24px}
-  .nums-wide div>span{margin-top:4px;font-size:14.5px;line-height:1.65}
+  .nums-wide{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0}
+  .nums.nums-wide>div{padding:16px 18px;gap:6px}
+  .nums-wide b{font-size:22px}
+  .nums-wide div>span{font-size:14.5px;line-height:1.65}
   .art{gap:22px}.sb{margin-top:-16px;font-size:14px}.meta>div{grid-template-columns:5.5em minmax(0,1fr)}
   .wall{--g:6px}
   /* 證書：一次看一張，左右滑 */
@@ -1225,10 +1227,13 @@ const D = {
   },
   "metrics": [
    [
-    "4",
     {
-     "zh": "中文四聲，以 pitch 曲線形狀判斷",
-     "en": "Mandarin tones, judged from the pitch-curve shape"
+     "zh": "4 種聲調",
+     "en": "4 tones"
+    },
+    {
+     "zh": "以 pitch 曲線形狀判斷",
+     "en": "Judged from the pitch-curve shape"
     }
    ],
    [

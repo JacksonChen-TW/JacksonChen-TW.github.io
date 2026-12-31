@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kEzM21nrmLz7LHSfVRcKcY38gWxLozX6AlKGTXbqiho='; script-src-attr 'none'; style-src 'sha256-YROLZWj1Fe9NQ/wDfwZ3mplw/hG7qj/MK4PGxk9iNOk='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-HD4u4LrnVmRB7OzMC1K36Y4Yctljuyq8+ec0xBJRruE='; script-src-attr 'none'; style-src 'sha256-gRxSi7pgi1ja2Wq7rHRYgtOxU+QYVTqmuxGSaInOBcA='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -189,7 +189,7 @@ a.aw{text-decoration:none}.aw .ext{color:var(--green);font-size:.875em;white-spa
 .mid{margin-top:40px;display:flex;justify-content:center}
 
 .end{margin-top:var(--sec);background:var(--mat);padding:clamp(72px,8vw,120px) 0}
-.end .q{max-width:36em;margin-inline:auto}
+.end .q{max-width:36em;margin-inline:0}
 .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:20px 34px;margin-top:30px}
 .mailrow a{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.4vw,32px);line-height:1.6;letter-spacing:.01em}
 .foot{background:var(--deep);color:#E4EAE5;padding:clamp(48px,5vw,72px) 0 26px}
@@ -329,14 +329,14 @@ dialog[open]::backdrop{opacity:1}
 .mo .a.go-in{--t:var(--d,0s)}
 /* 標題：字距收攏 */
 .mo .a-head{opacity:0;letter-spacing:.3em;white-space:nowrap}.mo:lang(en) .a-head{letter-spacing:.14em}
-.mo .a-head.go-in{opacity:1;letter-spacing:.06em;transition:opacity .7s,letter-spacing 1.2s var(--e)}
+.mo .a-head.go-in{opacity:1;letter-spacing:.06em;transition:opacity .35s,letter-spacing .4s var(--e)}
 .mo:lang(en) .a-head.go-in{letter-spacing:0}
 /* 說明：淡入 */
-.mo .a-fade{opacity:0;translate:0 calc(var(--s,1)*10px)}.mo .a-fade.go-in{opacity:1;translate:0;transition:opacity .9s var(--t),translate .9s var(--e) var(--t)}
+.mo .a-fade{opacity:0;translate:0 calc(var(--s,1)*10px)}.mo .a-fade.go-in{opacity:1;translate:0;transition:opacity .4s var(--t),translate .4s var(--e) var(--t)}
 .mo .a-wipe{clip-path:inset(0 0 100% 0 round 3px)}.mo .a-wipe>img{scale:1.1}
-.mo .a-wipe.go-in{clip-path:inset(0 round 3px);transition:clip-path 1.1s cubic-bezier(.7,0,.15,1)}.mo .a-wipe.go-in>img{scale:1;transition:scale 1.5s var(--e)}
+.mo .a-wipe.go-in{clip-path:inset(0 round 3px);transition:clip-path .4s cubic-bezier(.7,0,.15,1)}.mo .a-wipe.go-in>img{scale:1;transition:scale .4s var(--e)}
 /* 圖說：升起 */
-.mo .a-rise{opacity:0;translate:0 calc(var(--s,1)*26px)}.mo .a-rise.go-in{opacity:1;translate:0;transition:opacity .7s var(--t),translate .9s var(--e) var(--t)}
+.mo .a-rise{opacity:0;translate:0 calc(var(--s,1)*26px)}.mo .a-rise.go-in{opacity:1;translate:0;transition:opacity .35s var(--t),translate .4s var(--e) var(--t)}
 /* 成績：滾動 */
 .mo .a-roll dt{opacity:0}.mo .a-roll.go-in dt{opacity:1;transition:opacity .8s .5s}
 .mo .a-roll dd{opacity:0}.mo .a-roll.go-in dd{opacity:1;transition:opacity .4s var(--t)}
@@ -370,20 +370,20 @@ dialog[open]::backdrop{opacity:1}
 .mo .wd{display:inline}.mo .a-words .wd{opacity:0;position:relative;top:0}
 .mo .a-words.go-in .wd{opacity:1;transition:opacity .6s calc(var(--i)*70ms)}
 /* 分隔線 */
-.mo .a-rule::before{transform:scaleX(0)}.mo .a-rule.go-in::before{transform:none;transition:transform 1.3s var(--e)}
+.mo .a-rule::before{transform:scaleX(0)}.mo .a-rule.go-in::before{transform:none;transition:transform .4s var(--e)}
 /* 榮譽：獎狀翻過來 */
 .mo .a-card>span{opacity:0}.mo .a-card.go-in>span{opacity:1;transition:opacity .8s var(--t)}
 .mo .a-card img{transform:perspective(260px) rotateY(-100deg);opacity:0}
 .mo .a-card.go-in img{transform:none;opacity:1;transition:transform .95s cubic-bezier(.3,1.5,.5,1) calc(var(--t) + .15s),opacity .2s calc(var(--t) + .15s),scale .4s}
 /* 志工：圓形打開 */
-.mo .a-iris .cv{clip-path:circle(0 at 50% 58%)}.mo .a-iris.go-in .cv{clip-path:circle(78% at 50% 58%);transition:clip-path 1.25s cubic-bezier(.6,0,.2,1) var(--t)}
+.mo .a-iris .cv{clip-path:circle(0 at 50% 58%)}.mo .a-iris.go-in .cv{clip-path:circle(78% at 50% 58%);transition:clip-path .4s cubic-bezier(.6,0,.2,1) var(--t)}
 /* 照片：一張張放下 */
 .mo .a-drop{opacity:0;scale:1.22;rotate:var(--r)}
 .mo .a-drop.go-in{opacity:1;scale:1;rotate:0deg;transition:opacity .35s var(--t),scale .75s cubic-bezier(.25,1,.4,1) var(--t),rotate .85s cubic-bezier(.25,1,.4,1) var(--t)}
 /* 聯絡 */
 .mo .big .ch i{opacity:0;filter:blur(8px)}
-.mo .big.go-in .ch i{opacity:1;filter:none;transition:opacity .6s calc(var(--i)*50ms),filter .8s calc(var(--i)*50ms)}
-.mo .a-under{background-size:0 1px}.mo .a-under.go-in{background-size:100% 1px;transition:background-size 1.3s cubic-bezier(.7,0,.2,1) .45s}
+.mo .big.go-in .ch i{opacity:1;filter:none;transition:opacity .3s calc(var(--i)*18ms),filter .35s calc(var(--i)*18ms)}
+.mo .a-under{background-size:0 1px}.mo .a-under.go-in{background-size:100% 1px;transition:background-size .4s cubic-bezier(.7,0,.2,1) .15s}
 /* 切換語言時不重播 */
 .again .hero *{animation:none!important}
 .sift::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
@@ -517,6 +517,13 @@ dialog[open]::backdrop{opacity:1}
 @media (prefers-color-scheme:dark) and (hover:hover){
   :root:not([data-theme="light"]) .btn:hover{background:#386E56}
 }
+
+/* 健檢修正：專案最後一張置中平衡、標籤齊平、義診照片不裁頭、深色淺底圖降亮 */
+@media (min-width:640px){.works .work:last-child{grid-column:1/-1;width:calc(50% - clamp(12px,1.4vw,20px));justify-self:center}}
+.work .fig{margin-top:auto;padding-top:12px}
+.vols button:first-child .shot img{object-position:50% 0%}
+:root[data-theme="dark"] .work .pic img{filter:brightness(.88)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work .pic img{filter:brightness(.88)}}
 </style>
 </head>
 <body>
@@ -1349,7 +1356,7 @@ const D = {
   [
    {
     "zh": "程式語言",
-    "en": "Languages"
+    "en": "Programming Languages"
    },
    [
     "C",
@@ -3038,7 +3045,7 @@ const UI = {
   about:{zh:'關於',en:'About'}, projects:{zh:'專案',en:'Projects'}, experience:{zh:'經歷',en:'Experience'}, honors:{zh:'榮譽',en:'Honors'}, photos:{zh:'照片',en:'Photos'}, contact:{zh:'聯絡',en:'Contact'}, skills:{zh:'技能',en:'Skills'}, vol:{zh:'志工與幹部',en:'Volunteering'},
   rank:{zh:'系排名',en:'Class rank'}, gpa:{zh:'GPA（滿分 4.30）',en:'GPA out of 4.30'}, youth:{zh:'院傑出青年',en:'Outstanding Youth'}, grad:{zh:'預計畢業',en:'Graduation'}, first:{zh:'第一',en:'1st'},
   place:{zh:'台北',en:'Taipei, Taiwan'}, sections:{zh:'頁面章節',en:'Sections'}, links:{zh:'相關連結',en:'Links'}, top:{zh:'回到頂部',en:'Back to top'},
-  train:{zh:'訓練',en:'Training'}, lang:{zh:'語言',en:'Languages'}, langs:{zh:'中文（母語）、英文（專業工作溝通能力）',en:'Mandarin (native), English (professional working proficiency)'},
+  train:{zh:'訓練',en:'Training'}, lang:{zh:'語言',en:'Spoken Languages'}, langs:{zh:'中文（母語）、英文（專業工作溝通能力）',en:'Mandarin (native), English (professional working proficiency)'},
   sch:{zh:'2024 到 2026 年共 {n} 項獎學金。點名稱可以看獎狀和頒獎照片。',en:'{n} scholarships from 2024 to 2026. Select a name to see the certificate or ceremony photo.'}, aca:{zh:'學術',en:'Academic'},
   all:{zh:'全部',en:'All'}, fsch:{zh:'獎學金',en:'Scholarships'}, travel:{zh:'旅遊與興趣',en:'Travel and hobbies'}, more:{zh:'顯示全部 {n} 張',en:'Show all {n} photos'}, less:{zh:'收起',en:'Show fewer'}, back:{zh:'返回',en:'Back'},
   copy:{zh:'複製 Email',en:'Copy email'}, copied:{zh:'已複製 ',en:'Copied '}, nocopy:{zh:'無法自動複製，請手動選取：',en:'Could not copy. Select it by hand: '},
@@ -3101,7 +3108,7 @@ const AW_LINK = {
   '3-0':['https://mainalumni.ntust.edu.tw/news/435','官方報導','Official report'],
 };
 const award = g => D.honors[g].it.map(([y,a,b,pill],i)=>{const pr=pics((PROOF[g]||[])[i]||[]), [m,x]=parts(g,t(a)), sub=[x,t(pill)].filter(Boolean).join(sep()), inner=`<span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}</span>`, lk=AW_LINK[g+'-'+i];
-  if(g===3&&i===5) return `<a class="aw" href="https://www.ky437.org.tw/page3.html" target="_blank" rel="noopener noreferrer">${inner}<span class="ext">${lang==='zh'?'官方名單':'Official list'}</span></a>`;
+  if(g===3&&i===5) return `<div class="aw"><span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}<a class="ext" href="https://www.ky437.org.tw/page3.html" target="_blank" rel="noopener noreferrer">${lang==='zh'?'官方名單':'Official list'}</a></span></div>`;
   if(lk&&pr.length) return `<div class="aw"><span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}<a class="ext" href="${lk[0]}" target="_blank" rel="noopener noreferrer">${lang==='zh'?lk[1]:lk[2]}</a></span><button class="awpic" type="button" data-pics="${pr.map(p=>p.src).join(' ')}" aria-label="${attr(UI.zoom)}${attr(pr[0].cap)}"><img src="${thumb(pr[0].src)}" width="96" height="96" alt="" loading="lazy" decoding="async"></button></div>`;
   return pr.length?`<button class="aw" type="button" data-pics="${pr.map(p=>p.src).join(' ')}">${inner}<img src="${thumb(pr[0].src)}" width="96" height="96" alt="" loading="lazy" decoding="async"></button>`:`<p class="aw">${inner}</p>`}).join('');
 
@@ -3119,7 +3126,7 @@ function render(){
   </section>
   <section class="sec about" id="about"><div class="w split"><h2>${t(UI.about)}</h2>
     <div><p class="say ink"><span class="vh">${attr(D.lede)}</span><span aria-hidden="true">${inkWords(t(D.lede))}</span></p>${D.about.map(x=>`<p class="q">${t(x)}</p>`).join('')}
-    <dl class="facts"><div><dt>${t(UI.rank)}</dt><dd>${t(UI.first)}</dd></div><div><dt>${t(UI.gpa)}</dt><dd>${roll('3.96')}</dd></div><div><dt>${t(UI.youth)}</dt><dd>${roll('2026')}</dd></div><div><dt>${t(UI.grad)}</dt><dd>${roll('2028')}</dd></div></dl>
+    <dl class="facts"><div><dt>${t(UI.rank)}</dt><dd>${t(UI.first)}</dd></div><div><dt>${t(UI.gpa)}</dt><dd>3.96</dd></div><div><dt>${t(UI.youth)}</dt><dd>2026</dd></div><div><dt>${t(UI.grad)}</dt><dd>2028</dd></div></dl>
     <dl class="def foc">${D.focus.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('')}</dl></div>
   </div></section>
   <section class="sec" id="experience"><div class="w split"><div><h2>${t(UI.experience)}</h2><p class="lede">${t(D.expIntro)}</p></div>

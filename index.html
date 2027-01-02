@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-tft47SabH2/qB8VNxmlCUTETD8oGAimkui2ppBRYtAg='; script-src-attr 'none'; style-src 'sha256-sFq9XolPhk59jyjGbLmHU27RakmQmVG6+rROZqP+rJw='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-Yna+wJyr8440MXgtcN76pFfYWo6tWLsIGRGGWq8NbgM='; script-src-attr 'none'; style-src 'sha256-sFq9XolPhk59jyjGbLmHU27RakmQmVG6+rROZqP+rJw='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -1253,226 +1253,226 @@ const D = {
    "link": "https://github.com/JacksonChen-TW/px4-ros2-vla-bridge",
    "id": "px4"
   },
- {
-  "kind": {
-   "zh": "跨國研發 / 嵌入式系統",
-   "en": "INTERNATIONAL R&D / EMBEDDED SYSTEMS"
-  },
-  "title": {
-   "zh": "PinyinKing — 嵌入式中文發音學習系統",
-   "en": "PinyinKing — Embedded Mandarin Pronunciation Trainer"
-  },
-  "hl": {
-   "zh": "和中歐交換生團隊一起做的嵌入式裝置：唸出中文，螢幕即時畫出 pitch 曲線並判斷聲調。",
-   "en": "An embedded device built with a Central European exchange-student team: speak Mandarin and it plots your pitch curve and calls the tone."
-  },
-  "metrics": [
-   [
-    "4",
+  {
+   "kind": {
+    "zh": "跨國研發 / 嵌入式系統",
+    "en": "INTERNATIONAL R&D / EMBEDDED SYSTEMS"
+   },
+   "title": {
+    "zh": "PinyinKing — 嵌入式中文發音學習系統",
+    "en": "PinyinKing — Embedded Mandarin Pronunciation Trainer"
+   },
+   "hl": {
+    "zh": "和中歐交換生團隊一起做的嵌入式裝置：唸出中文，螢幕即時畫出 pitch 曲線並判斷聲調。",
+    "en": "An embedded device built with a Central European exchange-student team: speak Mandarin and it plots your pitch curve and calls the tone."
+   },
+   "metrics": [
+    [
+     "4",
+     {
+      "zh": "中文四聲，以 pitch 曲線形狀判斷",
+      "en": "Mandarin tones, judged from the pitch-curve shape"
+     }
+    ],
+    [
+     "rise · dip · fall",
+     {
+      "zh": "上升、先降後升、下降——聲調規則",
+      "en": "The tone rules: rising, dipping, falling"
+     }
+    ],
+    [
+     {
+      "zh": "即時回饋",
+      "en": "Live feedback"
+     },
+     {
+      "zh": "裝置螢幕顯示拼音、聲調與曲線",
+      "en": "Pinyin, tone, and curve shown on the device screen"
+     }
+    ]
+   ],
+   "body": [
     {
-     "zh": "中文四聲，以 pitch 曲線形狀判斷",
-     "en": "Mandarin tones, judged from the pitch-curve shape"
+     "zh": "<strong>PinyinKing</strong> 是和<strong>中歐交換生團隊（Central European Alliance）</strong>跨國合作的嵌入式中文發音學習系統。對母語沒有聲調的學習者來說，中文四聲是最難跨過去的一關，所以我們把練習搬到一台隨身裝置上：螢幕顯示要唸的<strong>拼音</strong>，唸完馬上畫出你的 <strong>pitch 曲線</strong>，並判斷這一聲唸得對不對。",
+     "en": "<strong>PinyinKing</strong> is an embedded Mandarin pronunciation trainer built in cross-border collaboration with a <strong>Central European exchange-student team (the “Central European Alliance”)</strong>. For learners whose first language has no tones, Mandarin's four tones are the hardest hurdle — so we put the practice on a handheld device: the screen shows the <strong>pinyin</strong> to say, then immediately plots your <strong>pitch curve</strong> and judges whether the tone was right."
+    },
+    {
+     "zh": "判斷方式看的是<strong>曲線形狀</strong>：聲調就是 pitch 的走向——<strong>上升（rise）、先降後升（dip）、下降（fall）</strong>，用規則把錄到的曲線對到四聲。裝置端即時顯示拼音、聲調編號和曲線，學習者當場就能看到自己唸的跟目標差在哪。我在團隊裡負責<strong>中文發音資料</strong>：篩選錄音裡發音有問題的樣本，也提供自己的男性聲音作為參考樣本。",
+     "en": "The judging looks at the <strong>shape of the curve</strong>: a tone is just where the pitch goes — <strong>rising, dipping, or falling</strong> — and rules map the recorded curve onto the four tones. The device shows the pinyin, the tone number, and the curve in real time, so learners see on the spot how their attempt differs from the target. My part of the team work was the <strong>Mandarin pronunciation data</strong>: screening the recordings for samples with pronunciation problems and contributing my own voice as a male reference sample."
+    },
+    {
+     "zh": "專案最後在課堂上<strong>發表並 live demo</strong>：從演算法說明到現場拿裝置唸給大家聽，完整走了一遍。",
+     "en": "We wrapped up with a <strong>classroom presentation and live demo</strong> — from explaining the algorithm to picking up the device and pronouncing tones in front of the class."
     }
    ],
-   [
-    "rise · dip · fall",
+   "archH": {
+    "zh": "發表與裝置",
+    "en": "Presentation & Device"
+   },
+   "archNote": {
+    "zh": "課堂發表與 live demo 影片、裝置特寫和團隊合照。",
+    "en": "The classroom presentation and live demo video, a close-up of the device, and the team."
+   },
+   "steps": [],
+   "figs": [
     {
-     "zh": "上升、先降後升、下降——聲調規則",
-     "en": "The tone rules: rising, dipping, falling"
+     "video": "assets/pinyinking-demo.mp4",
+     "poster": "assets/pinyinking-poster.jpg",
+     "alt": {
+      "zh": "PinyinKing 課堂發表與 live demo 影片",
+      "en": "PinyinKing classroom presentation and live demo video"
+     },
+     "cap": {
+      "zh": "<b>課堂發表與 live demo</b> — 先講聲調判斷的想法（tone 就是 pitch 的形狀：rise、dip、fall），再現場用裝置示範唸拼音、看曲線。",
+      "en": "<b>Classroom presentation & live demo</b> — first the idea behind tone judging (a tone is the shape of the pitch: rise, dip, fall), then a live run on the device: say the pinyin, see the curve."
+     }
+    },
+    {
+     "src": "assets/images/pinyinking-device.jpg",
+     "alt": {
+      "zh": "兩台 PinyinKing 嵌入式裝置特寫：一台螢幕顯示拼音 mǎ，另一台顯示 Tone 4 與 pitch 曲線",
+      "en": "Close-up of two PinyinKing embedded devices: one screen shows the pinyin mǎ, the other shows Tone 4 with a pitch curve"
+     },
+     "w": 1200,
+     "h": 1600,
+     "cap": {
+      "zh": "<b>裝置特寫</b> — 左邊出題顯示拼音「mǎ」，右邊唸完顯示判斷結果「Tone 4」和 pitch 曲線，學習者當場對照。",
+      "en": "<b>Device close-up</b> — on the left, the prompt shows the pinyin “mǎ”; on the right, after speaking, it shows the judged “Tone 4” with the pitch curve to compare against."
+     }
+    },
+    {
+     "src": "assets/images/pinyinking-team.jpg",
+     "alt": {
+      "zh": "PinyinKing 團隊合照：陳立庭與四位中歐交換生隊友，其中一人手持裝置",
+      "en": "PinyinKing team photo: Li-Ting Chen with four Central European exchange-student teammates, one holding the device"
+     },
+     "w": 1206,
+     "h": 904,
+     "cap": {
+      "zh": "<b>跨國團隊</b> — 和中歐交換生一起開發，發表當天與裝置合照。",
+      "en": "<b>The cross-border team</b> — built together with Central European exchange students; photo with the device on presentation day."
+     }
+    },
+    {
+     "src": "assets/images/pinyinking-presentation.jpg",
+     "alt": {
+      "zh": "PinyinKing 課堂發表：投影片寫著 PinyinKing、Central European Alliance + Jackson，團隊在講台前",
+      "en": "PinyinKing classroom presentation: the slide reads PinyinKing, Central European Alliance + Jackson, with the team at the podium"
+     },
+     "w": 1206,
+     "h": 904,
+     "cap": {
+      "zh": "<b>課堂發表</b> — 投影片「PinyinKing / Central European Alliance + Jackson」，團隊一起上台報告。",
+      "en": "<b>Classroom presentation</b> — the “PinyinKing / Central European Alliance + Jackson” slide, presented together as a team."
+     }
     }
    ],
-   [
+   "tags": [
+    "Embedded Device",
+    "Pitch Curve",
+    "Tone Classification",
+    "Pinyin",
     {
-     "zh": "即時回饋",
-     "en": "Live feedback"
-    },
-    {
-     "zh": "裝置螢幕顯示拼音、聲調與曲線",
-     "en": "Pinyin, tone, and curve shown on the device screen"
-    }
-   ]
-  ],
-  "body": [
-   {
-    "zh": "<strong>PinyinKing</strong> 是和<strong>中歐交換生團隊（Central European Alliance）</strong>跨國合作的嵌入式中文發音學習系統。對母語沒有聲調的學習者來說，中文四聲是最難跨過去的一關，所以我們把練習搬到一台隨身裝置上：螢幕顯示要唸的<strong>拼音</strong>，唸完馬上畫出你的 <strong>pitch 曲線</strong>，並判斷這一聲唸得對不對。",
-    "en": "<strong>PinyinKing</strong> is an embedded Mandarin pronunciation trainer built in cross-border collaboration with a <strong>Central European exchange-student team (the “Central European Alliance”)</strong>. For learners whose first language has no tones, Mandarin's four tones are the hardest hurdle — so we put the practice on a handheld device: the screen shows the <strong>pinyin</strong> to say, then immediately plots your <strong>pitch curve</strong> and judges whether the tone was right."
-   },
-   {
-    "zh": "判斷方式看的是<strong>曲線形狀</strong>：聲調就是 pitch 的走向——<strong>上升（rise）、先降後升（dip）、下降（fall）</strong>，用規則把錄到的曲線對到四聲。裝置端即時顯示拼音、聲調編號和曲線，學習者當場就能看到自己唸的跟目標差在哪。我在團隊裡負責<strong>中文發音資料</strong>：篩選錄音裡發音有問題的樣本，也提供自己的男性聲音作為參考樣本。",
-    "en": "The judging looks at the <strong>shape of the curve</strong>: a tone is just where the pitch goes — <strong>rising, dipping, or falling</strong> — and rules map the recorded curve onto the four tones. The device shows the pinyin, the tone number, and the curve in real time, so learners see on the spot how their attempt differs from the target. My part of the team work was the <strong>Mandarin pronunciation data</strong>: screening the recordings for samples with pronunciation problems and contributing my own voice as a male reference sample."
-   },
-   {
-    "zh": "專案最後在課堂上<strong>發表並 live demo</strong>：從演算法說明到現場拿裝置唸給大家聽，完整走了一遍。",
-    "en": "We wrapped up with a <strong>classroom presentation and live demo</strong> — from explaining the algorithm to picking up the device and pronouncing tones in front of the class."
-   }
-  ],
-  "archH": {
-   "zh": "發表與裝置",
-   "en": "Presentation & Device"
-  },
-  "archNote": {
-   "zh": "課堂發表與 live demo 影片、裝置特寫和團隊合照。",
-   "en": "The classroom presentation and live demo video, a close-up of the device, and the team."
-  },
-  "steps": [],
-  "figs": [
-   {
-    "video": "assets/pinyinking-demo.mp4",
-    "poster": "assets/pinyinking-poster.jpg",
-    "alt": {
-     "zh": "PinyinKing 課堂發表與 live demo 影片",
-     "en": "PinyinKing classroom presentation and live demo video"
-    },
-    "cap": {
-     "zh": "<b>課堂發表與 live demo</b> — 先講聲調判斷的想法（tone 就是 pitch 的形狀：rise、dip、fall），再現場用裝置示範唸拼音、看曲線。",
-     "en": "<b>Classroom presentation & live demo</b> — first the idea behind tone judging (a tone is the shape of the pitch: rise, dip, fall), then a live run on the device: say the pinyin, see the curve."
-    }
-   },
-   {
-    "src": "assets/images/pinyinking-device.jpg",
-    "alt": {
-     "zh": "兩台 PinyinKing 嵌入式裝置特寫：一台螢幕顯示拼音 mǎ，另一台顯示 Tone 4 與 pitch 曲線",
-     "en": "Close-up of two PinyinKing embedded devices: one screen shows the pinyin mǎ, the other shows Tone 4 with a pitch curve"
-    },
-    "w": 1200,
-    "h": 1600,
-    "cap": {
-     "zh": "<b>裝置特寫</b> — 左邊出題顯示拼音「mǎ」，右邊唸完顯示判斷結果「Tone 4」和 pitch 曲線，學習者當場對照。",
-     "en": "<b>Device close-up</b> — on the left, the prompt shows the pinyin “mǎ”; on the right, after speaking, it shows the judged “Tone 4” with the pitch curve to compare against."
-    }
-   },
-   {
-    "src": "assets/images/pinyinking-team.jpg",
-    "alt": {
-     "zh": "PinyinKing 團隊合照：陳立庭與四位中歐交換生隊友，其中一人手持裝置",
-     "en": "PinyinKing team photo: Li-Ting Chen with four Central European exchange-student teammates, one holding the device"
-    },
-    "w": 1206,
-    "h": 904,
-    "cap": {
-     "zh": "<b>跨國團隊</b> — 和中歐交換生一起開發，發表當天與裝置合照。",
-     "en": "<b>The cross-border team</b> — built together with Central European exchange students; photo with the device on presentation day."
-    }
-   },
-   {
-    "src": "assets/images/pinyinking-presentation.jpg",
-    "alt": {
-     "zh": "PinyinKing 課堂發表：投影片寫著 PinyinKing、Central European Alliance + Jackson，團隊在講台前",
-     "en": "PinyinKing classroom presentation: the slide reads PinyinKing, Central European Alliance + Jackson, with the team at the podium"
-    },
-    "w": 1206,
-    "h": 904,
-    "cap": {
-     "zh": "<b>課堂發表</b> — 投影片「PinyinKing / Central European Alliance + Jackson」，團隊一起上台報告。",
-     "en": "<b>Classroom presentation</b> — the “PinyinKing / Central European Alliance + Jackson” slide, presented together as a team."
-    }
-   }
-  ],
-  "tags": [
-   "Embedded Device",
-   "Pitch Curve",
-   "Tone Classification",
-   "Pinyin",
-   {
-    "zh": "跨國團隊合作",
-    "en": "Cross-Cultural Team"
-   }
-  ],
-  "priv": null,
-  "link": "",
-  "id": "pinyinking"
- },
- {
-  "kind": {
-   "zh": "產學合作 / 文本分析",
-   "en": "INDUSTRY–ACADEMIA / TEXT ANALYSIS"
-  },
-  "title": {
-   "zh": "LIWC 詞典轉檔工具 — 黃金蘭教授國科會計畫",
-   "en": "LIWC Dictionary Conversion Tool — NSTC Project with Prof. Chin-Lan Huang"
-  },
-  "hl": {
-   "zh": "和 Stanley Owen 一起開發的開源工具，把 .xlsx 詞典轉成 LIWC-22 需要的 .dic 格式。",
-   "en": "An open-source tool co-developed with Stanley Owen, converting .xlsx dictionaries into the .dic format LIWC-22 requires."
-  },
-  "metrics": [
-   [
-    ".xlsx → .dic",
-    {
-     "zh": "詞典格式轉換",
-     "en": "Dictionary format conversion"
+     "zh": "跨國團隊合作",
+     "en": "Cross-Cultural Team"
     }
    ],
-   [
+   "priv": null,
+   "link": "",
+   "id": "pinyinking"
+  },
+  {
+   "kind": {
+    "zh": "產學合作 / 文本分析",
+    "en": "INDUSTRY–ACADEMIA / TEXT ANALYSIS"
+   },
+   "title": {
+    "zh": "LIWC 詞典轉檔工具 — 黃金蘭教授國科會計畫",
+    "en": "LIWC Dictionary Conversion Tool — NSTC Project with Prof. Chin-Lan Huang"
+   },
+   "hl": {
+    "zh": "和 Stanley Owen 一起開發的開源工具，把 .xlsx 詞典轉成 LIWC-22 需要的 .dic 格式。",
+    "en": "An open-source tool co-developed with Stanley Owen, converting .xlsx dictionaries into the .dic format LIWC-22 requires."
+   },
+   "metrics": [
+    [
+     ".xlsx → .dic",
+     {
+      "zh": "詞典格式轉換",
+      "en": "Dictionary format conversion"
+     }
+    ],
+    [
+     "LIWC-22",
+     {
+      "zh": "依 LIWC-22 規格輸出",
+      "en": "Output to the LIWC-22 specification"
+     }
+    ],
+    [
+     "Python",
+     {
+      "zh": "開源工具，程式碼在 GitHub",
+      "en": "Open-source tool, code on GitHub"
+     }
+    ]
+   ],
+   "body": [
+    {
+     "zh": "和 <strong>Stanley Owen</strong> 一起開發的開源工具，把 <strong>.xlsx</strong> 詞典轉成 <strong>LIWC-22</strong> 需要的 <strong>.dic</strong> 格式，支援黃教授國科會計畫的文本分析研究。",
+     "en": "An open-source tool co-developed with <strong>Stanley Owen</strong>. It converts <strong>.xlsx</strong> dictionaries into the <strong>.dic</strong> format required by <strong>LIWC-22</strong>, supporting text-analysis research for Prof. Huang's National Science and Technology Council project."
+    },
+    {
+     "zh": "合作對象為臺灣科技大學黃金蘭教授，國科會研究計畫。",
+     "en": "For Prof. Chin-Lan Huang, Taiwan Tech, on an NSTC research project."
+    }
+   ],
+   "archH": {
+    "zh": "教授合影與推薦信",
+    "en": "Photo & Recommendation"
+   },
+   "archNote": {
+    "zh": "與黃金蘭教授合影，及教授的推薦信。",
+    "en": "With Prof. Chin-Lan Huang, and her recommendation letter."
+   },
+   "steps": [],
+   "figs": [
+    {
+     "src": "assets/liwc-professor.jpg",
+     "alt": {
+      "zh": "與黃金蘭教授合影",
+      "en": "With Prof. Chin-Lan Huang"
+     },
+     "w": 1182,
+     "h": 1600
+    },
+    {
+     "src": "assets/liwc-letter.jpg",
+     "alt": {
+      "zh": "黃金蘭教授的推薦信",
+      "en": "Recommendation letter from Prof. Chin-Lan Huang"
+     },
+     "w": 1206,
+     "h": 1510,
+     "cap": {
+      "zh": "<b>推薦信</b> — 黃金蘭教授的推薦信。",
+      "en": "<b>Recommendation letter</b> — from Prof. Chin-Lan Huang."
+     }
+    }
+   ],
+   "tags": [
+    "Python",
     "LIWC-22",
     {
-     "zh": "依 LIWC-22 規格輸出",
-     "en": "Output to the LIWC-22 specification"
+     "zh": "文本分析",
+     "en": "Text analysis"
     }
    ],
-   [
-    "Python",
-    {
-     "zh": "開源工具，程式碼在 GitHub",
-     "en": "Open-source tool, code on GitHub"
-    }
-   ]
-  ],
-  "body": [
-   {
-    "zh": "和 <strong>Stanley Owen</strong> 一起開發的開源工具，把 <strong>.xlsx</strong> 詞典轉成 <strong>LIWC-22</strong> 需要的 <strong>.dic</strong> 格式，支援黃教授國科會計畫的文本分析研究。",
-    "en": "An open-source tool co-developed with <strong>Stanley Owen</strong>. It converts <strong>.xlsx</strong> dictionaries into the <strong>.dic</strong> format required by <strong>LIWC-22</strong>, supporting text-analysis research for Prof. Huang's National Science and Technology Council project."
-   },
-   {
-    "zh": "合作對象為臺灣科技大學黃金蘭教授，國科會研究計畫。",
-    "en": "For Prof. Chin-Lan Huang, Taiwan Tech, on an NSTC research project."
-   }
-  ],
-  "archH": {
-   "zh": "教授合影與推薦信",
-   "en": "Photo & Recommendation"
-  },
-  "archNote": {
-   "zh": "與黃金蘭教授合影，及教授的推薦信。",
-   "en": "With Prof. Chin-Lan Huang, and her recommendation letter."
-  },
-  "steps": [],
-  "figs": [
-   {
-    "src": "assets/liwc-professor.jpg",
-    "alt": {
-     "zh": "與黃金蘭教授合影",
-     "en": "With Prof. Chin-Lan Huang"
-    },
-    "w": 1182,
-    "h": 1600
-   },
-   {
-    "src": "assets/liwc-letter.jpg",
-    "alt": {
-     "zh": "黃金蘭教授的推薦信",
-     "en": "Recommendation letter from Prof. Chin-Lan Huang"
-    },
-    "w": 1206,
-    "h": 1510,
-    "cap": {
-     "zh": "<b>推薦信</b> — 黃金蘭教授的推薦信。",
-     "en": "<b>Recommendation letter</b> — from Prof. Chin-Lan Huang."
-    }
-   }
-  ],
-  "tags": [
-   "Python",
-   "LIWC-22",
-   {
-    "zh": "文本分析",
-    "en": "Text analysis"
-   }
-  ],
-  "priv": null,
-  "link": "https://github.com/JacksonChen-TW/liwc-xlsx-to-dic",
-  "id": "liwc"
- }
+   "priv": null,
+   "link": "https://github.com/JacksonChen-TW/liwc-xlsx-to-dic",
+   "id": "liwc"
+  }
  ],
  "skills": [
   [
@@ -1893,51 +1893,6 @@ const D = {
       "en": "第 31 屆大專校院資訊服務應用創新競賽 — 入圍鈦坦敏捷開發特別獎"
      },
      null
-    ],
-    [
-     "2026",
-     {
-      "zh": "經濟部 iPAS AIoT 應用工程師（物聯網類）初級能力鑑定",
-      "en": "MOEA iPAS AIoT Application Engineer (IoT), Basic Level"
-     },
-     {
-      "zh": "AIoT 基礎概論、物聯網系統與應用，2026 年 10 月 31 日測驗，成績達到授證標準",
-      "en": "AIoT Fundamentals and IoT Systems & Applications, tested Oct 31, 2026; met the certification standard"
-     },
-     {
-      "zh": "2026 年 10 月 31 日測驗，成績達到授證標準",
-      "en": "Tested Oct 31, 2026; met the certification standard"
-     }
-    ],
-    [
-     "2026",
-     {
-      "zh": "培力英語能力檢定測驗（BESTEP）成績證書",
-      "en": "BEST Test of English Proficiency (BESTEP) Certificate"
-     },
-     {
-      "zh": "聽力 96（CEFR B1+）、閱讀 92（B1+）、口說 255（B1）、寫作 245（B1）",
-      "en": "Listening 96 (CEFR B1+), Reading 92 (B1+), Speaking 255 (B1), Writing 245 (B1)"
-     },
-     {
-      "zh": "聽力 96（CEFR B1+）、閱讀 92（B1+）、口說 255（B1）、寫作 245（B1）",
-      "en": "Listening 96 (CEFR B1+), Reading 92 (B1+), Speaking 255 (B1), Writing 245 (B1)"
-     }
-    ],
-    [
-     "2026",
-     {
-      "zh": "研華 x 中央大學 AI Agent x Physical AI 實作工作坊結業證書",
-      "en": "Advantech x NCU AI Agent x Physical AI Workshop, Certificate of Completion"
-     },
-     {
-      "zh": "研華與國立中央大學共同主辦，6 小時課程，2026 年 12 月 30 日結業",
-      "en": "Co-hosted by Advantech and National Central University; 6-hour course, completed Dec 30, 2026"
-     },
-     {
-      "zh": "6 小時課程，2026 年 12 月 30 日結業",
-      "en": "6-hour course, completed Dec 30, 2026"
-     }
     ]
    ]
   },
@@ -3171,6 +3126,57 @@ const D = {
  "contactH": {
   "zh": "有實習機會，歡迎找我聊聊。",
   "en": "Let's talk."
+ },
+ "certs": [
+  [
+   "2026",
+   {
+    "zh": "經濟部 iPAS AIoT 應用工程師（物聯網類）初級能力鑑定",
+    "en": "MOEA iPAS AIoT Application Engineer (IoT), Basic Level"
+   },
+   {
+    "zh": "AIoT 基礎概論、物聯網系統與應用，2026 年 10 月 31 日測驗，成績達到授證標準",
+    "en": "AIoT Fundamentals and IoT Systems & Applications, tested Oct 31, 2026; met the certification standard"
+   },
+   {
+    "zh": "2026 年 10 月 31 日測驗，成績達到授證標準",
+    "en": "Tested Oct 31, 2026; met the certification standard"
+   }
+  ],
+  [
+   "2026",
+   {
+    "zh": "培力英語能力檢定測驗（BESTEP）成績證書",
+    "en": "BEST Test of English Proficiency (BESTEP) Certificate"
+   },
+   {
+    "zh": "聽力 96（CEFR B1+）、閱讀 92（B1+）、口說 255（B1）、寫作 245（B1）",
+    "en": "Listening 96 (CEFR B1+), Reading 92 (B1+), Speaking 255 (B1), Writing 245 (B1)"
+   },
+   {
+    "zh": "聽力 96（CEFR B1+）、閱讀 92（B1+）、口說 255（B1）、寫作 245（B1）",
+    "en": "Listening 96 (CEFR B1+), Reading 92 (B1+), Speaking 255 (B1), Writing 245 (B1)"
+   }
+  ],
+  [
+   "2026",
+   {
+    "zh": "研華 x 中央大學 AI Agent x Physical AI 實作工作坊結業證書",
+    "en": "Advantech x NCU AI Agent x Physical AI Workshop, Certificate of Completion"
+   },
+   {
+    "zh": "研華與國立中央大學共同主辦，6 小時課程，2026 年 12 月 30 日結業",
+    "en": "Co-hosted by Advantech and National Central University; 6-hour course, completed Dec 30, 2026"
+   },
+   {
+    "zh": "6 小時課程，2026 年 12 月 30 日結業",
+    "en": "6-hour course, completed Dec 30, 2026"
+   }
+  ]
+ ],
+ "certsIntro": {
+  "zh": "通過的能力鑑定、語言檢定與工作坊結業證書。點擊項目可查看證書（個人資訊已遮蔽）。",
+  "en": "Certifications, language test results, and workshop completion certificates. Select an item to view the certificate (personal details masked)."
  }
 };
 const PROJ = {
@@ -3195,11 +3201,12 @@ const JOB_PHOTOS = [['itri-robotics-vision.jpg'],['itri-drone-work.jpg','images/
 /* 每個獎項對應的證明或照片。順序和 D.honors 相同 */
 const PROOF = [
   [['images/dd46c5107ccb.jpg']],
-  [['images/10ddc5adde8b.jpg','dean-photo.jpg'],['images/3bc6f4658951.jpg'],['book-award-114-2.jpg'],['images/32e6410a0501.jpg','images/949fb6036e24.jpg'],['ipas-aiot-cert.jpg'],['bestep-cert.jpg'],['advantech-ai-agent-cert.jpg']],
+  [['images/10ddc5adde8b.jpg','dean-photo.jpg'],['images/3bc6f4658951.jpg'],['book-award-114-2.jpg'],['images/32e6410a0501.jpg','images/949fb6036e24.jpg']],
   [['images/7e922d581703.jpg'],['images/auden-ceremony.jpg','images/auden-cert.jpg','images/ae9ccabbd784.jpg','images/ec2b8f0226db.jpg'],['images/e4f1d8867a60.webp'],['images/f7e3f581f6bc.jpg'],[],['images/86bea9817ed8.jpg','images/31a8301c3964.jpg'],['images/aa6aded71a0f.jpg']],
   [['alumni-cert.jpg'],['chia-hsin-cert.jpg','images/671cbbee6bd5.jpg'],['chungyu-cert.jpg','images/4e66f025562c.jpg'],[],['images/e15e40f1f14f.jpg'],[]],
   [['jpmorgan-photo.jpg']],
 ];
+const CERT_PROOF = [['ipas-aiot-cert.jpg'],['bestep-cert.jpg'],['advantech-ai-agent-cert.jpg']];
 const EMAIL = ['j123979569','gmail.com'].join('@');
 const RESUME = {img:'assets/images/9859467993df.jpg', pdf:'https://jacksonchen-tw.github.io/assets/Li-Ting_Chen_Resume.pdf'};
 const LINKEDIN = 'https://www.linkedin.com/in/liting-chen-tw/', GITHUB = 'https://github.com/JacksonChen-TW';
@@ -3207,7 +3214,7 @@ const UI = {
   title:{zh:'陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI',en:'Li-Ting Chen — Robotics, Embedded Systems & Edge AI'},
   name:{zh:'陳立庭',en:'Li-Ting Chen'}, alt:{zh:'Li-Ting Chen',en:'陳立庭'}, school:{zh:'臺灣科技大學',en:'Taiwan Tech'},
   see:{zh:'看專案',en:'See projects'}, resume:{zh:'履歷',en:'Resume'}, dl:{zh:'下載 PDF',en:'Download PDF'},
-  about:{zh:'關於',en:'About'}, projects:{zh:'專案',en:'Projects'}, experience:{zh:'經歷',en:'Experience'}, honors:{zh:'榮譽',en:'Honors'}, photos:{zh:'照片',en:'Photos'}, contact:{zh:'聯絡',en:'Contact'}, skills:{zh:'技能',en:'Skills'}, vol:{zh:'志工與幹部',en:'Volunteering'},
+  about:{zh:'關於',en:'About'}, projects:{zh:'專案',en:'Projects'}, experience:{zh:'經歷',en:'Experience'}, honors:{zh:'榮譽',en:'Honors'}, certifications:{zh:'證照',en:'Certifications'}, photos:{zh:'照片',en:'Photos'}, contact:{zh:'聯絡',en:'Contact'}, skills:{zh:'技能',en:'Skills'}, vol:{zh:'志工與幹部',en:'Volunteering'},
   rank:{zh:'系排名',en:'Class rank'}, gpa:{zh:'GPA（滿分 4.30）',en:'GPA out of 4.30'}, youth:{zh:'院傑出青年',en:'Outstanding Youth'}, grad:{zh:'預計畢業',en:'Graduation'}, first:{zh:'第一',en:'1st'},
   place:{zh:'台北',en:'Taipei, Taiwan'}, sections:{zh:'頁面章節',en:'Sections'}, links:{zh:'相關連結',en:'Links'}, top:{zh:'回到頂部',en:'Back to top'},
   train:{zh:'訓練',en:'Training'}, lang:{zh:'語言',en:'Spoken Languages'}, langs:{zh:'中文（母語）、英文（專業工作溝通能力）',en:'Mandarin (native), English (professional working proficiency)'},
@@ -3250,8 +3257,8 @@ const words = a => a.map(x=>`<span class="wd">${x}</span>`).join('');
 const inkWords = s => s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').match(/[A-Za-z0-9&+.,'’\-–]+|\s+|[^\s]/gu).map(c=>/^\s/.test(c)?' ':`<i${/^[A-Za-z0-9]/.test(c)?' class="nb"':''}>${c.replace(/&/g,'&amp;')}</i>`).join('');
 
 /* ───────── 頁面 ───────── */
-const MENU = ['about','experience','honors','projects','skills','volunteering','photos','contact'];
-const NAV = ['experience','honors','projects','photos','contact'];
+const MENU = ['about','experience','honors','certifications','projects','skills','volunteering','photos','contact'];
+const NAV = ['experience','honors','certifications','projects','photos','contact'];
 let cat='all', full=false;
 const thumb = src => 'assets/thumbs/'+src.split('/').pop().replace(/\.\w+$/,'.webp');
 const mid = src => 'assets/mid/'+src.split('/').pop().replace(/\.\w+$/,'.webp');
@@ -3277,6 +3284,9 @@ const award = g => D.honors[g].it.map(([y,a,b,pill],i)=>{const pr=pics((PROOF[g]
   if(lk&&pr.length) return `<div class="aw"><span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}<a class="ext" href="${lk[0]}" target="_blank" rel="noopener noreferrer">${lang==='zh'?lk[1]:lk[2]}</a></span><button class="awpic" type="button" data-pics="${pr.map(p=>p.src).join(' ')}" aria-label="${attr(UI.zoom)}${attr(pr[0].cap)}"><img src="${thumb(pr[0].src)}" width="96" height="96" alt="${attr(pr[0].cap)}" loading="lazy" decoding="async"></button></div>`;
   return pr.length?`<button class="aw" type="button" data-pics="${pr.map(p=>p.src).join(' ')}">${inner}<img src="${thumb(pr[0].src)}" width="96" height="96" alt="${attr(pr[0].cap)}" loading="lazy" decoding="async"></button>`:`<p class="aw">${inner}</p>`}).join('');
 
+const certAward = () => D.certs.map(([y,a,b,pill],i)=>{const pr=pics(CERT_PROOF[i]||[]), [m,x]=parts(1,t(a)), sub=[x,t(pill)].filter(Boolean).join(sep()), inner=`<span><b>${nb(m)}</b>${sub?`<small>${nb(sub)}</small>`:''}</span>`;
+  return pr.length?`<button class="aw" type="button" data-pics="${pr.map(p=>p.src).join(' ')}">${inner}<img src="${thumb(pr[0].src)}" width="96" height="96" alt="${attr(pr[0].cap)}" loading="lazy" decoding="async"></button>`:`<p class="aw">${inner}</p>`}).join('');
+
 function render(){
   document.documentElement.lang = lang==='zh'?'zh-Hant':'en'; document.title=t(UI.title); $('#skip').textContent=t(UI.skip);
   $('#hd').innerHTML=`<div class="w"><a class="me" href="#top">${t(UI.name)}</a><nav>${NAV.map(n=>`<a href="#${n}">${t(UI[n])}</a>`).join('')}</nav><button class="hbtn" type="button" data-lang aria-label="${lang==='zh'?'Switch to English':'切換為中文'}">${lang==='zh'?'EN':'中文'}</button><button class="hbtn" type="button" id="themeBtn" data-theme-toggle aria-label="${themeLabel()}" aria-pressed="${themeNow()==='dark'}">${themeIcon()}</button><button class="hbtn" type="button" id="menuBtn" aria-label="${t(UI.menu)}" aria-expanded="false" aria-controls="menu"><span class="brg"><i></i><i></i></span></button></div>`;
@@ -3299,6 +3309,9 @@ function render(){
   </div></section>
   <section class="sec" id="honors"><div class="w split"><div><h2>${t(UI.honors)}</h2><p class="lede">${t(UI.sch).replace('{n}',[2,3,4].reduce((n,g)=>n+D.honors[g].it.length,0))}</p></div>
     <div>${[[UI.aca,[1,0]],['2026',[2]],['2025',[3]],['2024',[4]]].map(([l,g])=>`<div class="yr"><p>${t(l)}</p><div>${g.map(x=>award(x)).join('')}</div></div>`).join('')}</div>
+  </div></section>
+  <section class="sec" id="certifications"><div class="w split"><div><h2>${t(UI.certifications)}</h2><p class="lede">${t(D.certsIntro)}</p></div>
+    <div><div class="yr"><p>2026</p><div>${certAward()}</div></div></div>
   </div></section>
   <section class="sec" id="projects"><div class="w">${head('projects',D.projIntro)}
     <div class="works">${D.projects.map(p=>{const x=PROJ[p.id];return `<button class="work" type="button" data-proj="${p.id}"><span class="pic fx-${p.id}"><span class="cv"><img src="${x.cover}" width="1280" height="800" alt="${attr(short(p))}" loading="lazy" decoding="async">${p.id==='aoi'?`<img class="raw" src="${x.cover}" alt="" loading="lazy">`:''}${p.id==='tangrade'?PIECES.map(([n])=>`<img class="pc" data-n="${n}" src="assets/cover-piece-${n}.webp" alt="" loading="lazy">`).join(''):''}</span></span><h3>${short(p)}</h3><span class="q">${t(p.hl)}</span><span class="fig">${t(x.fig)}</span></button>`}).join('')}</div>

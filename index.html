@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-N8+Qu4u0FVN2flImmHob6MNVNcfZzoTX5Jqe6v6hdgo='; script-src-attr 'none'; style-src 'sha256-sFq9XolPhk59jyjGbLmHU27RakmQmVG6+rROZqP+rJw='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-fNFuk3pS0XPGb5UVppsOp/0xWda0fGqoRye1sGiJRBs='; script-src-attr 'none'; style-src 'sha256-sFq9XolPhk59jyjGbLmHU27RakmQmVG6+rROZqP+rJw='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -713,7 +713,47 @@ const D = {
     "VLA",
     "Gazebo"
    ],
-   "figs": []
+   "figs": [
+    {
+     "src": "assets/drone-intern-2.jpg",
+     "alt": {
+      "zh": "無人機機體與後方筆電上的程式碼",
+      "en": "Drone airframe with code on a laptop behind it"
+     },
+     "w": 1200,
+     "h": 1600,
+     "cap": {
+      "zh": "無人機機體與飛控程式。",
+      "en": "Drone airframe and flight-control code."
+     }
+    },
+    {
+     "src": "assets/drone-intern-3.jpg",
+     "alt": {
+      "zh": "陳立庭在筆電上進行無人機模擬測試",
+      "en": "Li-Ting Chen running drone simulation tests on a laptop"
+     },
+     "w": 1200,
+     "h": 1600,
+     "cap": {
+      "zh": "無人機模擬測試。",
+      "en": "Drone simulation testing."
+     }
+    },
+    {
+     "src": "assets/drone-intern-4.jpg",
+     "alt": {
+      "zh": "陳立庭操作地面站筆電，旁邊放著無人機",
+      "en": "Li-Ting Chen at the ground-station laptops with the drone beside him"
+     },
+     "w": 1200,
+     "h": 1600,
+     "cap": {
+      "zh": "地面站操作與實機驗證。",
+      "en": "Ground-station operation and real-drone validation."
+     }
+    }
+   ]
   },
   {
    "when": {
@@ -2866,6 +2906,25 @@ const D = {
     "en": "Experience / ITRI Internship"
    },
    "title": {
+    "zh": "工研院無人機地面站旁調整機體",
+    "en": "Adjusting the drone by the ITRI ground station"
+   },
+   "p": null,
+   "src": "assets/drone-intern-1.jpg",
+   "alt": {
+    "zh": "陳立庭在工研院無人機地面站旁調整無人機",
+    "en": "Li-Ting Chen adjusting a drone by the ITRI drone ground station"
+   },
+   "w": 1200,
+   "h": 1600
+  },
+  {
+   "cat": "experience",
+   "tag": {
+    "zh": "經歷 / 工研院實習",
+    "en": "Experience / ITRI Internship"
+   },
+   "title": {
     "zh": "工研院無人機工作",
     "en": "Drone Work at ITRI"
    },
@@ -3223,7 +3282,7 @@ const VOL_SHORT = [
 /* 七巧板封面上的拼片：[編號, 左 %, 上 %, 寬 %] */
 const PIECES = [[1, 46.56, 55.25, 11.72], [2, 55.55, 62.62, 2.42], [3, 81.48, 28.0, 9.38], [4, 48.59, 58.12, 10.0], [5, 57.97, 55.25, 11.41], [6, 71.64, 24.25, 9.77], [7, 57.5, 59.5, 8.44], [8, 64.53, 40.12, 5.94]];
 /* 每段經歷的照片，第一張是封面 */
-const JOB_PHOTOS = [['itri-robotics-vision.jpg'],['itri-drone-work.jpg','images/6c6b1a82b36f.jpg'],['images/d2d5a0c396cd.jpg'],['images/10cb03ac2d92.jpg']];
+const JOB_PHOTOS = [['itri-robotics-vision.jpg'],['drone-intern-1.jpg','itri-drone-work.jpg','images/6c6b1a82b36f.jpg'],['images/d2d5a0c396cd.jpg'],['images/10cb03ac2d92.jpg']];
 /* 每個獎項對應的證明或照片。順序和 D.honors 相同 */
 const PROOF = [
   [['images/dd46c5107ccb.jpg']],

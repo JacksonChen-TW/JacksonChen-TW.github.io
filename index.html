@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-IaAThixCQqGrilsB4Pt2WCJ1YUbi2t5h0R8hwVrmNlk='; script-src-attr 'none'; style-src 'sha256-ZAgoSwKlDAx8csmXuWNhLoHqHg7yvNXfcQhhspQgzi4='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-hvyYXA/82xaiHhhZFSKWdwpSVvRvJ45xjXaD9SpUrdY='; script-src-attr 'none'; style-src 'sha256-sFq9XolPhk59jyjGbLmHU27RakmQmVG6+rROZqP+rJw='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -127,7 +127,7 @@ a{color:inherit}
 .foc{margin-top:clamp(36px,4vw,56px)}
 .job.solo{grid-template-columns:minmax(0,1fr)}.job.solo>div{max-width:calc(100% - clamp(220px,22vw,300px) - clamp(28px,4vw,64px));margin-inline:0}
 .tg{margin-top:12px;font-size:14px;color:var(--soft)}.job a.link{display:inline-block;margin-top:14px}
-#collaboration .shot img{object-position:50% 14%}
+.fx-liwc img{object-position:50% 18%}
 
 .say{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.95vw,27px);line-height:2;letter-spacing:.05em}
 :lang(en) .say{letter-spacing:0;line-height:1.65}
@@ -554,8 +554,7 @@ dialog[open]::backdrop{opacity:1}
   :root:not([data-theme="light"]) .btn:hover{background:#386E56}
 }
 
-/* 健檢修正：專案最後一張置中平衡、標籤齊平、義診照片不裁頭、深色淺底圖降亮 */
-@media (min-width:640px){.works .work:last-child{grid-column:1/-1;width:calc(50% - clamp(12px,1.4vw,20px));justify-self:center}}
+/* 健檢修正：標籤齊平、義診照片不裁頭、深色淺底圖降亮 */
 .work .fig{margin-top:auto;padding-top:12px}
 .vols button:first-child .shot img{object-position:50% 0%}
 :root[data-theme="dark"] .work .pic img{filter:brightness(.88)}
@@ -1386,6 +1385,97 @@ const D = {
   "priv": null,
   "link": "",
   "id": "pinyinking"
+ },
+ {
+  "kind": {
+   "zh": "產學合作 / 文本分析",
+   "en": "INDUSTRY–ACADEMIA / TEXT ANALYSIS"
+  },
+  "title": {
+   "zh": "LIWC 詞典轉檔工具 — 黃金蘭教授國科會計畫",
+   "en": "LIWC Dictionary Conversion Tool — NSTC Project with Prof. Chin-Lan Huang"
+  },
+  "hl": {
+   "zh": "和 Stanley Owen 一起開發的開源工具，把 .xlsx 詞典轉成 LIWC-22 需要的 .dic 格式。",
+   "en": "An open-source tool co-developed with Stanley Owen, converting .xlsx dictionaries into the .dic format LIWC-22 requires."
+  },
+  "metrics": [
+   [
+    ".xlsx → .dic",
+    {
+     "zh": "詞典格式轉換",
+     "en": "Dictionary format conversion"
+    }
+   ],
+   [
+    "LIWC-22",
+    {
+     "zh": "依 LIWC-22 規格輸出",
+     "en": "Output to the LIWC-22 specification"
+    }
+   ],
+   [
+    "Python",
+    {
+     "zh": "開源工具，程式碼在 GitHub",
+     "en": "Open-source tool, code on GitHub"
+    }
+   ]
+  ],
+  "body": [
+   {
+    "zh": "和 <strong>Stanley Owen</strong> 一起開發的開源工具，把 <strong>.xlsx</strong> 詞典轉成 <strong>LIWC-22</strong> 需要的 <strong>.dic</strong> 格式，支援黃教授國科會計畫的文本分析研究。",
+    "en": "An open-source tool co-developed with <strong>Stanley Owen</strong>. It converts <strong>.xlsx</strong> dictionaries into the <strong>.dic</strong> format required by <strong>LIWC-22</strong>, supporting text-analysis research for Prof. Huang's National Science and Technology Council project."
+   },
+   {
+    "zh": "合作對象為臺灣科技大學黃金蘭教授，國科會研究計畫。",
+    "en": "For Prof. Chin-Lan Huang, Taiwan Tech, on an NSTC research project."
+   }
+  ],
+  "archH": {
+   "zh": "教授合影與推薦信",
+   "en": "Photo & Recommendation"
+  },
+  "archNote": {
+   "zh": "與黃金蘭教授合影，及教授的推薦信。",
+   "en": "With Prof. Chin-Lan Huang, and her recommendation letter."
+  },
+  "steps": [],
+  "figs": [
+   {
+    "src": "assets/liwc-professor.jpg",
+    "alt": {
+     "zh": "與黃金蘭教授合影",
+     "en": "With Prof. Chin-Lan Huang"
+    },
+    "w": 1182,
+    "h": 1600
+   },
+   {
+    "src": "assets/liwc-letter.jpg",
+    "alt": {
+     "zh": "黃金蘭教授的推薦信",
+     "en": "Recommendation letter from Prof. Chin-Lan Huang"
+    },
+    "w": 1206,
+    "h": 1510,
+    "cap": {
+     "zh": "<b>推薦信</b> — 黃金蘭教授的推薦信。",
+     "en": "<b>Recommendation letter</b> — from Prof. Chin-Lan Huang."
+    }
+   }
+  ],
+  "tags": [
+   "Python",
+   "LIWC-22",
+   {
+    "zh": "文本分析",
+    "en": "Text analysis"
+   }
+  ],
+  "priv": null,
+  "link": "https://github.com/JacksonChen-TW/liwc-xlsx-to-dic",
+  "id": "liwc"
  }
  ],
  "skills": [
@@ -2983,67 +3073,7 @@ const D = {
  "contactH": {
   "zh": "有實習機會，歡迎找我聊聊。",
   "en": "Let's talk."
- },
- "collabIntro": {
-  "zh": "把軟體、自動化和系統工程用在真實的研究和產業問題上。",
-  "en": "Research and industry projects where I applied software, automation and systems engineering to real-world problems."
- },
- "collab": [
-  {
-   "title": {
-    "zh": "LIWC 詞典轉檔工具",
-    "en": "LIWC Dictionary Conversion Tool"
-   },
-   "org": {
-    "zh": "臺灣科技大學黃金蘭教授，國科會研究計畫",
-    "en": "For Prof. Chin-Lan Huang, Taiwan Tech, on an NSTC research project"
-   },
-   "p": {
-    "zh": "和 Stanley Owen 一起開發的開源工具，把 .xlsx 詞典轉成 LIWC-22 需要的 .dic 格式，支援黃教授國科會計畫的文本分析研究。",
-    "en": "An open-source tool co-developed with Stanley Owen. It converts .xlsx dictionaries into the .dic format required by LIWC-22, supporting text-analysis research for Prof. Huang's National Science and Technology Council project."
-   },
-   "tags": [
-    "Python",
-    "LIWC-22",
-    {
-     "zh": "文本分析",
-     "en": "Text analysis"
-    }
-   ],
-   "link": "https://github.com/JacksonChen-TW/liwc-xlsx-to-dic",
-   "pics": [
-    "liwc-professor.jpg",
-    "liwc-letter.jpg"
-   ]
-  },
-  {
-   "title": {
-    "zh": "AWP 實體機台自動化品質檢測",
-    "en": "Automated Quality Inspection for AWP Machines"
-   },
-   "org": {
-    "zh": "鈊象電子（IGS）產學合作",
-    "en": "Industry–academia collaboration with International Games System (IGS)"
-   },
-   "p": {
-    "zh": "參與 AWP 實體機台的自動化品質檢測流程，讓檢測更一致、更有效率。機台、製程和資料細節因保密不公開。",
-    "en": "Contributed to an automated quality-inspection workflow for physical AWP machines, helping improve inspection consistency and efficiency. Machine, process and data details are omitted under confidentiality."
-   },
-   "tags": [
-    {
-     "zh": "自動化",
-     "en": "Automation"
-    },
-    {
-     "zh": "品質檢測",
-     "en": "Quality inspection"
-    },
-    "AWP"
-   ],
-   "link": "",
-   "pics": []
-  }
- ]
+ }
 };
 const PROJ = {
   riscv:    {name:{zh:'RISC-V + AI 加速器 SoC',en:'RISC-V + AI Accelerator SoC'}, cover:'assets/cover-riscv.webp', fig:{zh:'MNIST 辨識準確率 97.60%',en:'97.60% MNIST accuracy'}},
@@ -3051,6 +3081,7 @@ const PROJ = {
   tangrade: {cover:'assets/cover-tangrade.webp', fig:{zh:'0.5 秒內在手機上出一題',en:'A new puzzle on the phone in under 0.5 s'}},
   px4:      {cover:'assets/cover-px4.webp', fig:{zh:'模擬與實機都驗證過',en:'Validated in simulation and on hardware'}},
   pinyinking:{cover:'assets/cover-pinyinking.webp', fig:{zh:'唸出中文，裝置即時判斷聲調',en:'Speak Mandarin, the device calls your tone'}},
+  liwc:      {cover:'assets/liwc-professor.jpg', fig:{zh:'.xlsx 詞典轉成 LIWC-22 的 .dic',en:'.xlsx dictionaries converted to LIWC-22 .dic'}},
 };
 /* 志工列表用的短標題和小字，點進去仍是完整名稱。順序和 D.vol 相同 */
 const VOL_SHORT = [
@@ -3086,7 +3117,7 @@ const UI = {
   all:{zh:'全部',en:'All'}, fsch:{zh:'獎學金',en:'Scholarships'}, travel:{zh:'旅遊與興趣',en:'Travel and hobbies'}, more:{zh:'顯示全部 {n} 張',en:'Show all {n} photos'}, less:{zh:'收起',en:'Show fewer'}, back:{zh:'返回',en:'Back'},
   copy:{zh:'複製 Email',en:'Copy email'}, copied:{zh:'已複製 ',en:'Copied '}, nocopy:{zh:'無法自動複製，請手動選取：',en:'Could not copy. Select it by hand: '},
   avail:{zh:'2027 年 6 月 14 日至 9 月 3 日可以實習，秋季延長也能配合。寄 Email 最快，我每封都會看、會回。',en:"Available Jun 14 – Sep 3, 2027, and open to a fall co-op or extension. Email is fastest — I read everything and reply."},
-  close:{zh:'關閉',en:'Close'}, prev:{zh:'上一張',en:'Previous'}, next:{zh:'下一張',en:'Next'}, menu:{zh:'開啟選單',en:'Open menu'}, skip:{zh:'跳至主要內容',en:'Skip to content'}, zoom:{zh:'放大：',en:'Enlarge: '}, code:{zh:'程式碼',en:'Code'}, collaboration:{zh:'產學合作',en:'Collaboration'}, tech:{zh:'使用技術',en:'Built with'}, repo:{zh:'看 GitHub 上的專案說明',en:'Project page on GitHub'}, repoOpen:{zh:'到 GitHub 看程式碼',en:'View on GitHub'}, nextP:{zh:'下一個專案',en:'Next project'}, nextV:{zh:'下一段經歷',en:'Next'}, play:{zh:'播放影片：',en:'Play video: '}, big:{zh:'放大或縮小',en:'Zoom in or out'},
+  close:{zh:'關閉',en:'Close'}, prev:{zh:'上一張',en:'Previous'}, next:{zh:'下一張',en:'Next'}, menu:{zh:'開啟選單',en:'Open menu'}, skip:{zh:'跳至主要內容',en:'Skip to content'}, zoom:{zh:'放大：',en:'Enlarge: '}, code:{zh:'程式碼',en:'Code'}, tech:{zh:'使用技術',en:'Built with'}, repo:{zh:'看 GitHub 上的專案說明',en:'Project page on GitHub'}, repoOpen:{zh:'到 GitHub 看程式碼',en:'View on GitHub'}, nextP:{zh:'下一個專案',en:'Next project'}, nextV:{zh:'下一段經歷',en:'Next'}, play:{zh:'播放影片：',en:'Play video: '}, big:{zh:'放大或縮小',en:'Zoom in or out'},
 };
 
 /* ───────── 工具 ───────── */
@@ -3121,8 +3152,8 @@ const words = a => a.map(x=>`<span class="wd">${x}</span>`).join('');
 const inkWords = s => s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').match(/[A-Za-z0-9&+.,'’\-–]+|\s+|[^\s]/gu).map(c=>/^\s/.test(c)?' ':`<i${/^[A-Za-z0-9]/.test(c)?' class="nb"':''}>${c.replace(/&/g,'&amp;')}</i>`).join('');
 
 /* ───────── 頁面 ───────── */
-const MENU = ['about','experience','honors','collaboration','projects','skills','volunteering','photos','contact'];
-const NAV = ['experience','honors','collaboration','projects','photos','contact'];
+const MENU = ['about','experience','honors','projects','skills','volunteering','photos','contact'];
+const NAV = ['experience','honors','projects','photos','contact'];
 let cat='all', full=false;
 const thumb = src => 'assets/thumbs/'+src.split('/').pop().replace(/\.\w+$/,'.webp');
 const mid = src => 'assets/mid/'+src.split('/').pop().replace(/\.\w+$/,'.webp');
@@ -3170,9 +3201,6 @@ function render(){
   </div></section>
   <section class="sec" id="honors"><div class="w split"><div><h2>${t(UI.honors)}</h2><p class="lede">${t(UI.sch).replace('{n}',[2,3,4].reduce((n,g)=>n+D.honors[g].it.length,0))}</p></div>
     <div>${[[UI.aca,[1,0]],['2026',[2]],['2025',[3]],['2024',[4]]].map(([l,g])=>`<div class="yr"><p>${t(l)}</p><div>${g.map(x=>award(x)).join('')}</div></div>`).join('')}</div>
-  </div></section>
-  <section class="sec" id="collaboration"><div class="w split"><div><h2>${t(UI.collaboration)}</h2><p class="lede">${t(D.collabIntro)}</p></div>
-    <div class="jobs">${D.collab.map(c=>`<article class="job${c.pics.length?'':' solo'}"><div><h3>${t(c.title)}</h3><p class="org">${t(c.org)}</p><ul><li>${t(c.p)}</li></ul><p class="tg">${c.tags.map(t).join(sep())}</p>${c.link?`<a class="link" href="${c.link}" target="_blank" rel="noopener noreferrer">${t(UI.repoOpen)}</a>`:''}</div>${c.pics.length?shotBtn(pics(c.pics)):''}</article>`).join('')}</div>
   </div></section>
   <section class="sec" id="projects"><div class="w">${head('projects',D.projIntro)}
     <div class="works">${D.projects.map(p=>{const x=PROJ[p.id];return `<button class="work" type="button" data-proj="${p.id}"><span class="pic fx-${p.id}"><span class="cv"><img src="${x.cover}" width="1280" height="800" alt="${attr(short(p))}" loading="lazy" decoding="async">${p.id==='aoi'?`<img class="raw" src="${x.cover}" alt="" loading="lazy">`:''}${p.id==='tangrade'?PIECES.map(([n])=>`<img class="pc" data-n="${n}" src="assets/cover-piece-${n}.webp" alt="" loading="lazy">`).join(''):''}</span></span><h3>${short(p)}</h3><span class="q">${t(p.hl)}</span><span class="fig">${t(x.fig)}</span></button>`}).join('')}</div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-HD4u4LrnVmRB7OzMC1K36Y4Yctljuyq8+ec0xBJRruE='; script-src-attr 'none'; style-src 'sha256-MoNbRY/XTKMc75YNovat/D4RO0uUFub/fTE2ihkiMlQ='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kusyDwsFDxn/DnwmsrUTQl9H49KfIxUPmQ2Lropp7Cs='; script-src-attr 'none'; style-src 'sha256-X8w2z+/7h1RuD/vfAZvmT3uYAIPfL2pjgKxtm7i0URM='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -258,6 +258,20 @@ dialog[open]::backdrop{opacity:1}
 .nums-wide div{display:block}
 .nums-wide b{white-space:normal;font-size:clamp(20px,2vw,26px);line-height:1.35}
 .nums-wide div>span{margin-top:6px;line-height:1.65}
+/* PinyinKing 視覺化：單欄堆疊不變，每項右側加 pitch 曲線小圖，無卡片框線 */
+.nums-wide>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 28px;align-items:center}
+.nums-wide b{grid-column:1}.nums-wide div>span{grid-column:1}
+.pk{grid-column:2;grid-row:1/3;width:232px;height:auto;display:block}
+.pk text{fill:var(--soft);font:500 12px var(--sans);letter-spacing:0}
+.pk .big{fill:var(--ink);font:600 17px var(--serif)}
+.pk .ln{fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pk .ln.alt{opacity:.5}.pk .ln.mid{opacity:.75}
+.pk .ax{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.pk .dot{fill:var(--green)}
+.pk .scr{fill:var(--mat);stroke:var(--soft);stroke-width:1.4}
+.pk .bar{stroke:var(--green);stroke-width:3;stroke-linecap:round}
+.pk .bar.alt{opacity:.45}
+.pk .arr{fill:var(--green)}
 .vid img,.fg video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none}
 .fg video{background:#000;border-radius:3px;object-fit:contain}
 .vid span{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(250,251,248,.95);color:var(--green);transition:scale .3s var(--e)}
@@ -460,7 +474,8 @@ dialog[open]::backdrop{opacity:1}
   .nums{grid-template-columns:max-content minmax(0,1fr);gap:14px 18px;padding:18px 0;align-items:center}
   .nums div{display:contents}
   .nums-wide{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 0;align-items:start}
-  .nums-wide div{display:block}
+  .nums-wide>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+  .pk{width:148px}
   .nums-wide b{font-size:24px}
   .nums-wide div>span{margin-top:4px;font-size:14.5px;line-height:1.65}
   .art{gap:22px}.sb{margin-top:-16px;font-size:14px}.meta>div{grid-template-columns:5.5em minmax(0,1fr)}
@@ -3313,11 +3328,12 @@ function openPage(title,html,next){
   let q=0; d.onscroll=()=>{q||=requestAnimationFrame(()=>{q=0; d.classList.toggle('past',d.scrollTop>90); inner.tick()})};
 }
 const nextBtn = (label,data,img,name) => `<button class="nx" type="button" ${data}><img src="${img}" alt="" loading="lazy"><span><small>${t(label)}</small><b>${keepW(name)}</b></span>${ic('right')}</button>`;
+const PKV=[`<svg class="pk" viewBox="0 0 240 84" aria-hidden="true"><defs><marker id="pkA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arr" d="M0 0L10 5L0 10z"/></marker></defs><text x="28" y="16" text-anchor="middle">ā</text><text x="88" y="16" text-anchor="middle">á</text><text x="148" y="16" text-anchor="middle">ǎ</text><text x="208" y="16" text-anchor="middle">à</text><path class="ax" d="M6 66H50M66 66H110M126 66H170M186 66H230"/><path class="ln" d="M8 34H48"/><path class="ln mid" d="M68 54C82 50 96 38 108 24"/><path class="ln" d="M128 28C136 52 146 60 154 50C160 43 165 33 168 25"/><path class="ln mid" d="M188 22C200 34 214 48 228 58"/><circle class="dot" cx="48" cy="34" r="3"/><circle class="dot" cx="108" cy="24" r="3"/><circle class="dot" cx="168" cy="25" r="3"/><circle class="dot" cx="228" cy="58" r="3"/><text x="28" y="80" text-anchor="middle">1</text><text x="88" y="80" text-anchor="middle">2</text><text x="148" y="80" text-anchor="middle">3</text><text x="208" y="80" text-anchor="middle">4</text></svg>`,`<svg class="pk" viewBox="0 0 240 84" aria-hidden="true"><path class="ax" d="M6 66H234"/><path class="ln" marker-end="url(#pkA)" d="M10 58C28 54 44 38 60 20"/><path class="ln mid" marker-end="url(#pkA)" d="M86 22C98 56 114 64 127 49C134 41 138 29 142 20"/><path class="ln" marker-end="url(#pkA)" d="M166 20C182 31 204 47 226 59"/><text x="36" y="80" text-anchor="middle">rise</text><text x="114" y="80" text-anchor="middle">dip</text><text x="198" y="80" text-anchor="middle">fall</text></svg>`,`<svg class="pk" viewBox="0 0 240 84" aria-hidden="true"><path class="bar" d="M10 35V49"/><path class="bar alt" d="M19 29V55"/><path class="bar" d="M28 22V62"/><path class="bar alt" d="M37 31V53"/><path class="bar" d="M46 18V66"/><path class="bar alt" d="M55 25V59"/><path class="bar" d="M64 33V51"/><path class="bar alt" d="M73 21V63"/><path class="bar" d="M82 28V56"/><path class="bar alt" d="M91 36V48"/><path class="ln mid" marker-end="url(#pkA)" d="M104 42H122"/><rect class="scr" x="132" y="7" width="96" height="70" rx="9"/><text class="big" x="146" y="32">mǎ</text><text x="214" y="30" text-anchor="end">3</text><path class="ax" d="M144 64H216"/><path class="ln" d="M146 40C156 60 168 66 178 56C188 46 196 36 214 30"/><circle class="dot" cx="214" cy="30" r="3"/></svg>`];
 function openProj(id){
   const n=D.projects.findIndex(p=>p.id===id), p=D.projects[n], q=D.projects[(n+1)%D.projects.length], x=t(p.title).split(' — '), sub=x[1]||(lang==='zh'?t(p.kind):x[0]);
   const same=p.figs[0].video||!p.figs[0].cap, rest=same?p.figs.slice(1):p.figs;
   openPage(short(p),`${sub?`<p class="sb">${sub}</p>`:''}${same?fig(p.figs[0]):`<img class="cvr" src="${PROJ[id].cover}" width="1280" height="800" alt="">`}<p class="lead">${t(p.hl)}</p>
-    ${p.metrics.length?`<div class="nums${id==='pinyinking'?' nums-wide':''}">${p.metrics.map(([b,s])=>`<div><b>${t(b)}</b><span>${t(s)}</span></div>`).join('')}</div>`:''}
+    ${p.metrics.length?`<div class="nums${id==='pinyinking'?' nums-wide':''}">${p.metrics.map(([b,s],i)=>`<div><b>${t(b)}</b><span>${t(s)}</span>${id==='pinyinking'?PKV[i]:''}</div>`).join('')}</div>`:''}
     <div class="copy">${p.body.map(b=>`<p>${t(b)}</p>`).join('')}</div>
     <dl class="meta"><div><dt>${t(UI.tech)}</dt><dd>${p.tags.map(y=>nb(t(y))).join(sep())}</dd></div>${p.link||p.priv?`<div><dt>${t(UI.code)}</dt><dd>${p.priv?t(p.priv)+(p.link?'<br>':''):''}${p.link?`<a href="${p.link}" target="_blank" rel="noopener noreferrer">${t(p.priv?UI.repo:UI.repoOpen)}</a>`:''}</dd></div>`:''}</dl>
     ${rest.map(f=>fig(f)).join('')}`, nextBtn(UI.nextP,`data-proj="${q.id}"`,PROJ[q.id].cover,short(q)));

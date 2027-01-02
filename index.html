@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kusyDwsFDxn/DnwmsrUTQl9H49KfIxUPmQ2Lropp7Cs='; script-src-attr 'none'; style-src 'sha256-ezrDrK1nukcKjBl+RSxv0A0sJGFog3YmZcXDq0/Bi1s='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-P1p75Ncd5EBREiH+2nz2ozcrxVNtHMne+V1DsRIlYVk='; script-src-attr 'none'; style-src 'sha256-1LpYeXZYCeRYaSbAe3fLieadvTfC/Si8l8VLhzhtRyc='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -258,20 +258,21 @@ dialog[open]::backdrop{opacity:1}
 .nums-wide div{display:block}
 .nums-wide b{white-space:normal;font-size:clamp(20px,2vw,26px);line-height:1.35}
 .nums-wide div>span{margin-top:6px;line-height:1.65}
-/* PinyinKing 視覺化：單欄堆疊不變，每項右側加 pitch 曲線小圖，無卡片框線 */
+/* PinyinKing 指標：細線示波器格線風，單欄堆疊，桌面文字左圖右 */
 .nums-wide>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 28px;align-items:center}
 .nums-wide b{grid-column:1}.nums-wide div>span{grid-column:1}
-.pk{grid-column:2;grid-row:1/3;width:232px;height:auto;display:block}
-.pk text{fill:var(--soft);font:500 12px var(--sans);letter-spacing:0}
-.pk .big{fill:var(--ink);font:600 17px var(--serif)}
-.pk .ln{fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pk .ln.alt{opacity:.5}.pk .ln.mid{opacity:.75}
-.pk .ax{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
-.pk .dot{fill:var(--green)}
-.pk .scr{fill:var(--mat);stroke:var(--soft);stroke-width:1.4}
-.pk .bar{stroke:var(--green);stroke-width:3;stroke-linecap:round}
-.pk .bar.alt{opacity:.45}
-.pk .arr{fill:var(--green)}
+.pk{grid-column:2;grid-row:1/3;width:272px;height:auto;display:block}
+.pk text{fill:var(--soft);font:400 9px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0}
+.pk .tone{fill:var(--ink)}
+.pk .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.pk .axis{fill:none;stroke:var(--soft);stroke-width:.8}
+.pk .tick{fill:none;stroke:var(--soft);stroke-width:.7}
+.pk .ln{fill:none;stroke:var(--green);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.pk .ln.d2{opacity:.72;stroke-dasharray:5 3}
+.pk .ln.d3{opacity:.88;stroke-dasharray:1.5 2.5}
+.pk .ln.d4{opacity:.55}
+.pk .ln.wave{stroke-width:1}
+.pk .ref{fill:none;stroke:var(--soft);stroke-width:.6;stroke-dasharray:2 3;opacity:.7}
 .vid img,.fg video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none}
 .fg video{background:#000;border-radius:3px;object-fit:contain}
 .vid span{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(250,251,248,.95);color:var(--green);transition:scale .3s var(--e)}
@@ -475,7 +476,7 @@ dialog[open]::backdrop{opacity:1}
   .nums div{display:contents}
   .nums.nums-wide{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 0;align-items:start}
   .nums.nums-wide>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
-  .nums.nums-wide .pk{grid-column:1;grid-row:auto;width:min(320px,100%);margin-top:10px}
+  .nums.nums-wide .pk{grid-column:1;grid-row:auto;width:min(340px,100%);margin-top:10px}
   .nums-wide b{font-size:24px}
   .nums-wide div>span{margin-top:4px;font-size:14.5px;line-height:1.65}
   .art{gap:22px}.sb{margin-top:-16px;font-size:14px}.meta>div{grid-template-columns:5.5em minmax(0,1fr)}
@@ -3328,7 +3329,7 @@ function openPage(title,html,next){
   let q=0; d.onscroll=()=>{q||=requestAnimationFrame(()=>{q=0; d.classList.toggle('past',d.scrollTop>90); inner.tick()})};
 }
 const nextBtn = (label,data,img,name) => `<button class="nx" type="button" ${data}><img src="${img}" alt="" loading="lazy"><span><small>${t(label)}</small><b>${keepW(name)}</b></span>${ic('right')}</button>`;
-const PKV=[`<svg class="pk" viewBox="0 0 240 84" aria-hidden="true"><defs><marker id="pkA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arr" d="M0 0L10 5L0 10z"/></marker></defs><text x="28" y="16" text-anchor="middle">ā</text><text x="88" y="16" text-anchor="middle">á</text><text x="148" y="16" text-anchor="middle">ǎ</text><text x="208" y="16" text-anchor="middle">à</text><path class="ax" d="M6 66H50M66 66H110M126 66H170M186 66H230"/><path class="ln" d="M8 34H48"/><path class="ln mid" d="M68 54C82 50 96 38 108 24"/><path class="ln" d="M128 28C136 52 146 60 154 50C160 43 165 33 168 25"/><path class="ln mid" d="M188 22C200 34 214 48 228 58"/><circle class="dot" cx="48" cy="34" r="3"/><circle class="dot" cx="108" cy="24" r="3"/><circle class="dot" cx="168" cy="25" r="3"/><circle class="dot" cx="228" cy="58" r="3"/><text x="28" y="80" text-anchor="middle">1</text><text x="88" y="80" text-anchor="middle">2</text><text x="148" y="80" text-anchor="middle">3</text><text x="208" y="80" text-anchor="middle">4</text></svg>`,`<svg class="pk" viewBox="0 0 240 84" aria-hidden="true"><path class="ax" d="M6 66H234"/><path class="ln" marker-end="url(#pkA)" d="M10 58C28 54 44 38 60 20"/><path class="ln mid" marker-end="url(#pkA)" d="M86 22C98 56 114 64 127 49C134 41 138 29 142 20"/><path class="ln" marker-end="url(#pkA)" d="M166 20C182 31 204 47 226 59"/><text x="36" y="80" text-anchor="middle">rise</text><text x="114" y="80" text-anchor="middle">dip</text><text x="198" y="80" text-anchor="middle">fall</text></svg>`,`<svg class="pk" viewBox="0 0 240 84" aria-hidden="true"><path class="bar" d="M10 35V49"/><path class="bar alt" d="M19 29V55"/><path class="bar" d="M28 22V62"/><path class="bar alt" d="M37 31V53"/><path class="bar" d="M46 18V66"/><path class="bar alt" d="M55 25V59"/><path class="bar" d="M64 33V51"/><path class="bar alt" d="M73 21V63"/><path class="bar" d="M82 28V56"/><path class="bar alt" d="M91 36V48"/><path class="ln mid" marker-end="url(#pkA)" d="M104 42H122"/><rect class="scr" x="132" y="7" width="96" height="70" rx="9"/><text class="big" x="146" y="32">mǎ</text><text x="214" y="30" text-anchor="end">3</text><path class="ax" d="M144 64H216"/><path class="ln" d="M146 40C156 60 168 66 178 56C188 46 196 36 214 30"/><circle class="dot" cx="214" cy="30" r="3"/></svg>`];
+const PKV=[`<svg class="pk" viewBox="0 0 260 96" aria-hidden="true"><path class="grid" d="M30 10V78M54.5 10V78M79 10V78M103.5 10V78M128 10V78M152.5 10V78M177 10V78M201.5 10V78M226 10V78M30 10H226M30 27H226M30 44H226M30 61H226M30 78H226"/><path class="axis" d="M30 10V78H226"/><path class="tick" d="M30 78v3M54.5 78v3M79 78v3M103.5 78v3M128 78v3M152.5 78v3M177 78v3M201.5 78v3M226 78v3M27 10h3M27 27h3M27 44h3M27 61h3M27 78h3"/><text x="4" y="14">F0</text><text x="226" y="90" text-anchor="end">t</text><text x="24" y="47" text-anchor="end">200</text><text x="24" y="81" text-anchor="end">100</text><path class="ln" d="M34 24H222"/><path class="ln d2" d="M34 66C90 62 160 44 222 27"/><path class="ln d3" d="M34 34C70 68 105 74 140 62C175 50 200 38 222 30"/><path class="ln d4" d="M34 20C95 34 165 58 222 72"/><text class="tone" x="232" y="27">ā 1</text><text class="tone" x="232" y="42">á 2</text><text class="tone" x="232" y="57">ǎ 3</text><text class="tone" x="232" y="75">à 4</text></svg>`,`<svg class="pk" viewBox="0 0 260 96" aria-hidden="true"><text x="4" y="14">F0</text><path class="grid" d="M30 10V78M46 10V78M62 10V78M78 10V78M94 10V78M30 10H94M30 27H94M30 44H94M30 61H94M30 78H94"/><path class="axis" d="M30 10V78H94"/><path class="tick" d="M30 78v3M46 78v3M62 78v3M78 78v3M94 78v3M27 10h3M27 27h3M27 44h3M27 61h3M27 78h3"/><path class="ln" d="M34 66C52 62 74 42 90 20"/><text x="30" y="90">rise</text><path class="grid" d="M110 10V78M126 10V78M142 10V78M158 10V78M174 10V78M110 10H174M110 27H174M110 44H174M110 61H174M110 78H174"/><path class="axis" d="M110 10V78H174"/><path class="tick" d="M110 78v3M126 78v3M142 78v3M158 78v3M174 78v3M107 10h3M107 27h3M107 44h3M107 61h3M107 78h3"/><path class="ln" d="M114 24C126 58 142 70 154 56C162 47 167 34 170 22"/><text x="110" y="90">dip</text><path class="grid" d="M190 10V78M206 10V78M222 10V78M238 10V78M254 10V78M190 10H254M190 27H254M190 44H254M190 61H254M190 78H254"/><path class="axis" d="M190 10V78H254"/><path class="tick" d="M190 78v3M206 78v3M222 78v3M238 78v3M254 78v3M187 10h3M187 27h3M187 44h3M187 61h3M187 78h3"/><path class="ln" d="M194 20C212 34 232 52 250 68"/><text x="190" y="90">fall</text></svg>`,`<svg class="pk" viewBox="0 0 260 96" aria-hidden="true"><path class="grid" d="M30 10V78M52 10V78M74 10V78M96 10V78M118 10V78M30 10H118M30 27H118M30 44H118M30 61H118M30 78H118"/><path class="axis" d="M30 10V78H118"/><path class="tick" d="M30 78v3M52 78v3M74 78v3M96 78v3M118 78v3M27 10h3M27 27h3M27 44h3M27 61h3M27 78h3"/><path class="grid" d="M146 10V78M173 10V78M200 10V78M227 10V78M254 10V78M146 10H254M146 27H254M146 44H254M146 61H254M146 78H254"/><path class="axis" d="M146 10V78H254"/><path class="tick" d="M146 78v3M173 78v3M200 78v3M227 78v3M254 78v3M143 10h3M143 27h3M143 44h3M143 61h3M143 78h3"/><text x="4" y="14">in</text><text x="30" y="90">mic</text><text x="254" y="90" text-anchor="end">t</text><text x="124" y="14">F0</text><path class="ln wave" d="M30.0 44.0L30.7 48.9L31.5 50.5L32.2 47.6L32.9 42.4L33.7 38.7L34.4 38.9L35.1 42.4L35.9 46.1L36.6 47.3L37.3 45.9L38.1 44.1L38.8 43.9L39.5 45.2L40.3 45.6L41.0 43.2L41.7 39.2L42.5 37.2L43.2 40.6L43.9 48.3L44.7 55.0L45.4 54.7L46.1 46.1L46.9 34.6L47.6 28.7L48.3 33.4L49.1 45.7L49.8 56.8L50.5 58.7L51.3 50.6L52.0 39.3L52.7 33.0L53.5 35.2L54.2 42.2L54.9 47.4L55.7 47.3L56.4 44.5L57.1 44.1L57.9 47.7L58.6 51.5L59.3 49.5L60.1 40.2L60.8 29.8L61.5 27.7L62.3 38.1L63.0 55.3L63.7 66.7L64.5 62.6L65.2 45.0L65.9 26.1L66.7 19.7L67.4 30.0L68.1 48.9L68.9 62.4L69.6 61.9L70.3 50.1L71.1 37.6L71.8 33.2L72.5 37.4L73.3 43.5L74.0 44.9L74.7 42.0L75.5 40.6L76.2 45.2L76.9 53.7L77.7 57.9L78.4 51.4L79.1 36.5L79.9 23.9L80.6 24.5L81.3 39.5L82.1 58.9L82.8 68.5L83.5 61.1L84.3 42.4L85.0 26.1L85.7 23.3L86.5 34.3L87.2 49.5L87.9 57.8L88.7 55.2L89.4 46.6L90.1 40.1L90.9 39.7L91.6 42.8L92.3 44.0L93.1 41.3L93.8 38.0L94.5 39.4L95.3 46.5L96.0 54.5L96.7 56.1L97.5 48.7L98.2 36.8L98.9 29.1L99.7 31.6L100.4 42.8L101.1 54.3L101.9 58.1L102.6 52.2L103.3 41.9L104.1 34.6L104.8 34.9L105.5 40.7L106.3 46.8L107.0 49.0L107.7 47.2L108.5 44.4L109.2 43.4L109.9 44.3L110.7 45.0L111.4 43.7L112.1 41.2L112.9 39.9L113.6 41.7L114.3 45.9L115.1 49.4L115.8 49.4L116.5 45.4L117.3 40.3L118.0 37.6"/><path class="ln" d="M150 34C172 66 196 72 218 54C232 43 242 34 250 30"/><path class="ref" d="M146 30H254"/><text class="tone" x="150" y="24">mǎ · 3</text></svg>`];
 function openProj(id){
   const n=D.projects.findIndex(p=>p.id===id), p=D.projects[n], q=D.projects[(n+1)%D.projects.length], x=t(p.title).split(' — '), sub=x[1]||(lang==='zh'?t(p.kind):x[0]);
   const same=p.figs[0].video||!p.figs[0].cap, rest=same?p.figs.slice(1):p.figs;

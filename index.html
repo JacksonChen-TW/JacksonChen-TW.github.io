@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-HD4u4LrnVmRB7OzMC1K36Y4Yctljuyq8+ec0xBJRruE='; script-src-attr 'none'; style-src 'sha256-CXcs5dizF+sBYf9hQBrGXHCLlRuetlkK5B6fESsEuLU='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-HD4u4LrnVmRB7OzMC1K36Y4Yctljuyq8+ec0xBJRruE='; script-src-attr 'none'; style-src 'sha256-MoNbRY/XTKMc75YNovat/D4RO0uUFub/fTE2ihkiMlQ='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -67,6 +67,13 @@ a{color:inherit}
 /* 所有段落共用同一條左側標題欄，內容都從同一個位置開始 */
 .split{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
 .split>h2,.split>div>h2{margin-top:-.32em}
+/* 電腦版：大標題改到內文上方（單欄），標題/lede/內文左緣對齊，內文限寬左對齊 */
+@media (min-width:900px){
+  .split{grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,40px)}
+  .split>h2,.split>div>h2{margin-top:0}
+  .split>:last-child{max-width:52rem}
+  .split .lede{max-width:44rem}
+}
 .top2 p{color:var(--soft)}
 .top2{display:flex;align-items:baseline;justify-content:space-between;gap:12px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,3.6vw,52px)}
 .link{font-weight:500;text-decoration:none;padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .3s}

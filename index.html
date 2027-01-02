@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳立庭 Li-Ting Chen — 機器人、嵌入式系統與邊緣 AI</title>
-<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kusyDwsFDxn/DnwmsrUTQl9H49KfIxUPmQ2Lropp7Cs='; script-src-attr 'none'; style-src 'sha256-X8w2z+/7h1RuD/vfAZvmT3uYAIPfL2pjgKxtm7i0URM='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content = "default-src 'none'; script-src 'sha256-DiO8ednenKLXSYyWtuzVTNI0MDhQhJhRcgo8NSuquks=' 'sha256-kusyDwsFDxn/DnwmsrUTQl9H49KfIxUPmQ2Lropp7Cs='; script-src-attr 'none'; style-src 'sha256-ezrDrK1nukcKjBl+RSxv0A0sJGFog3YmZcXDq0/Bi1s='; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta http-equiv="x-dns-prefetch-control" content="off">
@@ -473,9 +473,9 @@ dialog[open]::backdrop{opacity:1}
   /* 數字欄寬跟著最長的數字走，不會疊到說明 */
   .nums{grid-template-columns:max-content minmax(0,1fr);gap:14px 18px;padding:18px 0;align-items:center}
   .nums div{display:contents}
-  .nums-wide{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 0;align-items:start}
-  .nums-wide>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
-  .pk{width:148px}
+  .nums.nums-wide{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 0;align-items:start}
+  .nums.nums-wide>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+  .nums.nums-wide .pk{grid-column:1;grid-row:auto;width:min(320px,100%);margin-top:10px}
   .nums-wide b{font-size:24px}
   .nums-wide div>span{margin-top:4px;font-size:14.5px;line-height:1.65}
   .art{gap:22px}.sb{margin-top:-16px;font-size:14px}.meta>div{grid-template-columns:5.5em minmax(0,1fr)}
